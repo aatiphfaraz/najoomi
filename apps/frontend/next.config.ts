@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
         destination: "https://www.najoomi.in/:path*",
         permanent: true,
       },
+      // /consultation never existed but was linked from the contact page, so
+      // Google still has it on record as a 404. Send it to the booking flow.
+      {
+        source: "/consultation",
+        destination: "/practitioners",
+        permanent: true,
+      },
     ];
   },
 };
