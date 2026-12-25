@@ -1,85 +1,87 @@
 import { notFound } from "next/navigation";
-import Article from "../../components/Article";
 import type { Metadata } from "next";
+import Article from "../../components/Article";
+import RelatedLinks from "../../components/RelatedLinks";
 import { articles } from "../../constants/articles";
+import { serviceInfo } from "../../constants/services";
+import {
+    JsonLd,
+    ORGANIZATION_ID,
+    SITE_NAME,
+    WEBSITE_ID,
+    absoluteUrl,
+    breadcrumbJsonLd,
+    faqJsonLd,
+    toIsoDate,
+} from "../../lib/seo";
 
-export async function generateMetadata({ params }: any): Promise<Metadata> {
+type Params = { params: Promise<{ id: string }> };
+
+// Pre-render every article at build time.
+export function generateStaticParams() {
+    return articles.map((article) => ({ id: article.id }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { id } = await params;
     const article = articles.find((r) => r.id === id);
     if (!article) {
         return {
             title: "Article Not Found | Najoomi",
             description: "This article could not be found.",
+            robots: { index: false, follow: true },
         };
     }
-    const url = `https://www.najoomi.in/resources/${article.id}`;
-    const year = new Date().getFullYear();
-    const keywords = article.keywords;
-    const imageUrl = article.image.startsWith('http') ? article.image : `https://www.najoomi.in${article.image}`;
+    const url = absoluteUrl(`/resources/${article.id}`);
+    const image = absoluteUrl(article.image);
+    const publishedTime = toIsoDate(article.date);
     return {
-        title: `${article.title} | Najoomi`,
+        title: `${article.title} | ${SITE_NAME}`,
         description: article.description,
-        keywords,
-        publisher: "Najoomi",
-        robots: {
-            index: true,
-            follow: true,
-            googleBot: { index: true, follow: true },
-        },
+        keywords: article.keywords
+            ? article.keywords.split(",").map((k) => k.trim()).filter(Boolean)
+            : undefined,
+        category: article.category,
+        authors: [{ name: "Najoomi Editorial Team", url: absoluteUrl("/about") }],
+        alternates: { canonical: url },
         openGraph: {
             title: article.title,
             description: article.description,
             url,
             type: "article",
-            siteName: "Najoomi",
-            locale: "en_US",
-            images: [imageUrl],
-            publishedTime: article.date,
-            tags: [article.title],
-            section: "Spirituality",
+            siteName: SITE_NAME,
+            locale: "en_IN",
+            images: [{ url: image, alt: article.title }],
+            publishedTime,
+            modifiedTime: publishedTime,
+            section: "Islamic spirituality",
         },
         twitter: {
             card: "summary_large_image",
             title: article.title,
             description: article.description,
-            images: [imageUrl],
-            site: "@najoomi",
-        },
-        icons: {
-            icon: "/favicon.ico",
-        },
-        metadataBase: new URL("https://www.najoomi.in"),
-        category: "Religion, Spirituality, Islamic Guidance",
-        other: {
-            "theme-color": "#fde68a",
-            "copyright": `Najoomi © ${year}`,
-            "generator": "Next.js",
-            "revisit-after": "7 days",
-            "distribution": "global",
-            "rating": "general",
-            "audience": "all",
-            "subject": article.title,
-            "summary": article.description,
-            "classification": "Religion, Spirituality, Islamic Guidance",
-            "apple-mobile-web-app-capable": "yes",
-            "apple-mobile-web-app-title": "Najoomi",
-            "apple-mobile-web-app-status-bar-style": "black-translucent",
-            "Content-Language": "en",
-            "X-UA-Compatible": "IE=edge",
-            "dc.title": article.title,
-            "dc.description": article.description,
-            "dc.publisher": "Najoomi",
-            "dc.language": "en",
-            "dc.subject": article.title,
-            "dc.rights": `Najoomi © ${year}`,
+            images: [image],
         },
     };
 }
 
-export default async function Page({ params }: any) {
+export default async function Page({ params }: Params) {
     const { id } = await params;
     const article = articles.find((r) => r.id === id);
     if (!article) return notFound();
+
+    const url = absoluteUrl(`/resources/${article.id}`);
+    const isoDate = toIsoDate(article.date);
+    const displayDate = isoDate
+        ? new Date(isoDate).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+        : article.date;
+    const otherArticles = articles
+        .filter((a) => a.id !== article.id)
+        .slice(0, 3)
+        .map((a) => ({ href: `/resources/${a.id}`, title: a.title, description: a.description }));
+    const services = serviceInfo
+        .slice(0, 6)
+        .map((s) => ({ href: `/services/${s.id}`, title: s.title, description: s.description }));
 
     return (
         <>
@@ -89,99 +91,44 @@ export default async function Page({ params }: any) {
                 image={article.image}
                 contentBody={article.contentBody}
                 faqs={article.faqs}
-            />
-            {article.faqs && article.faqs.length > 0 && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "FAQPage",
-                            "mainEntity": article.faqs.map(faq => ({
-                                "@type": "Question",
-                                "name": faq.question,
-                                "acceptedAnswer": {
-                                    "@type": "Answer",
-                                    "text": faq.answer
-                                }
-                            }))
-                        })
-                    }}
-                />
-            )}
-
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "Article",
-                        mainEntityOfPage: {
-                            "@type": "WebPage",
-                            "@id": `https://www.najoomi.in/resources/${article.id}`
-                        },
-                        headline: article.title,
-                        description: article.description,
-                        image: [article.image.startsWith('http') ? article.image : `https://www.najoomi.in${article.image}`],
-                        publisher: {
-                            "@type": "Organization",
-                            name: "Najoomi",
-                            logo: {
-                                "@type": "ImageObject",
-                                url: "https://www.najoomi.in/najoomi-logo.png"
-                            }
-                        },
-                        datePublished: article.date,
-                        dateModified: article.date,
-                        articleSection: "Spirituality",
-                        articleBody: article.description,
-                        url: `https://www.najoomi.in/resources/${article.id}`,
-                        inLanguage: "en"
-                    })
-                }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "BreadcrumbList",
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-                                name: "Resources",
-                                item: "https://www.najoomi.in/resources"
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-                                name: article.title,
-                                item: `https://www.najoomi.in/resources/${article.id}`
-                            }
-                        ]
-                    })
-                }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                date={displayDate}
+                isoDate={isoDate}
+            >
+                <RelatedLinks heading="Keep Reading" links={otherArticles} />
+                <RelatedLinks heading="Get Personal Guidance" links={services} />
+            </Article>
+            {article.faqs && article.faqs.length > 0 && <JsonLd data={faqJsonLd(article.faqs)} />}
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BlogPosting",
+                    "@id": `${url}#article`,
+                    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+                    headline: article.title,
+                    description: article.description,
+                    image: [absoluteUrl(article.image)],
+                    datePublished: isoDate,
+                    dateModified: isoDate,
+                    author: {
                         "@type": "Organization",
-                        name: "Najoomi",
-                        url: "https://www.najoomi.in",
-                        logo: {
-                            "@type": "ImageObject",
-                            url: "https://www.najoomi.in/najoomi-logo.png"
-                        },
-                        sameAs: [
-                            "https://twitter.com/najoomi",
-                            "https://facebook.com/najoomi",
-                            "https://instagram.com/najoomi"
-                        ]
-                    })
+                        "@id": ORGANIZATION_ID,
+                        name: SITE_NAME,
+                        url: absoluteUrl("/about"),
+                    },
+                    publisher: { "@id": ORGANIZATION_ID },
+                    isPartOf: { "@id": WEBSITE_ID },
+                    articleSection: article.category,
+                    keywords: article.keywords,
+                    inLanguage: "en-IN",
+                    url,
                 }}
+            />
+            <JsonLd
+                data={breadcrumbJsonLd([
+                    { name: "Home", path: "/" },
+                    { name: "Resources", path: "/resources" },
+                    { name: article.title, path: `/resources/${article.id}` },
+                ])}
             />
         </>
     );

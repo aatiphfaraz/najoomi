@@ -2,11 +2,33 @@ import Image from "next/image";
 import { articles } from "../constants/articles";
 import Button from "../components/ui/Button";
 import Link from "next/link";
+import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbJsonLd, toIsoDate } from "../lib/seo";
 
 
 export default function ResourcesPage() {
     return (
         <div className=" min-h-screen flex flex-col">
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "Blog",
+                    "@id": absoluteUrl("/resources"),
+                    url: absoluteUrl("/resources"),
+                    name: "Najoomi Resources",
+                    description: "Articles and guides on Islamic spirituality, emotional wellbeing and faith-based healing.",
+                    publisher: { "@id": ORGANIZATION_ID },
+                    inLanguage: "en-IN",
+                    blogPost: articles.map((article) => ({
+                        "@type": "BlogPosting",
+                        headline: article.title,
+                        description: article.description,
+                        url: absoluteUrl(`/resources/${article.id}`),
+                        datePublished: toIsoDate(article.date),
+                        image: absoluteUrl(article.image),
+                    })),
+                }}
+            />
+            <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Resources", path: "/resources" }])} />
 
             {/* Decorative Islamic/Magical Touches */}
             <div className="absolute right-12 top-24 z-0 opacity-25 pointer-events-none select-none">

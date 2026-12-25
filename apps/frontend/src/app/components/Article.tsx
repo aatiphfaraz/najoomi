@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import FAQAccordion from "./FAQAccordion";
 
 export interface ArticleProps {
@@ -9,6 +10,12 @@ export interface ArticleProps {
   image: string;
   contentBody: React.ReactNode;
   backHref?: string;
+  /** Human-readable publish date, shown under the title when provided. */
+  date?: string;
+  /** ISO 8601 publish date for the <time> element. */
+  isoDate?: string;
+  /** Extra sections (e.g. related links) rendered after the FAQ. */
+  children?: React.ReactNode;
   faqs: {
     question: string;
     answer: string;
@@ -21,8 +28,12 @@ const Article: React.FC<ArticleProps> = ({
   image,
   contentBody,
   backHref = "/resources",
+  date,
+  isoDate,
+  children,
   faqs,
 }) => {
+  const sectionName = backHref === "/services" ? "Services" : "Resources";
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden">
       {/* Bottom Left: Star */}
@@ -83,16 +94,28 @@ const Article: React.FC<ArticleProps> = ({
             </svg>
           </div>
 
-          {/* Back Link inside card */}
-          <a href={backHref} className="mb-4 inline-flex items-center gap-1 text-primary underline underline-offset-4 decoration-[#fde68a] hover:text-[#b6894a] font-medium w-fit">
-            <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            {backHref === "/services" ? "Back to Services" : "Back to Resources"}
-          </a>
+          {/* Breadcrumb navigation */}
+          <nav aria-label="Breadcrumb" className="mb-4 text-sm font-medium text-gray-600">
+            <ol className="flex flex-wrap items-center gap-1">
+              <li>
+                <Link href="/" className="text-primary underline underline-offset-4 decoration-[#fde68a] hover:text-[#b6894a]">Home</Link>
+              </li>
+              <li aria-hidden="true">›</li>
+              <li>
+                <Link href={backHref} className="text-primary underline underline-offset-4 decoration-[#fde68a] hover:text-[#b6894a]">{sectionName}</Link>
+              </li>
+              <li aria-hidden="true">›</li>
+              <li aria-current="page" className="text-gray-500 line-clamp-1">{title}</li>
+            </ol>
+          </nav>
           <h1 className="text-3xl md:text-4xl font-extrabold text-[#15577a] mb-4 drop-shadow-md leading-tight">
             {title}
           </h1>
+          {date && (
+            <p className="text-sm text-gray-500 -mt-2">
+              Published <time dateTime={isoDate}>{date}</time> · By the Najoomi editorial team
+            </p>
+          )}
           <div className="mb-6">
             <div className="w-full h-64 rounded-3xl overflow-hidden shadow-lg border border-[#fde68a]/30 relative">
               <Image src={image} alt={title} fill className="object-cover w-full h-full" priority />
@@ -117,7 +140,9 @@ const Article: React.FC<ArticleProps> = ({
         </article>
         {/* FAQ Section */}
 
-        <FAQAccordion faqs={faqs} />
+        {faqs && faqs.length > 0 && <FAQAccordion faqs={faqs} />}
+
+        {children}
 
       </main>
     </div>

@@ -1,88 +1,79 @@
 import { notFound } from "next/navigation";
-import Article from "../../components/Article";
 import type { Metadata } from "next";
+import Article from "../../components/Article";
+import RelatedLinks from "../../components/RelatedLinks";
 import { serviceInfo } from "../../constants/services";
+import { articles } from "../../constants/articles";
+import {
+    JsonLd,
+    ORGANIZATION_ID,
+    SITE_NAME,
+    WEBSITE_ID,
+    absoluteUrl,
+    breadcrumbJsonLd,
+    faqJsonLd,
+} from "../../lib/seo";
 
+type Params = { params: Promise<{ id: string }> };
 
-export async function generateMetadata({ params }: any): Promise<Metadata> {
+// Pre-render every service page at build time.
+export function generateStaticParams() {
+    return serviceInfo.map((service) => ({ id: service.id }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { id } = await params;
     const service = serviceInfo.find((r) => r.id === id);
     if (!service) {
         return {
             title: "Service Not Found | Najoomi",
             description: "This service could not be found.",
+            robots: { index: false, follow: true },
         };
     }
-    const url = `https://www.najoomi.in/services/${service.id}`;
-    const year = new Date().getFullYear();
+    const url = absoluteUrl(`/services/${service.id}`);
+    const image = absoluteUrl(service.image);
+    const keywords = service.keywords
+        ? service.keywords.split(",").map((k) => k.trim()).filter(Boolean)
+        : [service.title, "Najoomi", "Islamic guidance", "online consultation"];
     return {
-        title: `${service.title} | Najoomi`,
+        title: `${service.title} | ${SITE_NAME}`,
         description: service.description,
-        keywords: [service.title, "Najoomi", "Islamic Guidance", "Spiritual Services"],
-        publisher: "Najoomi",
-        robots: {
-            index: true,
-            follow: true,
-            googleBot: { index: true, follow: true },
-        },
+        keywords,
+        category: "Islamic spiritual guidance",
+        alternates: { canonical: url },
         openGraph: {
             title: service.title,
             description: service.description,
             url,
-            type: "article",
-            siteName: "Najoomi",
-            locale: "en_US",
-            images: [service.image.startsWith('http') ? service.image : `https://www.najoomi.in${service.image}`],
-            publishedTime: year + "-01-01",
-            tags: [service.title],
-            section: "Spirituality",
+            type: "website",
+            siteName: SITE_NAME,
+            locale: "en_IN",
+            images: [{ url: image, alt: service.title }],
         },
         twitter: {
             card: "summary_large_image",
             title: service.title,
             description: service.description,
-            images: [service.image.startsWith('http') ? service.image : `https://www.najoomi.in${service.image}`],
-            site: "@najoomi",
-        },
-        icons: {
-            icon: "/favicon.ico",
-        },
-        metadataBase: new URL("https://www.najoomi.in"),
-        category: "Religion, Spirituality, Islamic Guidance",
-        other: {
-            "copyright": `Najoomi © ${year}`,
-            "generator": "Next.js",
-            "revisit-after": "7 days",
-            "distribution": "global",
-            "rating": "general",
-            "audience": "all",
-            "subject": service.title,
-            "summary": service.description,
-            "classification": "Religion, Spirituality, Islamic Guidance",
-            "apple-mobile-web-app-capable": "yes",
-            "apple-mobile-web-app-title": "Najoomi",
-            "apple-mobile-web-app-status-bar-style": "black-translucent",
-            "Content-Language": "en",
-            "X-UA-Compatible": "IE=edge",
-            "dc.title": service.title,
-            "dc.description": service.description,
-            "dc.publisher": "Najoomi",
-            "dc.language": "en",
-            "dc.subject": service.title,
-            "dc.rights": `Najoomi © ${year}`,
+            images: [image],
         },
     };
 }
 
-export const viewport = {
-    themeColor: "#fde68a",
-};
-
-export default async function ServiceDetailPage({ params }: any) {
+export default async function ServiceDetailPage({ params }: Params) {
     const { id } = await params;
 
     const service = serviceInfo.find((r) => r.id === id);
     if (!service) return notFound();
+
+    const url = absoluteUrl(`/services/${service.id}`);
+    const otherServices = serviceInfo
+        .filter((s) => s.id !== service.id)
+        .slice(0, 6)
+        .map((s) => ({ href: `/services/${s.id}`, title: s.title, description: s.description }));
+    const relatedArticles = articles
+        .slice(0, 3)
+        .map((a) => ({ href: `/resources/${a.id}`, title: a.title, description: a.description }));
 
     return (
         <>
@@ -93,96 +84,52 @@ export default async function ServiceDetailPage({ params }: any) {
                 contentBody={service.contentBody}
                 faqs={service.faqs}
                 backHref="/services"
-            />
-            {/* FAQPage Schema */}
-            {service.faqs && service.faqs.length > 0 && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "FAQPage",
-                            "mainEntity": service.faqs.map(faq => ({
-                                "@type": "Question",
-                                "name": faq.question,
-                                "acceptedAnswer": {
-                                    "@type": "Answer",
-                                    "text": faq.answer
-                                }
-                            }))
-                        })
-                    }}
-                />
-            )}
-            {/* Service Schema */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "Service",
-                        name: service.title,
-                        description: service.description,
-                        image: [service.image.startsWith('http') ? service.image : `https://www.najoomi.in${service.image}`],
-                        provider: {
-                            "@type": "Organization",
-                            name: "Najoomi",
-                            logo: {
-                                "@type": "ImageObject",
-                                url: "https://www.najoomi.in/najoomi-logo.png"
-                            }
-                        },
-                        areaServed: "Global",
-                        serviceType: "Spiritual Guidance",
-                        url: `https://www.najoomi.in/services/${service.id}`,
-                        inLanguage: "en"
-                    })
+            >
+                <RelatedLinks heading="Explore Other Services" links={otherServices} />
+                <RelatedLinks heading="Read More From Najoomi" links={relatedArticles} />
+            </Article>
+            {service.faqs && service.faqs.length > 0 && <JsonLd data={faqJsonLd(service.faqs)} />}
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "Service",
+                    "@id": `${url}#service`,
+                    name: service.title,
+                    description: service.description,
+                    image: [absoluteUrl(service.image)],
+                    url,
+                    serviceType: "Islamic spiritual guidance",
+                    category: "Islamic spiritual guidance",
+                    provider: { "@id": ORGANIZATION_ID },
+                    areaServed: "Worldwide",
+                    availableChannel: {
+                        "@type": "ServiceChannel",
+                        serviceUrl: absoluteUrl("/practitioners"),
+                        name: "Online video consultation",
+                    },
+                    inLanguage: ["en", "hi", "ur"],
                 }}
             />
-            {/* BreadcrumbList Schema */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "BreadcrumbList",
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-                                name: "Services",
-                                item: "https://www.najoomi.in/services"
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-                                name: service.title,
-                                item: `https://www.najoomi.in/services/${service.id}`
-                            }
-                        ]
-                    })
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "WebPage",
+                    "@id": url,
+                    url,
+                    name: service.title,
+                    description: service.description,
+                    isPartOf: { "@id": WEBSITE_ID },
+                    about: { "@id": `${url}#service` },
+                    primaryImageOfPage: absoluteUrl(service.image),
+                    inLanguage: "en-IN",
                 }}
             />
-            {/* Organization Schema */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "Organization",
-                        name: "Najoomi",
-                        url: "https://www.najoomi.in",
-                        logo: {
-                            "@type": "ImageObject",
-                            url: "https://www.najoomi.in/najoomi-logo.png"
-                        },
-                        sameAs: [
-                            "https://twitter.com/najoomi",
-                            "https://facebook.com/najoomi",
-                            "https://instagram.com/najoomi"
-                        ]
-                    })
-                }}
+            <JsonLd
+                data={breadcrumbJsonLd([
+                    { name: "Home", path: "/" },
+                    { name: "Services", path: "/services" },
+                    { name: service.title, path: `/services/${service.id}` },
+                ])}
             />
         </>
     );
