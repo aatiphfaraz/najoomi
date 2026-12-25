@@ -8,7 +8,7 @@ import {
   FaQuran,
   FaHeart,
   FaHandsHelping,
-  // FaLeaf,
+  FaLeaf,
 } from "react-icons/fa";
 
 export interface Service {
@@ -66,13 +66,13 @@ export const allServices: Service[] = [
     description: "Personal Quran Khani – aapke ghar ke liye, kisi khaas wajah ya yaad ke liye tilawat ka intazam.",
     href: Services.QURAN_KHANI_AND_RECITATION,
   },
-  // {
-  //     icon: <FaLeaf className="text-2xl text-brand-gold" />,
-  //     title: "Prophetic Healing",
-  //     subTitle: "Natural ilaaj – Sunnat ke nuskhe ke saath",
-  //     description: "Kalonji, honey, ajwain – Prophet Muhammad (PBUH) ke nuskhe, aaj bhi sehat aur sukoon ke liye.",
-  //     href: Services.TIBB_E_NABWI,
-  // },
+  {
+    icon: <FaLeaf className="text-2xl text-brand-gold" />,
+    title: "Prophetic Healing",
+    subTitle: "Natural ilaaj – Sunnat ke nuskhe ke saath",
+    description: "Kalonji, honey, ajwain – Prophet Muhammad (PBUH) ke nuskhe, aaj bhi sehat aur sukoon ke liye.",
+    href: Services.TIBB_E_NABWI,
+  },
   {
     icon: <FaUserFriends className="text-2xl text-brand-gold" />,
     title: "Spiritual Baby Names",
@@ -104,20 +104,20 @@ export const allServices: Service[] = [
       "Depression, stress, confusion – Quran aur Sunnat se madad aur mashwara paayein.",
     href: Services.ISLAMIC_COUNSELING,
   },
-  // {
-  //     icon: <span className="text-2xl" role="img" aria-label="dream">🌙</span>,
-  //     title: "Khwabon Ki Tabeer",
-  //     subTitle: "Sapno ka matlab samajhna zaroori hai",
-  //     description: "Ajeeb sapne ya signals mil rahe hain? Islamic dream interpretation se khud ko samjhiye.",
-  //     href: Services.ISLAMIC_DREAM_INTERPRETATION,
-  // },
-  // {
-  //     icon: <FaQuran className="text-2xl text-brand-gold" />,
-  //     title: "Ruqyah & Cleansing",
-  //     subTitle: "Nazar aur jadoo ka Qurani ilaj",
-  //     description: "Qurani ayat se kiya gaya spiritual protection – nazar, jadoo, aur negative energy se bachao.",
-  //     href: Services.RUQYYAH_AND_SPIRITUAL_CLEANSING,
-  // },
+  {
+    icon: <span className="text-2xl" role="img" aria-label="dream">🌙</span>,
+    title: "Khwabon Ki Tabeer",
+    subTitle: "Sapno ka matlab samajhna zaroori hai",
+    description: "Ajeeb sapne ya signals mil rahe hain? Islamic dream interpretation se khud ko samjhiye.",
+    href: Services.ISLAMIC_DREAM_INTERPRETATION,
+  },
+  {
+    icon: <FaQuran className="text-2xl text-brand-gold" />,
+    title: "Ruqyah & Cleansing",
+    subTitle: "Nazar aur jadoo ka Qurani ilaj",
+    description: "Qurani ayat se kiya gaya spiritual protection – nazar, jadoo, aur negative energy se bachao.",
+    href: Services.RUQYYAH_AND_SPIRITUAL_CLEANSING,
+  },
   {
     icon: (
       <span className="text-2xl" role="img" aria-label="istikhara">
