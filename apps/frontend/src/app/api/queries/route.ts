@@ -1,3 +1,4 @@
+import { notifyNewQuery } from "@/app/lib/founder-notify";
 import { getMongoDb } from "@/app/lib/mongo";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -34,6 +35,9 @@ export async function POST(req: NextRequest) {
 
     // Insert into MongoDB
     await collection.insertOne(queryDoc);
+
+    // Email the founders (never throws; awaited so serverless doesn't drop it)
+    await notifyNewQuery(queryDoc);
 
     return NextResponse.json(
       { success: true, message: "Query submitted successfully" },

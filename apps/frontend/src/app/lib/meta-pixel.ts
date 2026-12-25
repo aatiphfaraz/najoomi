@@ -55,7 +55,13 @@ export async function sendMetaConversionEvent(
   eventId?: string
 ) {
   try {
-    const response = await fetch("/api/meta-conversions", {
+    // Relative URLs only work in the browser; the payment webhook calls this
+    // on the server, where fetch needs an absolute URL.
+    const baseUrl =
+      typeof window === "undefined"
+        ? process.env.NEXT_PUBLIC_BASE_URL || "https://www.najoomi.in"
+        : "";
+    const response = await fetch(`${baseUrl}/api/meta-conversions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
