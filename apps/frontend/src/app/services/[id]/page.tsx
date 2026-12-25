@@ -5,6 +5,7 @@ import RelatedLinks from "../../components/RelatedLinks";
 import { serviceInfo } from "../../constants/services";
 import { serviceExtras } from "../../constants/serviceExtras";
 import { articles } from "../../constants/articles";
+import { ServicePageTracker } from "../../components/ServicePageTracker";
 import {
     JsonLd,
     ORGANIZATION_ID,
@@ -78,6 +79,11 @@ export default async function ServiceDetailPage({ params }: Params) {
 
     return (
         <>
+            <ServicePageTracker
+                serviceId={service.id}
+                serviceTitle={service.title}
+                serviceCategory={service.category}
+            />
             <Article
                 title={service.title}
                 description={service.description}

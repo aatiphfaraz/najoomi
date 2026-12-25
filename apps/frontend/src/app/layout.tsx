@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JsonLd, SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "./lib/seo";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClarityProvider } from "./ClarityProvider";
+import { MetaPixelProvider } from "./MetaPixelProvider";
 
 import "./globals.css";
 const geistSans = Geist({
@@ -92,22 +93,6 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script> */}
-        {/* Meta Pixel Code */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `!function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '473204305855898');
-        fbq('track', 'PageView');`,
-          }}
-        />
-        {/* End Meta Pixel Code */}
         {/* Google tag (gtag.js) */}
         <script
           async
@@ -139,6 +124,7 @@ export default function RootLayout({
         <JsonLd data={websiteJsonLd} />
         <NavbarV2 />
         <ClarityProvider projectId="rlhzu2thj4" />
+        <MetaPixelProvider pixelId={"1448392116706871"} />
         {children}
         <Footer />
         <ChatBubble />

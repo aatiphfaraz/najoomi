@@ -3,6 +3,7 @@ import React, { JSX, useState } from "react";
 import UpsellBanner from "../components/UpsellBanner";
 import { CONTACT_FAQS, CONTACT_DETAILS } from "../constants/contact";
 import Button from "../components/ui/Button";
+import { trackMetaDual } from "../lib/meta-pixel";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -14,6 +15,22 @@ export default function ContactPage() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    
+    // Track Contact form submission
+    trackMetaDual(
+      'Contact',
+      {
+        email: form.email,
+        firstName: form.name.split(' ')[0],
+        lastName: form.name.split(' ').slice(1).join(' '),
+        source_url: window.location.href,
+      },
+      {
+        content_name: 'Contact Form',
+        content_category: form.subject,
+      }
+    );
+    
     const mailto = `mailto:najoomi.in@gmail.com?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`;
     window.open(mailto, '_blank');
   }
