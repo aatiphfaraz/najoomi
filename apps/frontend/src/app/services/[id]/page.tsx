@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Article from "../../components/Article";
 import RelatedLinks from "../../components/RelatedLinks";
 import { serviceInfo } from "../../constants/services";
+import { serviceExtras } from "../../constants/serviceExtras";
 import { articles } from "../../constants/articles";
 import {
     JsonLd,
@@ -81,7 +82,12 @@ export default async function ServiceDetailPage({ params }: Params) {
                 title={service.title}
                 description={service.description}
                 image={service.image}
-                contentBody={service.contentBody}
+                contentBody={
+                    <>
+                        {service.contentBody}
+                        {serviceExtras[service.id]}
+                    </>
+                }
                 faqs={service.faqs}
                 backHref="/services"
             >

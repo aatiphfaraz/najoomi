@@ -64,6 +64,7 @@ export default function Footer() {
             <li><Link href="/practitioners" className="hover:text-[#eab308] transition">• Practitioners</Link></li>
             <li><Link href="/about" className="hover:text-[#eab308] transition">• About Us</Link></li>
             <li><Link href="/resources" className="hover:text-[#eab308] transition">• Resources</Link></li>
+            <li><Link href="/tools/ilm-ul-adad-calculator" className="hover:text-[#eab308] transition">• Ilm ul Adad Calculator</Link></li>
             <li><Link href="/contact" className="hover:text-[#eab308] transition">• Contact</Link></li>
           </ul>
         </div>
