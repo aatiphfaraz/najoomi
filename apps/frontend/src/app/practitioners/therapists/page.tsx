@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PractitionerCard from "../../components/PractitionerCard";
 import { Practitioner } from "../../constants/practitioners";
+import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbJsonLd } from "../../lib/seo";
 
 export const metadata: Metadata = {
   title: "Najoomi Therapists | Licensed Islamic Therapists & Counselors",
@@ -16,21 +17,13 @@ export const metadata: Metadata = {
     url: "https://www.najoomi.in/practitioners/therapists",
     siteName: "Najoomi",
     type: "website",
-    images: [
-      {
-        url: "https://www.najoomi.in/najoomi-logo.png",
-        width: 512,
-        height: 512,
-        alt: "Najoomi Logo"
-      }
-    ]
+    images: ["/opengraph-image"]
   },
   twitter: {
     card: "summary_large_image",
     title: "Najoomi Therapists | Licensed Islamic Therapists & Counselors",
     description:
-      "Meet our licensed therapists, dedicated to your mental and emotional well-being with a blend of modern and spiritual techniques. Book a session for faith-based therapy and counseling.",
-    images: ["https://www.najoomi.in/najoomi-logo.png"]
+      "Meet our licensed therapists, dedicated to your mental and emotional well-being with a blend of modern and spiritual techniques. Book a session for faith-based therapy and counseling."
   }
 };
 
@@ -47,6 +40,34 @@ export default async function TherapistsPage() {
 
   return (
     <section className="w-full py-12 flex flex-col items-center">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Najoomi therapists",
+          itemListElement: therapists
+            .filter((p: Practitioner) => p._id !== "coming-soon")
+            .map((p: Practitioner, index: number) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "Person",
+                name: p.name,
+                jobTitle: p.title,
+                image: p.image ? absoluteUrl(p.image) : undefined,
+                knowsAbout: p.specialties,
+                worksFor: { "@id": ORGANIZATION_ID },
+              },
+            })),
+        }}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Practitioners", path: "/practitioners" },
+          { name: "Najoomi therapists", path: "/practitioners/therapists" },
+        ])}
+      />
       <h1 className="text-4xl md:text-5xl font-bold text-primary mb-8 tracking-tight drop-shadow-lg">Our Therapists</h1>
       <p className="mb-10 text-gray-700 text-center max-w-2xl">
         Meet our licensed therapists, dedicated to your mental and emotional well-being with a blend of modern and spiritual techniques

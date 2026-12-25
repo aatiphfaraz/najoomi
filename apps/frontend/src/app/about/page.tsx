@@ -1,10 +1,44 @@
 import React from "react";
+import type { Metadata } from "next";
 import UpsellBanner from "../components/UpsellBanner";
+import { JsonLd, ORGANIZATION_ID, WEBSITE_ID, absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
+
+const ABOUT_TITLE = "About Najoomi | Our Story, Mission & Verified Islamic Practitioners";
+const ABOUT_DESCRIPTION =
+  "Najoomi was created to make authentic, compassionate Islamic guidance accessible. Learn about our mission, our values and how we verify every spiritual guide and therapist.";
+
+export const metadata: Metadata = {
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
+  openGraph: {
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    url: absoluteUrl("/about"),
+    siteName: "Najoomi",
+    type: "website",
+    locale: "en_IN",
+    images: ["/opengraph-image"],
+  },
+  twitter: { card: "summary_large_image", title: ABOUT_TITLE, description: ABOUT_DESCRIPTION, images: ["/opengraph-image"] },
+};
 
 export default function AboutPage() {
-  console.log("AboutPage");
   return (
     <main className="relative min-h-screen bg-gradient-to-br from-white to-[#F1E1C6] pb-20 overflow-x-hidden">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "@id": absoluteUrl("/about"),
+          url: absoluteUrl("/about"),
+          name: ABOUT_TITLE,
+          description: ABOUT_DESCRIPTION,
+          isPartOf: { "@id": WEBSITE_ID },
+          about: { "@id": ORGANIZATION_ID },
+          inLanguage: "en-IN",
+        }}
+      />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
       {/* Gold gradient accent background */}
       <div className="absolute left-0 top-0 w-full h-96  opacity-70 pointer-events-none z-0" />
       <section className="relative max-w-6xl mx-auto px-4 pt-12 z-10 flex flex-col items-center">

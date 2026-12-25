@@ -1,61 +1,44 @@
 import { MetadataRoute } from "next";
 import { articles } from "./constants/articles";
-import { allServices } from "./constants/services";
+import { serviceInfo } from "./constants/services";
+import { absoluteUrl, toIsoDate } from "./lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
-    {
-      url: "https://www.najoomi.in/",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/privacy-policy",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/terms-of-service",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/practitioners",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/practitioners/najoomis",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/practitioners/therapists",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/about",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/contact",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/services",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://www.najoomi.in/resources",
-      lastModified: new Date().toISOString(),
-    },
+  const latestArticleDate = articles
+    .map((article) => toIsoDate(article.date))
+    .filter((date): date is string => Boolean(date))
+    .sort()
+    .pop();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/services"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/practitioners"), changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/practitioners/najoomis"), changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/practitioners/therapists"), changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/resources"), lastModified: latestArticleDate, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/contact"), changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/privacy-policy"), changeFrequency: "yearly", priority: 0.2 },
+    { url: absoluteUrl("/terms-of-service"), changeFrequency: "yearly", priority: 0.2 },
   ];
 
-  const resourceRoutes = articles.map((article) => ({
-    url: `https://www.najoomi.in/resources/${article.id}`,
-    lastModified: article.date ? new Date(article.date).toISOString() : new Date().toISOString(),
+  // Real content dates only: a lastModified that changes on every build teaches crawlers to ignore it.
+  const serviceRoutes: MetadataRoute.Sitemap = serviceInfo.map((service) => ({
+    url: absoluteUrl(`/services/${service.id}`),
+    lastModified: toIsoDate(service.date),
+    changeFrequency: "monthly",
+    priority: 0.9,
+    images: [absoluteUrl(service.image)],
   }));
 
-  // Service detail routes
-  const serviceRoutes = allServices.map((service) => ({
-    url: `https://www.najoomi.in/services/${service.href}`,
-    lastModified: new Date().toISOString(),
+  const resourceRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
+    url: absoluteUrl(`/resources/${article.id}`),
+    lastModified: toIsoDate(article.date),
+    changeFrequency: "monthly",
+    priority: 0.7,
+    images: [absoluteUrl(article.image)],
   }));
 
-  return [...staticRoutes, ...resourceRoutes, ...serviceRoutes,];
+  return [...staticRoutes, ...serviceRoutes, ...resourceRoutes];
 }

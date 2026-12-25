@@ -1,0 +1,41 @@
+import { articles } from "../constants/articles";
+import { serviceInfo } from "../constants/services";
+import { CONTACT_FAQS } from "../constants/contact";
+import { absoluteUrl } from "../lib/seo";
+
+export const dynamic = "force-static";
+
+/** /llms.txt – a plain-text map of the site for AI assistants and answer engines. */
+export function GET() {
+  const lines = [
+    "# Najoomi",
+    "",
+    "> Najoomi (najoomi.in) is an online platform based in New Delhi, India that connects Muslims with verified Islamic spiritual guides (Najoomis) and faith-based therapists. Consultations are private, held online by video call, and rooted in the Quran and Sunnah.",
+    "",
+    "Najoomi offers Istikhara guidance, Ilm-e-Ramal readings, Ruqyah and spiritual cleansing, Islamic dream interpretation, personalised dua and Quranic healing, marriage and relationship guidance, and Islamic counseling. Sessions are booked online with a chosen practitioner and paid for securely.",
+    "",
+    "## Services",
+    ...serviceInfo.map((s) => `- [${s.title}](${absoluteUrl(`/services/${s.id}`)}): ${s.description}`),
+    "",
+    "## Articles",
+    ...articles.map((a) => `- [${a.title}](${absoluteUrl(`/resources/${a.id}`)}): ${a.description}`),
+    "",
+    "## Practitioners",
+    `- [All practitioners](${absoluteUrl("/practitioners")}): Overview of Najoomi's spiritual guides and therapists.`,
+    `- [Najoomis](${absoluteUrl("/practitioners/najoomis")}): Islamic spiritual guides for Istikhara, Ramal, Ruqyah and dream interpretation.`,
+    `- [Therapists](${absoluteUrl("/practitioners/therapists")}): Faith-based therapists and Islamic counselors.`,
+    "",
+    "## About and contact",
+    `- [About Najoomi](${absoluteUrl("/about")}): Our story, mission and how practitioners are verified.`,
+    `- [Contact](${absoluteUrl("/contact")}): Email najoomi.in@gmail.com. Based in New Delhi, India.`,
+    `- [Privacy Policy](${absoluteUrl("/privacy-policy")})`,
+    `- [Terms of Service](${absoluteUrl("/terms-of-service")})`,
+    "",
+    "## Common questions",
+    ...CONTACT_FAQS.map((f) => `- ${f.question} ${f.answer}`),
+    "",
+  ];
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

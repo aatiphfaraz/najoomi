@@ -1,12 +1,27 @@
 import ServiceCard from "../components/ServiceCard";
-import { allServices } from "../constants/services";
+import { allServices, serviceInfo } from "../constants/services";
+import { JsonLd, absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
 
 
 export default function ServicesPage() {
   return (
 
     <section className="relative max-w-6xl mx-auto pt-12 z-10 flex flex-col items-center">
-      <h1 className="text-4xl md:text-5xl font-bold text-primary mb-2 tracking-tight drop-shadow-lg">All Services</h1>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Najoomi Islamic spiritual services",
+          itemListElement: serviceInfo.map((service, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: service.title,
+            url: absoluteUrl(`/services/${service.id}`),
+          })),
+        }}
+      />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
+      <h1 className="text-4xl md:text-5xl font-bold text-primary mb-2 tracking-tight drop-shadow-lg">Islamic Spiritual Services</h1>
       <p className="mb-10 text-gray-700 text-center max-w-2xl">
         Explore our comprehensive range of spiritual and wellness services designed to guide, heal, and empower you
       </p>

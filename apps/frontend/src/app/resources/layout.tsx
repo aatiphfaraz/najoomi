@@ -4,20 +4,20 @@ import UpsellBanner from "../components/UpsellBanner";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Resources & Knowledge | Najoomi",
+    title: "Islamic Spirituality Articles & Guides | Najoomi Resources",
     description: "Explore Najoomi's collection of articles, guides, and insights on Islamic spiritual practices, dream interpretation, and personal development.",
     keywords: [
         "Islamic", "Spirituality", "Dream", "Ruqyah", "Istikhara", "Guidance", "Healing", "Faith", "Najoomi", "Resources"
     ],
     openGraph: {
-        title: "Resources & Knowledge | Najoomi",
+        title: "Islamic Spirituality Articles & Guides | Najoomi Resources",
         description: "Explore Najoomi's collection of articles, guides, and insights on Islamic spiritual practices, dream interpretation, and personal development.",
         url: "https://www.najoomi.in/resources",
         type: "website",
         siteName: "Najoomi",
         images: [
             {
-                url: "https://www.najoomi.in/seo-resources-banner.png",
+                url: "https://www.najoomi.in/resources/spiritually-healthy-mind-islam.jpg",
                 width: 1200,
                 height: 630,
                 alt: "Najoomi Resources Banner"
@@ -26,12 +26,10 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Resources & Knowledge | Najoomi",
+        title: "Islamic Spirituality Articles & Guides | Najoomi Resources",
         description: "Explore Najoomi's collection of articles, guides, and insights on Islamic spiritual practices, dream interpretation, and personal development.",
-        images: ["https://www.najoomi.in/seo-resources-banner.png"]
+        images: ["https://www.najoomi.in/resources/spiritually-healthy-mind-islam.jpg"]
     },
-    metadataBase: new URL("https://www.najoomi.in"),
-    themeColor: "#fde68a"
 };
 
 export default function RootLayout({

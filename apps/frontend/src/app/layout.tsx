@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { JsonLd, SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "./lib/seo";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClarityProvider } from "./ClarityProvider";
 
@@ -13,71 +14,49 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-import { CONTACT_DETAILS } from "./constants/contact";
-
-const email =
-  CONTACT_DETAILS.find((item) => item.type === "Email")?.value[0] || "";
-const address =
-  CONTACT_DETAILS.find((item) => item.type === "Office")?.value[0] || "";
-const phone =
-  CONTACT_DETAILS.find((item) => item.type === "Phone")?.value[0] || "";
-const hours =
-  CONTACT_DETAILS.find((item) => item.type === "Hours")?.value[0] || "";
+const SITE_TITLE = "Najoomi | Online Istikhara, Ruqyah, Ilm-e-Ramal & Islamic Counseling";
+const SITE_DESCRIPTION =
+  "Book online Istikhara, Ilm-e-Ramal, Ruqyah, dream interpretation and Islamic counseling with verified spiritual guides and therapists on Najoomi.";
 
 export const metadata: Metadata = {
-  title: "Najoomi | Authentic Islamic Spiritual & Therapy Guidance",
-  description:
-    "Najoomi offers authentic Islamic spiritual guidance, dream interpretation, ruqyah, and faith-based therapy. Connect with certified practitioners and therapists for clarity, healing, and support.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: "Islamic spiritual guidance",
   keywords: [
     "Najoomi",
-    "Islamic guidance",
-    "spirituality",
-    "dream interpretation",
-    "ruqyah",
-    "therapy",
-    "counseling",
-    "faith-based",
-    "mental health",
-    "astrology",
-    "healing",
-    "practitioners",
-    "therapists",
-    "New Delhi",
-    "India",
-    "online consultation",
-    "Muslim counselors",
+    "online istikhara",
+    "ilm-e-ramal",
+    "ruqyah online",
+    "Islamic dream interpretation",
+    "Islamic counseling",
+    "Muslim therapist online",
+    "personalised dua",
     "Quranic healing",
+    "roohani ilaj",
+    "Islamic spiritual guidance",
+    "marriage guidance in Islam",
+    "faith-based therapy",
+    "India",
   ],
-  openGraph: {
-    title: "Najoomi | Authentic Islamic Spiritual & Therapy Guidance",
-    description:
-      "Najoomi connects you to certified Islamic practitioners and therapists for spiritual and mental well-being. Book a consultation for dream interpretation, ruqyah, and more.",
-    url: "https://www.najoomi.in",
-    siteName: "Najoomi",
-    type: "website",
-    images: [
-      {
-        url: "https://www.najoomi.in/najoomi-logo.png",
-        width: 512,
-        height: 512,
-        alt: "Najoomi Logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Najoomi | Authentic Islamic Spiritual & Therapy Guidance",
-    description:
-      "Najoomi connects you to certified Islamic practitioners and therapists for spiritual and mental well-being. Book a consultation for dream interpretation, ruqyah, and more.",
-    images: ["https://www.najoomi.in/najoomi-logo.png"],
-  },
-  metadataBase: new URL("https://www.najoomi.in"),
   // "./" resolves against the current route, so every page gets a self-referencing canonical on www
   alternates: {
     canonical: "./",
   },
-
-  themeColor: "#fde68a",
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
   robots: {
     index: true,
     follow: true,
@@ -94,12 +73,10 @@ export const metadata: Metadata = {
     shortcut: "/najoomi-logo.png",
     apple: "/najoomi-logo.png",
   },
-  other: {
-    "contact:email": email,
-    "contact:address": address,
-    "contact:phone": phone,
-    "contact:hours": hours,
-  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fde68a",
 };
 
 import Footer from "./components/Footer";
@@ -159,6 +136,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <NavbarV2 />
         <ClarityProvider projectId="rlhzu2thj4" />
         {children}
