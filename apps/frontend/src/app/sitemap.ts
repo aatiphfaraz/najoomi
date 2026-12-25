@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/services"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/tools/ilm-ul-adad-calculator"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/practitioners"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/practitioners/najoomis"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/practitioners/therapists"), changeFrequency: "weekly", priority: 0.8 },

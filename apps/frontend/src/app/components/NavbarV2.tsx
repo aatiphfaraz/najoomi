@@ -55,6 +55,7 @@ export default function NavbarV2() {
               { href: '/', label: 'Home' },
               { href: '/services', label: 'Services' },
               { href: '/practitioners', label: 'Practitioners' },
+              { href: '/tools/ilm-ul-adad-calculator', label: 'Adad Calculator' },
               { href: '/resources', label: 'Resources' },
               { href: '/about', label: 'About' }
             ].map(link => (
@@ -121,6 +122,7 @@ export default function NavbarV2() {
                   { href: "/", label: "Home" },
                   { href: "/services", label: "Services" },
                   { href: "/practitioners", label: "Practitioners" },
+                  { href: "/tools/ilm-ul-adad-calculator", label: "Adad Calculator" },
                   { href: "/resources", label: "Resources" },
                   { href: "/about", label: "About" },
                 ];

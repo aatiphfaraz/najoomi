@@ -1,7 +1,9 @@
 import { Article } from "@/types/articleType";
 import React from "react";
+import { moreArticles } from "./moreArticles";
 
 export const articles: Article[] = [
+  ...moreArticles,
   {
     id: "why-do-i-feel-uneasy-even-when-everything-looks-fine",
     title:
