@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     title: "Najoomi Practitioners | Authentic Islamic Spiritual Guides",
     description:
       "Meet Najoomi's certified practitioners for dream interpretation, ruqyah, and Islamic spiritual counseling. Book a session with trusted scholars and healers.",
-    url: "https://najoomi.in/practitioners",
+    url: "https://www.najoomi.in/practitioners",
     siteName: "Najoomi",
     type: "website",
     images: [
       {
-        url: "https://najoomi.in/najoomi-logo.png",
+        url: "https://www.najoomi.in/najoomi-logo.png",
         width: 512,
         height: 512,
         alt: "Najoomi Logo"
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Najoomi Practitioners | Authentic Islamic Spiritual Guides",
     description:
       "Meet Najoomi's certified practitioners for dream interpretation, ruqyah, and Islamic spiritual counseling. Book a session with trusted scholars and healers.",
-    images: ["https://najoomi.in/najoomi-logo.png"]
+    images: ["https://www.najoomi.in/najoomi-logo.png"]
   }
 };
 

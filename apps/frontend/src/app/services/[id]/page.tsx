@@ -123,18 +123,18 @@ export default async function ServiceDetailPage({ params }: any) {
                         "@type": "Service",
                         name: service.title,
                         description: service.description,
-                        image: [service.image.startsWith('http') ? service.image : `https://najoomi.in${service.image}`],
+                        image: [service.image.startsWith('http') ? service.image : `https://www.najoomi.in${service.image}`],
                         provider: {
                             "@type": "Organization",
                             name: "Najoomi",
                             logo: {
                                 "@type": "ImageObject",
-                                url: "https://najoomi.in/najoomi-logo.png"
+                                url: "https://www.najoomi.in/najoomi-logo.png"
                             }
                         },
                         areaServed: "Global",
                         serviceType: "Spiritual Guidance",
-                        url: `https://najoomi.in/services/${service.id}`,
+                        url: `https://www.najoomi.in/services/${service.id}`,
                         inLanguage: "en"
                     })
                 }}
@@ -151,13 +151,13 @@ export default async function ServiceDetailPage({ params }: any) {
                                 "@type": "ListItem",
                                 position: 1,
                                 name: "Services",
-                                item: "https://najoomi.in/services"
+                                item: "https://www.najoomi.in/services"
                             },
                             {
                                 "@type": "ListItem",
                                 position: 2,
                                 name: service.title,
-                                item: `https://najoomi.in/services/${service.id}`
+                                item: `https://www.najoomi.in/services/${service.id}`
                             }
                         ]
                     })
@@ -171,10 +171,10 @@ export default async function ServiceDetailPage({ params }: any) {
                         "@context": "https://schema.org",
                         "@type": "Organization",
                         name: "Najoomi",
-                        url: "https://najoomi.in",
+                        url: "https://www.najoomi.in",
                         logo: {
                             "@type": "ImageObject",
-                            url: "https://najoomi.in/najoomi-logo.png"
+                            url: "https://www.najoomi.in/najoomi-logo.png"
                         },
                         sameAs: [
                             "https://twitter.com/najoomi",

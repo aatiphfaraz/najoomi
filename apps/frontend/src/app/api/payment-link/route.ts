@@ -73,7 +73,7 @@ export async function POST(
           customer_phone: phone,
         },
         order_meta: {
-          return_url: `${isSandbox ? "http://localhost:3000" : "https://najoomi.in"}/booking/success/${booking_id}`,
+          return_url: `${isSandbox ? "http://localhost:3000" : "https://www.najoomi.in"}/booking/success/${booking_id}`,
           notify_url: `https://najoomi.vercel.app/api/cashfree-webhook`,
         },
         order_note: "Najoomi Booking Payment",

@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     title: "Najoomi Therapists | Licensed Islamic Therapists & Counselors",
     description:
       "Meet our licensed therapists, dedicated to your mental and emotional well-being with a blend of modern and spiritual techniques. Book a session for faith-based therapy and counseling.",
-    url: "https://najoomi.in/practitioners/therapists",
+    url: "https://www.najoomi.in/practitioners/therapists",
     siteName: "Najoomi",
     type: "website",
     images: [
       {
-        url: "https://najoomi.in/najoomi-logo.png",
+        url: "https://www.najoomi.in/najoomi-logo.png",
         width: 512,
         height: 512,
         alt: "Najoomi Logo"
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Najoomi Therapists | Licensed Islamic Therapists & Counselors",
     description:
       "Meet our licensed therapists, dedicated to your mental and emotional well-being with a blend of modern and spiritual techniques. Book a session for faith-based therapy and counseling.",
-    images: ["https://najoomi.in/najoomi-logo.png"]
+    images: ["https://www.najoomi.in/najoomi-logo.png"]
   }
 };
 

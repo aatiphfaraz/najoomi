@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const resourceRoutes = articles.map((article) => ({
-    url: `https://najoomi.in/resources/${article.id}`,
+    url: `https://www.najoomi.in/resources/${article.id}`,
     lastModified: article.date ? new Date(article.date).toISOString() : new Date().toISOString(),
   }));
 

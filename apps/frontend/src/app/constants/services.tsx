@@ -459,12 +459,12 @@ export const serviceInfo: Article[] = [
                 name: "Najoomi.in",
                 logo: {
                   "@type": "ImageObject",
-                  url: "https://najoomi.in/najoomi-logo.png",
+                  url: "https://www.najoomi.in/najoomi-logo.png",
                 },
               },
               mainEntityOfPage: {
                 "@type": "WebPage",
-                "@id": "https://najoomi.in/services/ilm-e-ramal",
+                "@id": "https://www.najoomi.in/services/ilm-e-ramal",
               },
               datePublished: "2025-05-18",
               dateModified: "2025-05-18",

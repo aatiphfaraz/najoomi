@@ -12,12 +12,12 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Resources & Knowledge | Najoomi",
         description: "Explore Najoomi's collection of articles, guides, and insights on Islamic spiritual practices, dream interpretation, and personal development.",
-        url: "https://najoomi.in/resources",
+        url: "https://www.najoomi.in/resources",
         type: "website",
         siteName: "Najoomi",
         images: [
             {
-                url: "https://najoomi.in/seo-resources-banner.png",
+                url: "https://www.najoomi.in/seo-resources-banner.png",
                 width: 1200,
                 height: 630,
                 alt: "Najoomi Resources Banner"
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Resources & Knowledge | Najoomi",
         description: "Explore Najoomi's collection of articles, guides, and insights on Islamic spiritual practices, dream interpretation, and personal development.",
-        images: ["https://najoomi.in/seo-resources-banner.png"]
+        images: ["https://www.najoomi.in/seo-resources-banner.png"]
     },
-    metadataBase: new URL("https://najoomi.in"),
+    metadataBase: new URL("https://www.najoomi.in"),
     themeColor: "#fde68a"
 };
 
