@@ -141,7 +141,7 @@ export default function ContactPage() {
 
 
       </main>
-      <UpsellBanner primaryCtaHref="/consultation" secondaryCtaHref="/services" />
+      <UpsellBanner primaryCtaHref="/practitioners" secondaryCtaHref="/services" />
     </div>
   );
 }

@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
             description: "This article could not be found.",
         };
     }
-    const url = `https://najoomi.in/resources/${article.id}`;
+    const url = `https://www.najoomi.in/resources/${article.id}`;
     const year = new Date().getFullYear();
     const keywords = article.keywords;
-    const imageUrl = article.image.startsWith('http') ? article.image : `https://najoomi.in${article.image}`;
+    const imageUrl = article.image.startsWith('http') ? article.image : `https://www.najoomi.in${article.image}`;
     return {
         title: `${article.title} | Najoomi`,
         description: article.description,
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
         icons: {
             icon: "/favicon.ico",
         },
-        metadataBase: new URL("https://najoomi.in"),
+        metadataBase: new URL("https://www.najoomi.in"),
         category: "Religion, Spirituality, Islamic Guidance",
         other: {
             "theme-color": "#fde68a",
@@ -118,24 +118,24 @@ export default async function Page({ params }: any) {
                         "@type": "Article",
                         mainEntityOfPage: {
                             "@type": "WebPage",
-                            "@id": `https://najoomi.in/resources/${article.id}`
+                            "@id": `https://www.najoomi.in/resources/${article.id}`
                         },
                         headline: article.title,
                         description: article.description,
-                        image: [article.image.startsWith('http') ? article.image : `https://najoomi.in${article.image}`],
+                        image: [article.image.startsWith('http') ? article.image : `https://www.najoomi.in${article.image}`],
                         publisher: {
                             "@type": "Organization",
                             name: "Najoomi",
                             logo: {
                                 "@type": "ImageObject",
-                                url: "https://najoomi.in/najoomi-logo.png"
+                                url: "https://www.najoomi.in/najoomi-logo.png"
                             }
                         },
                         datePublished: article.date,
                         dateModified: article.date,
                         articleSection: "Spirituality",
                         articleBody: article.description,
-                        url: `https://najoomi.in/resources/${article.id}`,
+                        url: `https://www.najoomi.in/resources/${article.id}`,
                         inLanguage: "en"
                     })
                 }}
@@ -151,13 +151,13 @@ export default async function Page({ params }: any) {
                                 "@type": "ListItem",
                                 position: 1,
                                 name: "Resources",
-                                item: "https://najoomi.in/resources"
+                                item: "https://www.najoomi.in/resources"
                             },
                             {
                                 "@type": "ListItem",
                                 position: 2,
                                 name: article.title,
-                                item: `https://najoomi.in/resources/${article.id}`
+                                item: `https://www.najoomi.in/resources/${article.id}`
                             }
                         ]
                     })
@@ -170,10 +170,10 @@ export default async function Page({ params }: any) {
                         "@context": "https://schema.org",
                         "@type": "Organization",
                         name: "Najoomi",
-                        url: "https://najoomi.in",
+                        url: "https://www.najoomi.in",
                         logo: {
                             "@type": "ImageObject",
-                            url: "https://najoomi.in/najoomi-logo.png"
+                            url: "https://www.najoomi.in/najoomi-logo.png"
                         },
                         sameAs: [
                             "https://twitter.com/najoomi",

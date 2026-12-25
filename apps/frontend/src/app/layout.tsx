@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title: "Najoomi | Authentic Islamic Spiritual & Therapy Guidance",
     description:
       "Najoomi connects you to certified Islamic practitioners and therapists for spiritual and mental well-being. Book a consultation for dream interpretation, ruqyah, and more.",
-    url: "https://najoomi.in",
+    url: "https://www.najoomi.in",
     siteName: "Najoomi",
     type: "website",
     images: [
@@ -72,6 +72,10 @@ export const metadata: Metadata = {
     images: ["https://www.najoomi.in/najoomi-logo.png"],
   },
   metadataBase: new URL("https://www.najoomi.in"),
+  // "./" resolves against the current route, so every page gets a self-referencing canonical on www
+  alternates: {
+    canonical: "./",
+  },
 
   themeColor: "#fde68a",
   robots: {
