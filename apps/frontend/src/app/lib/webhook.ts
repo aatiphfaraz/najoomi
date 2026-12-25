@@ -4,9 +4,29 @@ import { getCalendlySchedulingLink } from '@/app/lib/calendly';
 import { getMongoDb } from '@/app/lib/mongo';
 import { createMeetEvent } from './google-calendar';
 import { parseDateTimeWithMoment } from './datetime-util';
+import { notifyBookingFailure, notifyBookingSuccess } from './founder-notify';
 
 export function extractBookingId(body: any): string | null {
   return body?.data?.customer_details?.customer_id || null;
+}
+
+/**
+ * Cashfree sends PAYMENT_SUCCESS_WEBHOOK, PAYMENT_FAILED_WEBHOOK and
+ * PAYMENT_USER_DROPPED_WEBHOOK to the same notify_url. Returns the failure
+ * status, or null if this is a success (or an unrecognised payload, which
+ * keeps the previous behaviour of treating it as success).
+ */
+function getPaymentFailure(body: any): { status: string; reason?: string; paymentId?: string } | null {
+  const type: string = body?.type || '';
+  const payment = body?.data?.payment;
+  const status: string | undefined = payment?.payment_status;
+  const failed = /FAILED|USER_DROPPED/.test(type) || (status !== undefined && status !== 'SUCCESS');
+  if (!failed) return null;
+  return {
+    status: status || type,
+    reason: body?.data?.error_details?.error_description || payment?.payment_message || undefined,
+    paymentId: payment?.cf_payment_id ? String(payment.cf_payment_id) : undefined,
+  };
 }
 
 export async function ensureCalendlyLink(booking: any): Promise<string | null> {
@@ -50,6 +70,31 @@ export async function handleWebhook(body: any) {
     return { status: 'error', message: 'Booking not found', statusCode: 404 };
   }
 
+  const failure = getPaymentFailure(body);
+  if (failure) {
+    const db = await getMongoDb();
+    const bookings = db.collection(COLLECTION_NAME);
+    // Record the failed attempt; $addToSet dedupes Cashfree webhook retries so
+    // we only email once per failed payment attempt.
+    const attemptKey = failure.paymentId || `${failure.status}-${body?.event_time || ''}`;
+    const result = await bookings.updateOne(
+      { booking_id: booking.booking_id },
+      {
+        $addToSet: { failed_payment_attempts: attemptKey },
+        $set: {
+          // Don't downgrade a booking that already went through
+          ...(booking.status === 'scheduled' ? {} : { status: 'payment_failed' }),
+          last_payment_error: failure.reason || failure.status,
+          updatedAt: new Date(),
+        },
+      }
+    );
+    if (result.modifiedCount > 0) {
+      await notifyBookingFailure(booking, `Payment ${failure.status}`, failure.reason);
+    }
+    return { status: 'ok', message: 'Failed payment recorded', statusCode: 200 };
+  }
+
   // booking.slot: "02:00 PM - 02:30 PM"
   // booking.date: "24/05/2025"
   const [slotStart, slotEnd] = booking.slot.split('-').map((s: string) => s.trim());
@@ -61,6 +106,11 @@ export async function handleWebhook(body: any) {
   if (!booking.meet_link) {
     const scheduleMeet = await createMeetEvent(start, end, booking.practitioner_email, booking.email);
     if (!scheduleMeet) {
+      await notifyBookingFailure(
+        booking,
+        'PAID, but Google Meet scheduling failed — needs manual follow-up',
+        'createMeetEvent returned no link'
+      );
       return { status: 'error', message: 'Failed to get scheduling link', statusCode: 500 };
     }
     const db = await getMongoDb();
@@ -68,6 +118,9 @@ export async function handleWebhook(body: any) {
     await bookings.updateOne({ booking_id: booking.booking_id }, {
       $set: { meet_link: scheduleMeet, status: 'scheduled', updatedAt: new Date() },
     });
+    // Only on first successful processing (meet_link didn't exist yet), so
+    // Cashfree retries don't spam us.
+    await notifyBookingSuccess({ ...booking, meet_link: scheduleMeet });
   }
 
   return { status: 'ok', message: 'Webhook received successfully', statusCode: 200 };
