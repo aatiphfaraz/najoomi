@@ -1,4 +1,5 @@
 import { Booking } from "@/app/lib/booking";
+import { notifyBookingFailure } from "@/app/lib/founder-notify";
 import { getMongoDb } from "@/app/lib/mongo";
 import { CFEnvironment, Cashfree } from 'cashfree-pg';
 import { NextRequest, NextResponse } from "next/server";
@@ -110,6 +111,12 @@ export async function POST(
         }
       );
       console.error("Payment API error:", err?.response?.data || err);
+      const errData = err?.response?.data;
+      await notifyBookingFailure(
+        initialBooking,
+        "Payment initialization (Cashfree order creation)",
+        errData?.message || err?.message || JSON.stringify(errData ?? String(err))
+      );
       return new Response(JSON.stringify({ error: "Payment initialization failed. Please check your details and try again." }), { status: 500 });
     }
   } catch (err: any) {
