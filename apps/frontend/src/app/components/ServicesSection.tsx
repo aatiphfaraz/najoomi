@@ -28,7 +28,9 @@ export default function ServicesSection() {
   React.useEffect(() => {
     // Only update after mount (client-side only)
     const handleResize = () => setChunkSize(getChunkSize());
+
     handleResize(); // Set initial value on mount
+
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -191,7 +193,9 @@ function DesktopServicesCarousel() {
   React.useEffect(() => {
     // Only update after mount (client-side only)
     const handleResize = () => setChunkSize(getChunkSize());
+
     handleResize(); // Set initial value on mount
+
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);

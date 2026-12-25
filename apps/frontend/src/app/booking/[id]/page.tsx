@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import PaymentModal from "./PaymentModal";
 import { Practitioner } from "../../constants/practitioners";
@@ -8,6 +8,7 @@ import Button from "@/app/components/ui/Button";
 import PractitionerStandardsGrid from "@/app/components/PractitionerStandardsGrid";
 import Link from "next/link";
 import Clarity from '@microsoft/clarity';
+import { trackMetaEvent } from "../../lib/meta-pixel";
 
 // @ts-expect-error Ignore type for Next.js dynamic route props
 export default function BookingPage(props) {
@@ -29,6 +30,17 @@ export default function BookingPage(props) {
         if (isMounted && data.practitioners) {
           const found = data.practitioners.find((p: Practitioner) => p._id === id);
           setPractitioner(found || null);
+          
+          // Track ViewContent for practitioner page
+          if (found) {
+            trackMetaEvent('ViewContent', {
+              content_name: found.name,
+              content_ids: [found._id],
+              content_type: 'practitioner',
+              content_category: found.category || 'Spiritual Guidance',
+            });
+          }
+          
           return found;
         } else {
           if (isMounted) setPractitioner(null);
@@ -75,10 +87,26 @@ export default function BookingPage(props) {
 
   const [selectedDay, setSelectedDay] = useState(0);
   const [selectedTime, setSelectedTime] = useState(0);
+  
   // Calendly API integration
   // Mock 5 days starting from today
   const [days, setDays] = useState<{ date: string; active: boolean }[]>([]);
   const [slots, setSlots] = useState<Record<string, { start: string; end: string }[]>>({});
+
+  // Declared after `days` and `slots`: the dependency array below reads them during render.
+  // Track when a time slot is selected
+  useEffect(() => {
+    if (selectedDay >= 0 && selectedTime >= 0 && days[selectedDay] && slots[days[selectedDay]?.date]) {
+      const selectedSlot = slots[days[selectedDay].date][selectedTime];
+      if (selectedSlot && practitioner) {
+        trackMetaEvent('Schedule', {
+          content_name: `${practitioner.name} - ${days[selectedDay].date} ${selectedSlot.start}`,
+          content_ids: [practitioner._id],
+          content_type: 'booking_slot',
+        });
+      }
+    }
+  }, [selectedDay, selectedTime, days, slots, practitioner]);
   const [loading, setLoading] = useState(true);
   // Payment Modal Form State
   const [showPaymentForm, setShowPaymentForm] = useState(false);

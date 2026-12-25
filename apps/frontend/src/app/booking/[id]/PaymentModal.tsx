@@ -2,6 +2,7 @@ import React from "react";
 import Button from "@/app/components/ui/Button";
 import { load } from "@cashfreepayments/cashfree-js";
 import Clarity from '@microsoft/clarity';
+import { trackMetaDual } from "@/app/lib/meta-pixel";
 
 
 interface PaymentModalProps {
@@ -133,13 +134,23 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 phone
               });
             }
-            if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
-              window.fbq('trackCustom', 'PaymentInitiated', {
-                name,
+            // Track InitiateCheckout event with Meta Pixel (client + server)
+            trackMetaDual(
+              'InitiateCheckout',
+              {
                 email,
-                phone
-              });
-            }
+                phone,
+                firstName: name.split(' ')[0],
+                lastName: name.split(' ').slice(1).join(' '),
+                source_url: window.location.href,
+              },
+              {
+                content_name: 'Booking',
+                content_category: 'Service',
+                value: parseFloat(price) || 0,
+                currency: 'INR',
+              }
+            );
             // Clarity event for payment initiation
             if (typeof Clarity !== 'undefined') {
               if (typeof Clarity.setTag === 'function') {
