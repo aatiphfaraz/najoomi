@@ -6,9 +6,14 @@ export const HOME_FAQS = [
       "Najoomi is an online platform that connects Muslims with verified Islamic spiritual guides (Najoomis) and faith-based therapists. You can book a private consultation for guidance rooted in the Quran and Sunnah.",
   },
   {
+    question: "What does the word Najoomi mean?",
+    answer:
+      "Najoomi (نجومی) is an Urdu and Persian word that comes from the Arabic najm, meaning star. It traditionally refers to someone learned in Ilm-e-Najoom, the study of the stars. On Najoomi.in the word is used for our spiritual guides, whose guidance is based on the Quran and Sunnah rather than fortune-telling.",
+  },
+  {
     question: "What services does Najoomi offer?",
     answer:
-      "Najoomi offers Istikhara guidance, Ilm-e-Ramal readings, Ruqyah and spiritual cleansing, Islamic dream interpretation, personalised dua and Quranic healing, marriage and relationship guidance, and Islamic counseling.",
+      "Najoomi offers Istikhara guidance, Ilm-e-Ramal readings, Ilm-e-Adad (Islamic numerology), Quran Khani, Ruqyah and spiritual cleansing, Islamic dream interpretation, personalised dua and Quranic healing, marriage and relationship guidance, and Islamic counseling.",
   },
   {
     question: "How does an online consultation work?",

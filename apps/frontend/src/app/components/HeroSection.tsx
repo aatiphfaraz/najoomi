@@ -154,42 +154,61 @@ export default function HeroSection() {
         touchEndX.current = null;
     };
 
-    const slide = slides[current];
-
     return (
         <div
-            className="relative min-h-[340px] sm:min-h-[480px] px-2 sm:px-4 flex items-center overflow-hidden transition-all duration-500"
+            className="relative min-h-[340px] sm:min-h-[480px] px-2 sm:px-4 flex items-center overflow-hidden"
             tabIndex={0}
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
             aria-label="Hero carousel"
+            aria-roledescription="carousel"
         >
-            {/* Background image and overlay */}
-            <div className="absolute inset-0 -z-10 transition-all duration-700">
-                <Image
-                    fill
-                    src={slide.image}
-                    alt={slide.alt}
-                    className="w-full h-full object-cover object-center"
-                    priority
-                />
+            {/* Background images: all slides are stacked and cross-fade, so changing slide
+                never swaps the largest image on screen (keeps LCP on the first slide). */}
+            <div className="absolute inset-0 -z-10">
+                {slides.map((s, idx) => (
+                    <Image
+                        key={s.image}
+                        fill
+                        sizes="100vw"
+                        src={s.image}
+                        alt={s.alt}
+                        className={`w-full h-full object-cover object-center transition-opacity duration-700 ${idx === current ? "opacity-100" : "opacity-0"}`}
+                        priority={idx === 0}
+                        loading={idx === 0 ? undefined : "lazy"}
+                        aria-hidden={idx !== current}
+                    />
+                ))}
                 <div className="absolute inset-0 bg-black/10" />
             </div>
-            {/* Decorative Islamic/magical elements (placeholder) */}
 
-            <section className="max-w-xl py-10 sm:py-16 px-3 sm:px-6 text-white lg:ml-16">
-                <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight mb-2">
-                    {slide.title}
-                </h1>
-                <p className="mb-5 text-md sm:text-lg md:text-xl text-gray-200 max-w-lg">
-                    {slide.description}
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                    {slide.actions}
-                </div>
-            </section>
+            {/* Slide copy: every slide shares one grid cell, so the block keeps the height of the
+                tallest slide and the page does not shift when the carousel advances. */}
+            <div className="grid max-w-xl lg:ml-16">
+                {slides.map((s, idx) => {
+                    const active = idx === current;
+                    // One <h1> per page: the first slide carries it, the rest are styled the same.
+                    const Heading = idx === 0 ? "h1" : "p";
+                    return (
+                        <section
+                            key={s.image}
+                            aria-hidden={!active}
+                            className={`col-start-1 row-start-1 py-10 sm:py-16 px-3 sm:px-6 text-white transition-opacity duration-500 ${active ? "opacity-100" : "opacity-0 invisible pointer-events-none"}`}
+                        >
+                            <Heading className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight mb-2">
+                                {s.title}
+                            </Heading>
+                            <p className="mb-5 text-md sm:text-lg md:text-xl text-gray-200 max-w-lg">
+                                {s.description}
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-3">
+                                {s.actions}
+                            </div>
+                        </section>
+                    );
+                })}
+            </div>
         </div>
     );
 }
-

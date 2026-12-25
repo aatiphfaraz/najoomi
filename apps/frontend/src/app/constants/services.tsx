@@ -477,7 +477,7 @@ export const serviceInfo: Article[] = [
   {
     id: Services.QURAN_KHANI_AND_RECITATION,
     title:
-      "Quran Khani & Recitation Services — Blessings & Barakah with Quranic Recitations",
+      "Quran Khani at Home & Online — Quran Recitation Services for Barakah",
     description:
       "Experience the blessings of the Holy Quran through personalized recitations, group khatams, and spiritual gatherings arranged with sincerity and ease.",
     date: "2025-05-18",
@@ -1370,7 +1370,7 @@ export const serviceInfo: Article[] = [
   {
     id: Services.ILM_E_ADAD,
     title:
-      "Ilm-e-Adad: Islamic Numerology for Life Guidance, Compatibility & Divine Insight",
+      "Ilm-e-Adad (Ilm ul Adad): Islamic Numerology by Name & Date of Birth",
     description:
       "Discover the hidden meanings of numbers in Islam with Ilm-e-Adad. Decode your name, birth date, and life path using the spiritual science of Islamic numerology to align with your divine destiny.",
     date: "2025-01-01",

@@ -69,9 +69,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/najoomi-logo.png",
-    shortcut: "/najoomi-logo.png",
-    apple: "/najoomi-logo.png",
+    icon: [{ url: "/icon-96.png", sizes: "96x96", type: "image/png" }],
+    shortcut: "/icon-96.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -91,7 +91,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/najoomi-logo.png" type="image/png" />
         {/* <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script> */}
         {/* Meta Pixel Code */}
         <script
