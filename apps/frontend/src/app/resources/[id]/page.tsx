@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const url = absoluteUrl(`/resources/${article.id}`);
     const image = absoluteUrl(article.image);
     const publishedTime = toIsoDate(article.date);
+    const modifiedTime = toIsoDate(article.updated) ?? publishedTime;
     return {
         title: `${article.title} | ${SITE_NAME}`,
         description: article.description,
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
             locale: "en_IN",
             images: [{ url: image, alt: article.title }],
             publishedTime,
-            modifiedTime: publishedTime,
+            modifiedTime,
             section: "Islamic spirituality",
         },
         twitter: {
@@ -76,6 +77,9 @@ export default async function Page({ params }: Params) {
 
     const url = absoluteUrl(`/resources/${article.id}`);
     const isoDate = toIsoDate(article.date);
+    const isoUpdated = toIsoDate(article.updated);
+    const formatDate = (iso: string) =>
+        new Date(iso).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
     const displayDate = isoDate
         ? new Date(isoDate).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
         : article.date;
@@ -96,6 +100,8 @@ export default async function Page({ params }: Params) {
                 contentBody={article.contentBody}
                 faqs={article.faqs}
                 date={displayDate}
+                updatedDate={isoUpdated ? formatDate(isoUpdated) : undefined}
+                isoUpdated={isoUpdated}
                 isoDate={isoDate}
                 eyebrow={(article.category || "").split(",")[0].trim() || undefined}
             >
@@ -113,7 +119,7 @@ export default async function Page({ params }: Params) {
                     description: article.description,
                     image: [absoluteUrl(article.image)],
                     datePublished: isoDate,
-                    dateModified: isoDate,
+                    dateModified: isoUpdated ?? isoDate,
                     author: {
                         "@type": "Organization",
                         "@id": ORGANIZATION_ID,

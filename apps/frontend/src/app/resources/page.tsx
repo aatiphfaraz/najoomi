@@ -60,9 +60,9 @@ export default function ResourcesPage() {
                     lead="From the Quran and Sunnah, with Arabic, Roman transliteration and meaning in English and Hinglish"
                     action={{ href: "/resources/duas", label: "View all duas" }}
                 />
-                <div className="hscroll [--hscroll-w:62%] md:grid md:auto-rows-fr md:grid-cols-3 md:gap-3 lg:grid-cols-5">
+                <div className="hscroll [--hscroll-w:70%] md:grid md:auto-rows-fr md:grid-cols-3 md:gap-4 lg:grid-cols-5">
                     {duas.map((dua) => (
-                        <DuaTile key={dua.id} dua={dua} />
+                        <DuaTile key={dua.id} dua={dua} layout="stack" />
                     ))}
                 </div>
             </section>

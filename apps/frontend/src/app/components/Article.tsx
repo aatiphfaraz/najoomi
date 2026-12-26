@@ -15,6 +15,10 @@ export interface ArticleProps {
   date?: string;
   /** ISO 8601 publish date for the <time> element. */
   isoDate?: string;
+  /** Human-readable date of the last revision, shown after the publish date when provided. */
+  updatedDate?: string;
+  /** ISO 8601 date of the last revision. */
+  isoUpdated?: string;
   /** Small label above the title (e.g. the category). */
   eyebrow?: string;
   /** Booking button shown in the header and again after the body. */
@@ -36,6 +40,8 @@ const Article: React.FC<ArticleProps> = ({
   backHref = "/resources",
   date,
   isoDate,
+  updatedDate,
+  isoUpdated,
   eyebrow,
   cta,
   children,
@@ -61,7 +67,13 @@ const Article: React.FC<ArticleProps> = ({
           <div className="flex flex-col gap-5">
             {date && (
               <p className="text-[13px] text-[#9fb6c3]">
-                Published <time dateTime={isoDate}>{date}</time> · By the Najoomi editorial team
+                Published <time dateTime={isoDate}>{date}</time>
+                {updatedDate && (
+                  <>
+                    {" "}· Updated <time dateTime={isoUpdated}>{updatedDate}</time>
+                  </>
+                )}{" "}
+                · By the Najoomi editorial team
               </p>
             )}
             {cta && (

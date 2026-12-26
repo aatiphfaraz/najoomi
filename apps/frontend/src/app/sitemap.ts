@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const resourceRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
     url: absoluteUrl(`/resources/${article.id}`),
-    lastModified: toIsoDate(article.date),
+    lastModified: toIsoDate(article.updated) ?? toIsoDate(article.date),
     changeFrequency: "monthly",
     priority: 0.7,
     images: [absoluteUrl(article.image)],

@@ -54,9 +54,9 @@ export default function DuasPage() {
         crumbs={[{ name: "Home", path: "/" }, { name: "Resources", path: "/resources" }, { name: "Duas" }]}
       />
       <section className="container-x py-9 md:py-12">
-        <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4 lg:grid-cols-5">
           {duas.map((dua) => (
-            <DuaTile key={dua.id} dua={dua} />
+            <DuaTile key={dua.id} dua={dua} layout="stack" />
           ))}
         </div>
         <p className="mt-7 max-w-2xl text-[0.9rem] leading-relaxed text-mute">
