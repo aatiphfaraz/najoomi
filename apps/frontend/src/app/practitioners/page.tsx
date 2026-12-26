@@ -47,22 +47,27 @@ export default function PractitionersPage() {
   return (
     <>
       <PageHero title="Meet Our Practitioners" />
-      <section className="container-x py-12 md:py-12">
-        <div className="grid auto-rows-fr gap-4 md:grid-cols-2">
+      <section className="container-x py-8 md:py-12">
+        {/* Side by side on every screen. On phones each card is short: icon, name, one line and a link. */}
+        <div className="grid auto-rows-fr grid-cols-2 gap-3 md:gap-4">
           {GROUPS.map((g) => (
             <Link
               key={g.href}
               href={g.href}
-              className="card card-hover group flex h-full flex-col p-7 sm:p-10 lg:p-14"
+              className="card card-hover group flex h-full flex-col p-4 sm:p-7 lg:p-9"
             >
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold-light text-gold">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold-light text-gold sm:h-14 sm:w-14 [&_svg]:h-6 [&_svg]:w-6 sm:[&_svg]:h-[30px] sm:[&_svg]:w-[30px]">
                 {g.icon}
               </span>
-              <span className="eyebrow mt-8">{g.eyebrow}</span>
-              <h2 className="mt-3 text-[2.4rem] font-medium leading-none text-primary md:text-[3rem]">{g.title}</h2>
-              <p className="lead mt-4 max-w-[460px]">{g.text}</p>
-              <span className="mt-auto block pt-9">
-                <span className="link-underline group-hover:text-gold-deep">{g.cta}</span>
+              <span className="eyebrow mt-6 hidden sm:block">{g.eyebrow}</span>
+              <h2 className="mt-3.5 text-[1.6rem] font-medium leading-none text-primary sm:mt-2.5 sm:text-[2.1rem] md:text-[2.5rem]">{g.title}</h2>
+              <span className="mt-1.5 block text-[0.8rem] font-semibold leading-snug text-gold-deep sm:hidden">{g.eyebrow}</span>
+              <p className="lead mt-3 hidden max-w-[460px] sm:block">{g.text}</p>
+              <span className="mt-auto block pt-4 sm:pt-6">
+                <span className="link-underline text-sm group-hover:text-gold-deep sm:text-base">
+                  <span className="sm:hidden">Explore →</span>
+                  <span className="hidden sm:inline">{g.cta}</span>
+                </span>
               </span>
             </Link>
           ))}
