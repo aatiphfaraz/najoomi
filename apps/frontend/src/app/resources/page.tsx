@@ -1,21 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
-import { articles } from "../constants/articles";
-import ArticleCard from "../components/ArticleCard";
+import DuaTile from "../components/DuaTile";
 import PageHero from "../components/ui/PageHero";
+import SectionHeading from "../components/ui/SectionHeading";
+import { duas } from "../constants/duas";
+import { PUBLISH_REVALIDATE_SECONDS, liveArticles } from "../lib/publishing";
 import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbJsonLd, toIsoDate } from "../lib/seo";
+
+// Rebuilt hourly so a scheduled article appears on its date without a deploy.
+export const revalidate = PUBLISH_REVALIDATE_SECONDS;
 
 /** "2026-12-25" and "January 10, 2026" both read as "25 December 2026"; anything unparseable is shown as written. */
 function displayDate(date?: string) {
     const iso = toIsoDate(date);
     return iso
-        ? new Date(iso).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+        ? new Date(iso).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })
         : date;
 }
 
 export default function ResourcesPage() {
-    const featured = articles[0];
-    const featuredTag = (featured.category || "").split(",")[0].trim();
+    const articles = liveArticles();
 
     return (
         <>
@@ -48,53 +52,48 @@ export default function ResourcesPage() {
                 crumbs={[{ name: "Home", path: "/" }, { name: "Resources" }]}
             />
 
-            <div className="container-x pt-12 md:pt-12">
-                {/* Featured article */}
-                <section aria-label="Featured article">
-                    <Link
-                        href={`/resources/${featured.id}`}
-                        className="card card-hover group grid overflow-hidden lg:grid-cols-2"
-                    >
-                        <span className="relative block aspect-[3/2] overflow-hidden bg-[#09435d] lg:aspect-auto lg:min-h-[420px]">
-                            <Image
-                                src={featured.image}
-                                alt={featured.title}
-                                fill
-                                priority
-                                sizes="(min-width: 1024px) 600px, 100vw"
-                                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                            />
-                        </span>
-                        <span className="flex flex-col justify-center p-6 sm:p-9 lg:p-12">
-                            <span className="eyebrow !tracking-[0.22em]">
-                                Featured Article{featuredTag && <span className="text-mute"> · {featuredTag}</span>}
-                            </span>
-                            <h2 className="mt-4 font-display text-[1.9rem] font-semibold leading-[1.15] text-primary transition-colors group-hover:text-gold-deep md:text-[2.5rem]">
-                                {featured.title}
-                            </h2>
-                            <span className="lead mt-4 block">{featured.description}</span>
-                            <span className="mt-4 block text-sm text-mute">{displayDate(featured.date)}</span>
-                            <span className="link-underline mt-7 self-start">Read article →</span>
-                        </span>
-                    </Link>
-                </section>
+            {/* Duas: one compact tile per need */}
+            <section className="container-x pt-9 md:pt-11">
+                <SectionHeading
+                    title="Duas for Every Need"
+                    lead="From the Quran and Sunnah, with Arabic, Roman transliteration and meaning in English and Hinglish"
+                    action={{ href: "/resources/duas", label: "View all duas" }}
+                />
+                <div className="hscroll [--hscroll-w:62%] md:grid md:auto-rows-fr md:grid-cols-3 md:gap-3 lg:grid-cols-5">
+                    {duas.map((dua) => (
+                        <DuaTile key={dua.id} dua={dua} />
+                    ))}
+                </div>
+            </section>
 
-                {/* All other articles */}
-                <section aria-label="More articles" className="mt-14 border-t border-line pt-12 md:mt-12 md:pt-16">
-                    <div className="grid auto-rows-fr gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
-                        {articles.slice(1).map((r) => (
-                            <ArticleCard
-                                key={r.id}
-                                id={r.id}
-                                title={r.title}
-                                image={r.image}
-                                category={r.category}
-                                description={r.description}
-                            />
-                        ))}
-                    </div>
-                </section>
-            </div>
+            {/* Articles: compact rows, newest first */}
+            <section className="container-x pt-10 md:pt-12">
+                <SectionHeading title="Articles" lead="Guides and explanations from the Najoomi team" />
+                <ul className="grid auto-rows-fr gap-3 md:grid-cols-2 md:gap-4">
+                    {articles.map((article) => {
+                        const tag = (article.category || "").split(",")[0].trim();
+                        return (
+                            <li key={article.id}>
+                                <Link href={`/resources/${article.id}`} className="card card-hover group flex h-full items-center gap-4 !rounded-2xl p-3 pr-4">
+                                    <span className="relative block h-[84px] w-[112px] shrink-0 overflow-hidden rounded-xl bg-[#09435d] sm:h-[92px] sm:w-[132px]">
+                                        <Image src={article.image} alt="" fill sizes="132px" className="object-cover" />
+                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="eyebrow block !text-[0.64rem] !tracking-[0.18em]">
+                                            {tag}
+                                            {tag && displayDate(article.date) ? " · " : ""}
+                                            <span className="font-normal normal-case tracking-normal text-mute">{displayDate(article.date)}</span>
+                                        </span>
+                                        <span className="mt-1 block font-display text-[1.15rem] font-semibold leading-[1.2] text-primary transition-colors group-hover:text-gold-deep sm:text-[1.25rem]">
+                                            {article.title}
+                                        </span>
+                                    </span>
+                                </Link>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </section>
         </>
     );
 }

@@ -28,6 +28,7 @@ export default function Footer() {
               <li><Link href="/practitioners" className={linkClass}>Practitioners</Link></li>
               <li><Link href="/tools/ilm-ul-adad-calculator" className={linkClass}>Adad Calculator</Link></li>
               <li><Link href="/resources" className={linkClass}>Resources</Link></li>
+              <li><Link href="/resources/duas" className={linkClass}>Duas</Link></li>
               <li><Link href="/about" className={linkClass}>About Us</Link></li>
               <li><Link href="/contact" className={linkClass}>Contact</Link></li>
             </ul>

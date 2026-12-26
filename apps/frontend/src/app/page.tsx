@@ -10,6 +10,9 @@ import FAQAccordion from "./components/FAQAccordion";
 import { HOME_FAQS } from "./constants/homeFaqs";
 import { JsonLd, faqJsonLd } from "./lib/seo";
 
+// Rebuilt hourly so the latest-articles row picks up scheduled articles.
+export const revalidate = 3600;
+
 export default function HomePage() {
   return (
     <main className="relative flex flex-col items-stretch">

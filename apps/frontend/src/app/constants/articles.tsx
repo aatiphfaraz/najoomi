@@ -1,8 +1,13 @@
 import { Article } from "@/types/articleType";
 import React from "react";
 import { moreArticles } from "./moreArticles";
+import { articlesBatchA } from "./articlesBatchA";
+import { articlesBatchB } from "./articlesBatchB";
 
+// Order here does not matter for display: lists sort by date and hide future-dated (scheduled) articles.
 export const articles: Article[] = [
+  ...articlesBatchA,
+  ...articlesBatchB,
   ...moreArticles,
   {
     id: "why-do-i-feel-uneasy-even-when-everything-looks-fine",

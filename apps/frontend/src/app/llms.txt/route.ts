@@ -1,12 +1,15 @@
-import { articles } from "../constants/articles";
+import { duas } from "../constants/duas";
+import { liveArticles } from "../lib/publishing";
 import { serviceInfo } from "../constants/services";
 import { CONTACT_FAQS } from "../constants/contact";
 import { absoluteUrl } from "../lib/seo";
 
-export const dynamic = "force-static";
+// Static, rebuilt hourly so scheduled articles appear on their date.
+export const revalidate = 3600;
 
 /** /llms.txt – a plain-text map of the site for AI assistants and answer engines. */
 export function GET() {
+  const articles = liveArticles();
   const lines = [
     "# Najoomi",
     "",
@@ -19,6 +22,10 @@ export function GET() {
     "",
     "## Tools",
     `- [Ilm ul Adad Calculator](${absoluteUrl("/tools/ilm-ul-adad-calculator")}): Free Abjad calculator for the number of a name, a date of birth and name compatibility for marriage.`,
+    "",
+    "## Duas",
+    `- [Duas for every need](${absoluteUrl("/resources/duas")}): Authentic duas from the Quran and Sunnah with Arabic, Roman transliteration, meaning in English and Hinglish, and source.`,
+    ...duas.map((d) => `- [${d.title}](${absoluteUrl(`/resources/duas/${d.id}`)}): ${d.answer}`),
     "",
     "## Articles",
     ...articles.map((a) => `- [${a.title}](${absoluteUrl(`/resources/${a.id}`)}): ${a.description}`),

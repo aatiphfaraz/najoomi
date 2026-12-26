@@ -4,7 +4,7 @@ import Article from "../../components/Article";
 import RelatedLinks from "../../components/RelatedLinks";
 import { serviceInfo } from "../../constants/services";
 import { serviceExtras } from "../../constants/serviceExtras";
-import { articles } from "../../constants/articles";
+import { PUBLISH_REVALIDATE_SECONDS, liveArticles } from "../../lib/publishing";
 import { ServicePageTracker } from "../../components/ServicePageTracker";
 import {
     JsonLd,
@@ -19,6 +19,8 @@ import {
 type Params = { params: Promise<{ id: string }> };
 
 // Pre-render every service page at build time.
+export const revalidate = PUBLISH_REVALIDATE_SECONDS;
+
 export function generateStaticParams() {
     return serviceInfo.map((service) => ({ id: service.id }));
 }
@@ -73,7 +75,7 @@ export default async function ServiceDetailPage({ params }: Params) {
         .filter((s) => s.id !== service.id)
         .slice(0, 6)
         .map((s) => ({ href: `/services/${s.id}`, title: s.title, description: s.description }));
-    const relatedArticles = articles
+    const relatedArticles = liveArticles()
         .slice(0, 3)
         .map((a) => ({ href: `/resources/${a.id}`, title: a.title, description: a.description }));
 

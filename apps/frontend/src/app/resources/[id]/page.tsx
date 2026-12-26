@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Article from "../../components/Article";
 import RelatedLinks from "../../components/RelatedLinks";
-import { articles } from "../../constants/articles";
+import { PUBLISH_REVALIDATE_SECONDS, getLiveArticle, liveArticles } from "../../lib/publishing";
 import { serviceInfo } from "../../constants/services";
 import {
     JsonLd,
@@ -17,14 +17,17 @@ import {
 
 type Params = { params: Promise<{ id: string }> };
 
-// Pre-render every article at build time.
+// A scheduled article (future date) returns 404 until its date; the hourly rebuild then publishes it.
+export const revalidate = PUBLISH_REVALIDATE_SECONDS;
+
+// Pre-render every published article at build time.
 export function generateStaticParams() {
-    return articles.map((article) => ({ id: article.id }));
+    return liveArticles().map((article) => ({ id: article.id }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { id } = await params;
-    const article = articles.find((r) => r.id === id);
+    const article = getLiveArticle(id);
     if (!article) {
         return {
             title: "Article Not Found | Najoomi",
@@ -67,7 +70,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function Page({ params }: Params) {
     const { id } = await params;
-    const article = articles.find((r) => r.id === id);
+    const article = getLiveArticle(id);
     if (!article) return notFound();
 
     const url = absoluteUrl(`/resources/${article.id}`);
@@ -75,7 +78,7 @@ export default async function Page({ params }: Params) {
     const displayDate = isoDate
         ? new Date(isoDate).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
         : article.date;
-    const otherArticles = articles
+    const otherArticles = liveArticles()
         .filter((a) => a.id !== article.id)
         .slice(0, 3)
         .map((a) => ({ href: `/resources/${a.id}`, title: a.title, description: a.description }));
