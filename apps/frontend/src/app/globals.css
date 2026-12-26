@@ -152,8 +152,11 @@
     user-select: none;
     transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s;
   }
-  .btn:hover {
-    transform: translateY(-1px);
+  /* Lift only where there is a real pointer; on touch screens :hover sticks after a tap. */
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-1px);
+    }
   }
   .btn:active {
     transform: translateY(0) scale(0.98);
@@ -215,10 +218,17 @@
   .card-hover {
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
   }
-  .card-hover:hover {
-    transform: translateY(-3px);
+  /* Lift only where there is a real pointer. On touch screens :hover sticks after a tap, and a
+     lifted card inside a swipe row gets its top border clipped by the row. */
+  @media (hover: hover) and (pointer: fine) {
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-gold-light);
+      box-shadow: 0 24px 50px -30px rgba(21, 87, 122, 0.45);
+    }
+  }
+  .card-hover:active {
     border-color: var(--color-gold-light);
-    box-shadow: 0 24px 50px -30px rgba(21, 87, 122, 0.45);
   }
   .chip {
     display: inline-flex;
@@ -247,7 +257,9 @@
       margin-inline: -1.25rem;
       padding-inline: 1.25rem;
       scroll-padding-inline: 1.25rem;
-      padding-bottom: 0.25rem;
+      /* Room above and below so borders, focus rings and shadows are never clipped by the scroll box. */
+      padding-block: 6px 10px;
+      margin-block: -6px -6px;
     }
     .hscroll::-webkit-scrollbar {
       display: none;
