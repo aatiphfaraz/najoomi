@@ -1,5 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
+import PhoneLink, { queryMessage } from "./PhoneLink";
 
 type ChatQuery = {
   id: string;
@@ -13,13 +14,6 @@ const formatWhen = (iso: string) => {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   return date.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
-};
-
-/** wa.me needs digits only, with a country code; a bare ten-digit number is treated as Indian. */
-const whatsappLink = (phone: string) => {
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length < 10) return null;
-  return `https://wa.me/${digits.length === 10 ? `91${digits}` : digits}`;
 };
 
 const pagePath = (url: string) => {
@@ -86,17 +80,11 @@ const QueriesTable: React.FC = () => {
               <tr><td colSpan={4} className="py-8 text-center text-mute">No queries yet.</td></tr>
             ) : (
               queries.map((q) => {
-                const wa = whatsappLink(q.phone);
                 return (
                   <tr key={q.id} className="align-top hover:bg-sand/60">
                     <td className="whitespace-nowrap border border-line px-4 py-2 text-mute">{formatWhen(q.createdAt)}</td>
                     <td className="whitespace-nowrap border border-line px-4 py-2">
-                      {q.phone}
-                      {wa && (
-                        <a href={wa} target="_blank" rel="noopener noreferrer" className="ml-2 font-semibold text-primary underline decoration-gold underline-offset-2">
-                          WhatsApp
-                        </a>
-                      )}
+                      <PhoneLink phone={q.phone} message={queryMessage(q.query)} />
                     </td>
                     <td className="min-w-[260px] whitespace-pre-wrap break-words border border-line px-4 py-2">{q.query}</td>
                     <td className="border border-line px-4 py-2 text-mute">{pagePath(q.pageUrl)}</td>
