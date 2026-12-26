@@ -33,7 +33,7 @@ const testimonials = [
   },
 ];
 
-/** Client stories on a deep-blue band, one at a time, with the mandala as a motif. */
+/** Client stories on a light card, one at a time, with the mandala as a motif. Light on purpose: it sits right after the dark mission band. */
 export default function TestimonialsSection() {
   const [current, setCurrent] = useState(0);
   const [sliderRef, slider] = useKeenSlider<HTMLDivElement>({
@@ -53,27 +53,27 @@ export default function TestimonialsSection() {
 
   return (
     <section className="container-x" aria-label="What our clients say">
-      <div className="night-band relative overflow-hidden rounded-[1.5rem] px-6 py-9 sm:px-10 md:rounded-[1.75rem] md:px-12 md:py-11">
+      <div className="relative overflow-hidden rounded-[1.5rem] border border-line bg-paper px-6 py-9 sm:px-10 md:rounded-[1.75rem] md:px-12 md:py-11">
         <Image
           src="/najoomi-logo.png"
           alt=""
           width={500}
           height={500}
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 top-1/2 w-[240px] -translate-y-1/2 opacity-20 md:-right-[60px] md:w-[300px] md:opacity-100"
+          className="pointer-events-none absolute -right-24 top-1/2 w-[240px] -translate-y-1/2 opacity-25 md:-right-[60px] md:w-[300px] md:opacity-100"
         />
         <div className="relative md:max-w-[560px] lg:max-w-[720px]">
-          <div className="eyebrow !text-[#f1d9a6]">Reviews</div>
+          <div className="eyebrow">Reviews</div>
           <div ref={sliderRef} className="keen-slider mt-4">
             {testimonials.map((t) => (
               <figure key={t.name} className="keen-slider__slide">
                 <Stars rating={t.rating} className="h-4 w-4" />
-                <blockquote className="mt-3 font-display text-[1.4rem] font-medium leading-[1.35] sm:text-[1.6rem] md:text-[1.8rem]">
+                <blockquote className="mt-3 font-display text-[1.4rem] font-medium leading-[1.35] text-primary sm:text-[1.6rem] md:text-[1.8rem]">
                   “{t.text}”
                 </blockquote>
-                <figcaption className="mt-4 text-[12.5px] uppercase tracking-[0.2em] text-[#f1d9a6]">
+                <figcaption className="mt-4 text-[12.5px] font-semibold uppercase tracking-[0.2em] text-gold-deep">
                   {t.name}
-                  {t.location ? <span className="text-white/60"> · {t.location}</span> : null}
+                  {t.location ? <span className="font-normal text-mute"> · {t.location}</span> : null}
                 </figcaption>
               </figure>
             ))}
@@ -87,7 +87,7 @@ export default function TestimonialsSection() {
                 aria-selected={current === i}
                 aria-label={`Testimonial ${i + 1}`}
                 onClick={() => slider.current?.moveToIdx(i)}
-                className={`h-2 cursor-pointer rounded-full transition-all ${current === i ? "w-7 bg-gold-bright" : "w-2 bg-white/30 hover:bg-white/60"}`}
+                className={`h-2 cursor-pointer rounded-full transition-all ${current === i ? "w-7 bg-primary" : "w-2 bg-line-strong hover:bg-gold-light"}`}
               />
             ))}
           </div>
