@@ -51,7 +51,7 @@ export const duasBatch2: Dua[] = [
     "note": "The Sunnah has no fixed ritual for a new house, and no day or hour that makes the move lucky. Slaughtering an animal to keep harm away, hanging charms or lemons at the door and similar customs have no basis. Protection is asked from Allah alone.",
     "service": {
       "href": "/services/quran-khani-and-recitation",
-      "label": "Arrange a Quran Khani at home"
+      "label": "Arrange an online Quran Khani"
     },
     "faqs": [
       {
