@@ -20,6 +20,8 @@ const GROUPS = [
     href: "/practitioners/therapists",
     type: "therapist" as const,
     noun: "therapists",
+    // Condensed from `text` for narrow phone cards.
+    short: "Confidential, faith-aligned counseling for emotional, mental and relational well-being",
     eyebrow: "Faith-based counselling",
     title: "Therapists",
     text: "Our licensed therapists offer confidential, faith-aligned counseling for emotional, mental, and relational well-being, blending expertise with compassion",
@@ -34,6 +36,7 @@ const GROUPS = [
     href: "/practitioners/najoomis",
     type: "najoomi" as const,
     noun: "Najumis",
+    short: "Spiritual guidance, dream interpretation, ruqyah and istikhara, rooted in Quran and Sunnah",
     eyebrow: "Spiritual guides",
     title: "Najumis",
     text: "Our expert Najumis specialize in spiritual guidance, dream interpretation, ruqyah, istikhara, and holistic Islamic support rooted in Quran and Sunnah",
@@ -53,7 +56,7 @@ export default function PractitionersPage() {
     <>
       <PageHero title="Meet Our Practitioners" />
       <section className="container-x py-8 md:py-12">
-        {/* Side by side on every screen. On phones each card is short: icon, name, one line and a link. */}
+        {/* Side by side on every screen. On phones each card shows its icon, name, a label, a short description, its top people and a link. */}
         <div className="grid auto-rows-fr grid-cols-2 gap-3 md:gap-4">
           {GROUPS.map((g) => (
             <Link
@@ -66,10 +69,14 @@ export default function PractitionersPage() {
               </span>
               <span className="eyebrow mt-6 hidden sm:block">{g.eyebrow}</span>
               <h2 className="mt-3.5 text-[1.6rem] font-medium leading-none text-primary sm:mt-2.5 sm:text-[2.1rem] md:text-[2.5rem]">{g.title}</h2>
-              <span className="mt-1.5 block text-[0.8rem] font-semibold leading-snug text-gold-deep sm:hidden">{g.eyebrow}</span>
+              <span className="mt-1.5 block min-h-[2.2em] text-[0.8rem] font-semibold leading-snug text-gold-deep sm:hidden">{g.eyebrow}</span>
+              <p className="mt-2 text-[0.84rem] leading-[1.45] text-mute sm:hidden">{g.short}</p>
               <p className="lead mt-3 hidden max-w-[460px] sm:block">{g.text}</p>
-              <GuideAvatars type={g.type} noun={g.noun} />
-              <span className="mt-auto block pt-4 sm:pt-6">
+              {/* Pinned to the bottom so the photo pills and links line up across both cards. */}
+              <span className="mt-auto block">
+                <GuideAvatars type={g.type} noun={g.noun} />
+              </span>
+              <span className="block pt-4 sm:pt-5">
                 <span className="link-underline text-sm group-hover:text-gold-deep sm:text-base">
                   <span className="sm:hidden">Explore →</span>
                   <span className="hidden sm:inline">{g.cta}</span>
