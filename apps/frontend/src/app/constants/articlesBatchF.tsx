@@ -72,7 +72,7 @@ export const articlesBatchF: Article[] = [
       {
         question: "Can a Quran Khani for a new home be arranged online?",
         answer:
-          "Yes. Najoomi arranges Quran Khani online with huffaz and qaris, and at home where a reciter is available in your city. You share the occasion and the names for the dua, choose a full khatm or selected surahs, and join the recitation and dua live from your new home.",
+          "Yes. Najoomi arranges Quran Khani online only, by video call or audio call, with huffaz and qaris. We do not send reciters to homes. You share the occasion and the names for the dua, choose a full khatm or selected surahs, and join the recitation and dua live from your new home.",
       },
     ],
     contentBody: (
@@ -251,8 +251,9 @@ export const articlesBatchF: Article[] = [
           not join, and women reciters are available for ladies-only gatherings.
         </p>
         <p>
-          To start, open the service page and book a consultation, or send us a message with your date. If you would like a
-          reciter to come to your house in person, tell us your city and the date and we will arrange it wherever we can.
+          To start, open the service page and book a consultation, or send us a message with your date. The recitation is
+          held online, by video call or by audio call if you prefer. Najoomi does not send reciters to homes, so it works
+          the same way in any city.
           A recitation is an act of worship and a request to Allah. It is not a guarantee about how life in the house will go.
         </p>
       </>
