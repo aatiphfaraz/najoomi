@@ -6,7 +6,7 @@ import { JsonLd, SITE_NAME, absoluteUrl, breadcrumbJsonLd } from "../../lib/seo"
 
 const TITLE = "Duas for Every Need: Arabic, Transliteration and Meaning";
 const DESCRIPTION =
-  "Authentic duas from the Quran and Sunnah for anxiety, nazar, shifa, rizq, marriage, exams, parents, forgiveness, hardship and travel, with source and meaning.";
+  "Authentic duas from the Quran and Sunnah for anxiety, nazar, shifa, rizq, debt, marriage, children, a new home, waswasa and more, with source and meaning.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,

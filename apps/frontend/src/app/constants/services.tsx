@@ -1,5 +1,6 @@
 import { Article } from "@/types/articleType";
 import { JSX } from "react";
+import { newServiceCards, newServiceInfo } from "./servicesFromQueries";
 import {
   FaRegLightbulb,
   FaHandHoldingMedical,
@@ -35,7 +36,7 @@ enum Services {
   ILM_E_RAMAL = "ilm-e-ramal",
 }
 
-export const allServices: Service[] = [
+const coreServices: Service[] = [
   {
     icon: <FaBook className="text-2xl text-brand-gold" />,
     title: "Ramal Reading",
@@ -238,7 +239,13 @@ export const allServices: Service[] = [
 //     }
 // ];
 
-export const serviceInfo: Article[] = [
+/** Services added from what visitors ask for (servicesFromQueries.tsx), shown after the original thirteen. */
+export const allServices: Service[] = [
+  ...coreServices,
+  ...newServiceCards.map((card) => ({ ...card, icon: <FaHandsHelping className="text-2xl text-brand-gold" /> })),
+];
+
+const coreServiceInfo: Article[] = [
   {
     id: Services.ILM_E_RAMAL,
     title: "Ilm-e-Ramal: Unlocking the Hidden Patterns of Fate and Guidance",
@@ -2535,3 +2542,5 @@ export const serviceInfo: Article[] = [
     ],
   },
 ];
+
+export const serviceInfo: Article[] = [...coreServiceInfo, ...newServiceInfo];

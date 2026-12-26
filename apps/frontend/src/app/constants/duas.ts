@@ -7,6 +7,8 @@
  * and should be read by a qualified reviewer before any wording is changed.
  */
 
+import { duasBatch2 } from "./duasBatch2";
+
 export interface DuaText {
   /** Arabic text. A line break separates verses. */
   arabic: string;
@@ -41,7 +43,7 @@ export interface Dua {
   date: string;
 }
 
-export const duas: Dua[] = [
+const duasBatch1: Dua[] = [
   {
     "id": "dua-for-anxiety-and-stress",
     "need": "Anxiety & stress",
@@ -593,6 +595,9 @@ export const duas: Dua[] = [
     "date": "2026-12-26"
   }
 ];
+
+/** Second batch (duasBatch2.ts) was chosen from the questions visitors send in. */
+export const duas: Dua[] = [...duasBatch1, ...duasBatch2];
 
 export function getDua(id: string): Dua | undefined {
   return duas.find((d) => d.id === id);
