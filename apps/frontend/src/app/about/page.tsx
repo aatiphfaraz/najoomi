@@ -145,7 +145,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team & Commitment */}
-      <section className="container-x grid gap-6 pt-16 md:grid-cols-2 md:pt-[6.5rem]">
+      <section className="container-x grid auto-rows-fr gap-4 pt-10 md:grid-cols-2 md:gap-6 md:pt-14">
         <div className="card p-7 md:p-10">
           <h2 className="text-[1.75rem] font-semibold leading-tight text-primary md:text-[2rem]">Team Behind Najoomi</h2>
           <p className="mt-4 text-[0.98rem] leading-[1.75] text-mute">Najoomi is powered by a diverse team of qualified Islamic scholars, spiritual healers, and faith-based professionals. We are united by our commitment to confidentiality, compassion, and authentic guidance. Every member is carefully vetted to ensure you receive support rooted in Islamic tradition, modern expertise, and genuine care—while your privacy always comes first.</p>

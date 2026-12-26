@@ -12,7 +12,7 @@ export default function RelatedLinks({ heading, links }: { heading: string; link
   return (
     <section className="mt-9 border-t border-line-strong pt-7 md:mt-11 md:pt-9">
       <h2 className="h-section mb-4 !text-[clamp(1.5rem,2.2vw,1.85rem)] md:mb-5">{heading}</h2>
-      <ul className="grid gap-2.5 sm:grid-cols-2 md:gap-3 lg:grid-cols-3">
+      <ul className="grid auto-rows-fr gap-2.5 sm:grid-cols-2 md:gap-3 lg:grid-cols-3">
         {links.map((link) => (
           <li key={link.href}>
             <Link href={link.href} className="card card-hover group flex h-full flex-col !rounded-2xl px-4 py-3.5">

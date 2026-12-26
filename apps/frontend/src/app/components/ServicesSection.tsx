@@ -12,7 +12,7 @@ export default function ServicesSection() {
         lead="Explore our spiritual services, asli Islamic tareeqe se, guidance, healing aur clarity paayein"
         action={{ href: "/services", label: `View all ${orderedServices.length} services` }}
       />
-      <div className="hscroll md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+      <div className="hscroll md:grid md:auto-rows-fr md:grid-cols-2 md:gap-4 lg:grid-cols-3">
         {featured.map((service) => (
           <ServiceCard
             key={service.title}

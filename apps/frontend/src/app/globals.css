@@ -255,6 +255,9 @@
     .hscroll > * {
       flex: 0 0 var(--hscroll-w, 82%);
       scroll-snap-align: start;
+      /* Stretch to the tallest card. A percentage height would stop the stretch. */
+      align-self: stretch;
+      height: auto !important;
     }
   }
 

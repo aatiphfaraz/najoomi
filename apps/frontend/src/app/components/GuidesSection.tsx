@@ -46,7 +46,7 @@ export default function GuidesSection({ type, title, lead, viewAll, tone = "crea
     .sort(byFeaturedThenRating)
     .slice(0, limit);
 
-  const rowClass = `hscroll [--hscroll-w:68%] md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4 ${tone === "paper" ? "[&_.card]:bg-cream" : ""}`;
+  const rowClass = `hscroll [--hscroll-w:68%] md:grid md:auto-rows-fr md:grid-cols-2 md:gap-4 lg:grid-cols-4 ${tone === "paper" ? "[&_.card]:bg-cream" : ""}`;
 
   return (
     <section className={tone === "paper" ? "border-y border-line bg-paper" : ""}>

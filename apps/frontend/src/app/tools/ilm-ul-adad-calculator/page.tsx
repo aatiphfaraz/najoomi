@@ -128,7 +128,7 @@ export default function IlmUlAdadCalculatorPage() {
         </div>
 
         <div className="mx-auto max-w-3xl">
-          <article className="prose-najoomi mt-14 md:mt-20 [&>h2:first-child]:mt-0">
+          <article className="prose-najoomi mt-14 md:mt-12 [&>h2:first-child]:mt-0">
             <h2>What is Ilm ul Adad?</h2>
             <p>
               Ilm ul Adad (علم الاعداد), also written Ilm-e-Adad, means &ldquo;the knowledge of numbers&rdquo;. It is built on the{" "}

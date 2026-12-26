@@ -80,17 +80,17 @@ export default async function TherapistsPage() {
           { name: "Najoomi therapists" },
         ]}
       />
-      <section className="container-x py-12 md:py-20">
+      <section className="container-x py-12 md:py-12">
         {therapists.length === 0 ? (
           <p className="text-mute">No practitioners found.</p>
         ) : (
           <>
-            <div className="flex flex-col gap-3 md:hidden">
+            <div className="grid auto-rows-fr gap-3 md:hidden">
               {therapists.map((p: Practitioner) => (
                 <PractitionerCardMini key={p._id || p.name} {...p} />
               ))}
             </div>
-            <div className="hidden gap-[22px] md:grid md:grid-cols-2 xl:grid-cols-4">
+            <div className="hidden auto-rows-fr gap-4 md:grid md:grid-cols-2 xl:grid-cols-4">
               {therapists.map((p: Practitioner) => (
                 <PractitionerCard key={p._id || p.name} {...p} />
               ))}

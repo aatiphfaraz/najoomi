@@ -51,13 +51,16 @@ const PractitionerCardMini: React.FC<PractitionerCardMiniProps> = ({
         </span>
       </span>
       <span className="mt-3.5 flex items-center justify-between gap-3 border-t border-line pt-3.5">
-        <span className="flex min-w-0 flex-wrap gap-1">
-          {(specialties || []).slice(0, 2).map((s) => (
-            <span key={s} className="chip !px-2 !py-1 !text-[11px]">
-              {s}
+        {/* One line only, so every card in a list has the same shape. */}
+        <span className="flex min-w-0 items-center gap-1">
+          {(specialties || []).slice(0, 1).map((s) => (
+            <span key={s} className="chip min-w-0 !px-2 !py-1 !text-[11px]">
+              <span className="truncate">{s}</span>
             </span>
           ))}
-          {specialties && specialties.length > 2 && <span className="chip !px-2 !py-1 !text-[11px]">+{specialties.length - 2}</span>}
+          {specialties && specialties.length > 1 && (
+            <span className="chip shrink-0 !px-2 !py-1 !text-[11px]">+{specialties.length - 1}</span>
+          )}
         </span>
         <span className="flex shrink-0 items-center gap-3">
           <PriceTag price={price} discountPrice={discountPrice} />

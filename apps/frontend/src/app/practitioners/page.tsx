@@ -47,8 +47,8 @@ export default function PractitionersPage() {
   return (
     <>
       <PageHero title="Meet Our Practitioners" />
-      <section className="container-x py-12 md:py-20">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-[22px]">
+      <section className="container-x py-12 md:py-12">
+        <div className="grid auto-rows-fr gap-4 md:grid-cols-2">
           {GROUPS.map((g) => (
             <Link
               key={g.href}

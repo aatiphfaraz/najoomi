@@ -460,7 +460,7 @@ export default function BookingPage(props) {
               <h2 className="text-[2rem] font-medium leading-tight text-primary md:text-[2.4rem]">Consultee Stories</h2>
               <p className="lead mt-3 max-w-2xl">Real stories of healing, clarity, and transformation from our Najoomi family. Your journey to peace and purpose can begin here, too.</p>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {practitioner?.reviews && practitioner.reviews.length > 0 ? (
                 practitioner.reviews.map((review, idx) => (
                   <figure key={idx} className="card flex flex-col p-6">

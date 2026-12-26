@@ -48,7 +48,7 @@ export default function ResourcesPage() {
                 crumbs={[{ name: "Home", path: "/" }, { name: "Resources" }]}
             />
 
-            <div className="container-x pt-12 md:pt-20">
+            <div className="container-x pt-12 md:pt-12">
                 {/* Featured article */}
                 <section aria-label="Featured article">
                     <Link
@@ -80,8 +80,8 @@ export default function ResourcesPage() {
                 </section>
 
                 {/* All other articles */}
-                <section aria-label="More articles" className="mt-14 border-t border-line pt-12 md:mt-20 md:pt-16">
-                    <div className="grid gap-x-[26px] gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
+                <section aria-label="More articles" className="mt-14 border-t border-line pt-12 md:mt-12 md:pt-16">
+                    <div className="grid auto-rows-fr gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
                         {articles.slice(1).map((r) => (
                             <ArticleCard
                                 key={r.id}

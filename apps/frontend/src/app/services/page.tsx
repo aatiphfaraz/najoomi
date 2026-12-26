@@ -56,7 +56,7 @@ export default function ServicesPage() {
       />
 
       <section className="container-x pt-10 md:pt-16" aria-label="All services">
-        <div className="grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+        <div className="grid auto-rows-fr gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {orderedServices.map((service) => (
             <ServiceCard key={service.title} icon={service.icon} title={service.title} description={service.description} subTitle={service.subTitle} href={service.href} />
           ))}
@@ -64,7 +64,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Consultation Process Section */}
-      <section className="container-x pt-16 md:pt-24">
+      <section className="container-x pt-10 md:pt-14">
         <h2 className="h-section mb-7 md:mb-10">How Our Consultation Process Works</h2>
         <ol className="grid border-y border-line-strong sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (

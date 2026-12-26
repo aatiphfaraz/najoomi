@@ -22,7 +22,7 @@ export default function NotFound() {
           className="absolute left-1/2 top-0 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-60"
           style={{ background: "radial-gradient(closest-side, #1c6c95, rgba(21,87,122,0))" }}
         />
-        <div className="container-x relative flex flex-col items-center py-20 text-center md:py-32">
+        <div className="container-x relative flex flex-col items-center py-14 text-center md:py-12">
           <div className="eyebrow eyebrow-on-dark mb-5">Error 404</div>
           <h1 className="h-display max-w-3xl text-[2.6rem] text-white sm:text-5xl md:text-6xl">
             This page could <em className="text-gold-bright">not be found</em>

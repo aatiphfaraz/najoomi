@@ -13,7 +13,7 @@ interface ServiceCardProps {
 /** Compact service card: illustrated medallion, the visitor's question, service name and the full description. */
 export default function ServiceCard({ title, description, subTitle, href }: ServiceCardProps) {
   return (
-    <Link href={`/services/${href}`} className="card card-hover group flex h-full items-start gap-4 p-4 lg:p-[1.15rem]">
+    <Link href={`/services/${href}`} className="card card-hover group flex h-full items-center gap-4 p-4 lg:p-[1.15rem]">
       <span
         aria-hidden="true"
         className="medallion h-16 w-16 !shadow-[0_0_0_4px_var(--color-paper),0_0_0_5px_var(--color-gold-light)] lg:h-[72px] lg:w-[72px]"

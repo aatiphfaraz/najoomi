@@ -45,7 +45,7 @@ export default function PaymentSuccessPage() {
     <main>
       {/* Payment Successful Heading at the top */}
       <PageHero align="center" title="Payment Successful" />
-      <section className="container-x py-12 md:py-20">
+      <section className="container-x py-12 md:py-12">
         <div className="card mx-auto max-w-xl px-6 py-10 text-center sm:px-10 sm:py-12">
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold-light text-gold">
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">

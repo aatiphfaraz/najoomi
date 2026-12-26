@@ -45,7 +45,7 @@ export default function ContactPage() {
         title="Get in Touch"
         lead="Have questions about our services or need assistance? We're here to help you on your spiritual journey."
       />
-      <main className="container-x w-full pt-14 md:pt-[6.5rem]">
+      <main className="container-x w-full pt-14 md:pt-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_minmax(0,540px)] lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-14">
           {/* Contact Info */}
           <div>
