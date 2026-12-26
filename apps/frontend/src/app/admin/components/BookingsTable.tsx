@@ -2,6 +2,7 @@
 import React from 'react';
 
 import { useEffect, useState } from 'react';
+import PhoneLink from './PhoneLink';
 
 type Booking = {
   booking_id: string;
@@ -76,7 +77,7 @@ const BookingsTable: React.FC = () => {
                   <tr key={b.booking_id} className="text-center hover:bg-sand/60">
                     <td className="px-4 py-2 border border-line">{b.name}</td>
                     <td className="px-4 py-2 border border-line">{b.email}</td>
-                    <td className="px-4 py-2 border border-line">{b.phone}</td>
+                    <td className="px-4 py-2 border border-line"><PhoneLink phone={b.phone} /></td>
                     <td className="px-4 py-2 border border-line">₹{b.amount}</td>
                     <td className="px-4 py-2 border border-line">{b.practitioner_email}</td>
                     <td className="px-4 py-2 border border-line">{b.date}</td>
