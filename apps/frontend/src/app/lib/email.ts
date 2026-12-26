@@ -1,21 +1,15 @@
-import nodemailer from 'nodemailer';
+import { getSmtpTransporter, logSmtpError } from './smtp';
 
 /**
- * Sends a Najoomi-branded scheduling link email to the specified recipient.
- * @param to Recipient's email address
- * @param calendlyLink The Calendly scheduling link
+ * Emails the booking confirmation with the Google Meet link to the client and
+ * the practitioner, through the shared Gmail SMTP in ./smtp.
+ *
+ * Never throws: the Meet is already created when this runs, and a failed email
+ * must not make the caller drop the Meet link or treat the booking as failed.
  */
 export async function sendNajoomiSchedulingEmail(userEmail: string, practitionerEmail: string, meetLink: string, start: string, end: string) {
-  // TODO: Move credentials to env vars for security
-  const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false, // true for 465, false for other ports
-    auth: {
-      user: "najoomi.in@gmail.com",
-      pass: "hucg awoi cphz zcbz",
-    },
-  });
+  const transporter = getSmtpTransporter();
+  if (!transporter) return;
 
   // Format date and time for email
   const startDate = new Date(start);
@@ -54,19 +48,27 @@ export async function sendNajoomiSchedulingEmail(userEmail: string, practitioner
   `;
 
   // Send to user
-  await transporter.sendMail({
-    from: 'Najoomi <no-reply@najoomi.in>',
-    to: userEmail,
-    subject: 'Your Najoomi Google Meet Session ✨',
-    html: htmlContent('user'),
-  });
+  try {
+    await transporter.sendMail({
+      from: 'Najoomi <no-reply@najoomi.in>',
+      to: userEmail,
+      subject: 'Your Najoomi Google Meet Session ✨',
+      html: htmlContent('user'),
+    });
+  } catch (err) {
+    logSmtpError('BookingEmail', 'client confirmation', err);
+  }
 
   // Send to practitioner
-  await transporter.sendMail({
-    from: 'Najoomi <no-reply@najoomi.in>',
-    to: practitionerEmail,
-    subject: 'New Najoomi Session Scheduled ✨',
-    html: htmlContent('practitioner'),
-  });
+  try {
+    await transporter.sendMail({
+      from: 'Najoomi <no-reply@najoomi.in>',
+      to: practitionerEmail,
+      subject: 'New Najoomi Session Scheduled ✨',
+      html: htmlContent('practitioner'),
+    });
+  } catch (err) {
+    logSmtpError('BookingEmail', 'practitioner notice', err);
+  }
 }
 

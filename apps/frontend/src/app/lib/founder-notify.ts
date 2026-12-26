@@ -1,51 +1,13 @@
-import nodemailer, { Transporter } from "nodemailer";
+import { getSmtpTransporter, logSmtpError, smtpUser } from "./smtp";
 
 /**
  * Internal notifications to the Najoomi founders (chat queries, booking
- * success/failure). Config comes from env:
- *   SMTP_USER       - Gmail account used to send (e.g. najoomi.in@gmail.com)
- *   SMTP_PASS       - Gmail *App Password* (normal account password won't work)
- *   FOUNDER_EMAILS  - comma-separated recipients
+ * success/failure). Sent through the shared Gmail SMTP in ./smtp; recipients
+ * come from FOUNDER_EMAILS (comma-separated).
  *
  * These helpers never throw — a failed notification must not break the
  * user-facing request that triggered it.
  */
-
-let transporter: Transporter | null = null;
-
-/**
- * Env values pasted into a dashboard often carry the quotes from a .env file,
- * or a trailing space or newline, and Gmail then rejects the login.
- */
-function cleanEnv(value: string | undefined): string {
-  return (value ?? "").trim().replace(/^["']+|["']+$/g, "").trim();
-}
-
-function smtpUser(): string {
-  return cleanEnv(process.env.SMTP_USER);
-}
-
-/** Gmail app passwords are 16 letters; the spaces Google shows them with are optional. */
-function smtpPass(): string {
-  return cleanEnv(process.env.SMTP_PASS).replace(/\s+/g, "");
-}
-
-function getTransporter(): Transporter | null {
-  if (transporter) return transporter;
-  const user = smtpUser();
-  const pass = smtpPass();
-  if (!user || !pass) {
-    console.warn("[FounderNotify] SMTP_USER/SMTP_PASS not set; skipping email");
-    return null;
-  }
-  transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: { user, pass },
-  });
-  return transporter;
-}
 
 function getRecipients(): string[] {
   return (process.env.FOUNDER_EMAILS || "")
@@ -88,7 +50,7 @@ function renderTable(title: string, color: string, rows: [string, unknown][]): s
 
 async function sendToFounders(subject: string, html: string, text: string): Promise<void> {
   try {
-    const t = getTransporter();
+    const t = getSmtpTransporter();
     const to = getRecipients();
     if (!t) return;
     if (to.length === 0) {
@@ -103,17 +65,7 @@ async function sendToFounders(subject: string, html: string, text: string): Prom
       text,
     });
   } catch (err) {
-    console.error("[FounderNotify] Failed to send email:", subject, err);
-    if ((err as { code?: string })?.code === "EAUTH") {
-      // Shape only, never the values: tells a bad paste from a wrong password.
-      const pass = smtpPass();
-      console.error("[FounderNotify] SMTP login rejected. Credential shape:", {
-        userLength: smtpUser().length,
-        userLooksLikeEmail: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(smtpUser()),
-        passLength: pass.length,
-        passIsSixteenLetters: /^[a-z]{16}$/i.test(pass),
-      });
-    }
+    logSmtpError("FounderNotify", subject, err);
   }
 }
 
