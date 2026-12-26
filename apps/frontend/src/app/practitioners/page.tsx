@@ -20,8 +20,8 @@ const GROUPS = [
     href: "/practitioners/therapists",
     type: "therapist" as const,
     noun: "therapists",
-    // Condensed from `text` for narrow phone cards.
-    short: "Confidential, faith-aligned counseling for emotional, mental and relational well-being",
+    // Condensed from `text` for narrow phone cards. Both `short` lines are kept at exactly ten words so the cards match.
+    short: "Safe, private, faith-aligned counseling for emotional, mental and relational well-being",
     eyebrow: "Faith-based counselling",
     title: "Therapists",
     text: "Our licensed therapists offer confidential, faith-aligned counseling for emotional, mental, and relational well-being, blending expertise with compassion",
@@ -36,7 +36,7 @@ const GROUPS = [
     href: "/practitioners/najoomis",
     type: "najoomi" as const,
     noun: "Najumis",
-    short: "Spiritual guidance, dream interpretation, ruqyah and istikhara, rooted in Quran and Sunnah",
+    short: "Authentic dream interpretation, ruqyah and istikhara from Quran and Sunnah",
     eyebrow: "Spiritual guides",
     title: "Najumis",
     text: "Our expert Najumis specialize in spiritual guidance, dream interpretation, ruqyah, istikhara, and holistic Islamic support rooted in Quran and Sunnah",
