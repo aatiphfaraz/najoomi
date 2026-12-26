@@ -1,11 +1,12 @@
 "use client"
 import React, { useState, useEffect } from 'react';
-import PractitionersTable from './components/PractitionersTable';
-import Button from '../components/ui/Button';
-import { Practitioner } from '../constants/practitioners';
-import BookingsTable from './components/BookingsTable';
+import PractitionersTable from './PractitionersTable';
+import Button from '../../components/ui/Button';
+import { Practitioner } from '../../constants/practitioners';
+import BookingsTable from './BookingsTable';
+import QueriesTable from './QueriesTable';
 
-type TabType = 'bookings' | 'availability';
+type TabType = 'bookings' | 'queries' | 'availability';
 
 const AdminDashboard = () => {
   const [tab, setTab] = useState<TabType>('bookings');
@@ -55,16 +56,33 @@ const AdminDashboard = () => {
   return (
     <div className="under-nav min-h-screen bg-cream relative">
       <div className="max-w-6xl mx-auto py-10 px-4">
-        <h1 className="text-4xl font-semibold text-center mb-8 text-primary flex items-center justify-center gap-2 relative">
-          Admin Dashboard
-        </h1>
-        <div className="flex justify-center mb-6 gap-2 relative">
+        <div className="mb-8 flex items-center justify-between gap-4">
+          <h1 className="text-3xl font-semibold text-primary md:text-4xl">Admin Dashboard</h1>
+          <button
+            type="button"
+            className="link-underline cursor-pointer bg-transparent text-sm"
+            onClick={async () => {
+              await fetch('/api/admin/logout', { method: 'POST' });
+              window.location.reload();
+            }}
+          >
+            Log out
+          </button>
+        </div>
+        <div className="flex flex-wrap mb-6 gap-2 relative">
           <Button
             variant={tab === 'bookings' ? 'primary' : 'outline'}
             onClick={() => setTab('bookings')}
           >
             <svg width="18" height="18" fill="none" className="inline-block text-gold-light"><circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" /></svg>
             Bookings
+          </Button>
+          <Button
+            variant={tab === 'queries' ? 'primary' : 'outline'}
+            onClick={() => setTab('queries')}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="inline-block text-gold-light"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z" /></svg>
+            Queries
           </Button>
           <Button
             variant={tab === 'availability' ? 'primary' : 'outline'}
@@ -77,6 +95,7 @@ const AdminDashboard = () => {
 
         <div className="card p-5 md:p-8 min-h-[400px] relative">
           {tab === 'bookings' && <BookingsTable />}
+          {tab === 'queries' && <QueriesTable />}
           {tab === 'availability' && <div className="mt-10">
             <h3 className="text-2xl font-semibold mb-4 text-primary flex items-center gap-2 relative">
               <svg width="24" height="24" fill="none" className="inline-block text-gold"><circle cx="12" cy="12" r="11" stroke="currentColor" strokeWidth="1.5" /></svg>

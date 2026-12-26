@@ -58,11 +58,11 @@ const BookingsTable: React.FC = () => {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={5} className="py-8 text-center animate-pulse text-mute">Loading bookings...</td></tr>
+              <tr><td colSpan={8} className="py-8 text-center animate-pulse text-mute">Loading bookings...</td></tr>
             ) : error ? (
-              <tr><td colSpan={5} className="py-8 text-center text-red-700">{error}</td></tr>
+              <tr><td colSpan={8} className="py-8 text-center text-red-700">{error}</td></tr>
             ) : bookings.length === 0 ? (
-              <tr><td colSpan={5} className="py-8 text-center text-mute">No bookings found.</td></tr>
+              <tr><td colSpan={8} className="py-8 text-center text-mute">No bookings found.</td></tr>
             ) : (
               bookings.map((b) => {
                 // Slot time string (e.g. "02:00 PM - 02:15 PM")

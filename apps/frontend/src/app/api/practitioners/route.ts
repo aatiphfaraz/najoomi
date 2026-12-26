@@ -1,8 +1,11 @@
 import { getMongoDb } from "@/app/lib/mongo";
 import { NextRequest, NextResponse } from "next/server";
 import { Practitioner, PractitionerType } from "@/app/constants/practitioners";
+import { isAdmin, unauthorized } from "@/app/lib/admin-auth";
 
+// Admin only.
 export async function POST(req: NextRequest) {
+  if (!(await isAdmin())) return unauthorized();
   try {
     const db = await getMongoDb();
     const collection = db.collection<Practitioner>("practitioner");
@@ -33,7 +36,9 @@ export async function GET(req: NextRequest) {
   }
 }
 
+// Admin only.
 export async function PUT(req: NextRequest) {
+  if (!(await isAdmin())) return unauthorized();
   try {
     const db = await getMongoDb();
     const collection = db.collection<Practitioner>("practitioner");

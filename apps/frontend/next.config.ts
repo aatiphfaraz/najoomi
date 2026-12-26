@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
         destination: "https://www.najoomi.in/:path*",
         permanent: true,
       },
+      // The admin area used to live at an unlisted address.
+      { source: "/random-key", destination: "/admin", permanent: false },
       // /consultation never existed but was linked from the contact page, so
       // Google still has it on record as a 404. Send it to the booking flow.
       {
