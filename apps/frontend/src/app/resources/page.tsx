@@ -4,11 +4,12 @@ import DuaTile from "../components/DuaTile";
 import PageHero from "../components/ui/PageHero";
 import SectionHeading from "../components/ui/SectionHeading";
 import { duas } from "../constants/duas";
-import { PUBLISH_REVALIDATE_SECONDS, liveArticles } from "../lib/publishing";
+import { liveArticles } from "../lib/publishing";
 import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbJsonLd, toIsoDate } from "../lib/seo";
 
 // Rebuilt hourly so a scheduled article appears on its date without a deploy.
-export const revalidate = PUBLISH_REVALIDATE_SECONDS;
+// Must be a literal for Next.js to read it; keep in step with the hourly publishing check in lib/publishing.ts.
+export const revalidate = 3600;
 
 /** "2026-12-25" and "January 10, 2026" both read as "25 December 2026"; anything unparseable is shown as written. */
 function displayDate(date?: string) {

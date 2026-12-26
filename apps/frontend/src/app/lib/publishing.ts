@@ -1,12 +1,10 @@
 import { articles } from "../constants/articles";
 import { toIsoDate } from "./seo";
 
-/** How often pages that list articles are rebuilt, so a scheduled article appears on its date without a deploy. */
-export const PUBLISH_REVALIDATE_SECONDS = 3600;
-
 /**
  * Articles whose date has arrived, newest first.
  * An article with a future `date` is scheduled: it stays out of every list, the sitemap and its own URL until then.
+ * Pages that use this set `revalidate = 3600`, so a scheduled article appears within an hour of its date without a deploy.
  */
 export function liveArticles(now: Date = new Date()) {
   return articles

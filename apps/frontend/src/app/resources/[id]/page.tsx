@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Article from "../../components/Article";
 import RelatedLinks from "../../components/RelatedLinks";
-import { PUBLISH_REVALIDATE_SECONDS, getLiveArticle, liveArticles } from "../../lib/publishing";
+import { getLiveArticle, liveArticles } from "../../lib/publishing";
 import { serviceInfo } from "../../constants/services";
 import {
     JsonLd,
@@ -18,7 +18,8 @@ import {
 type Params = { params: Promise<{ id: string }> };
 
 // A scheduled article (future date) returns 404 until its date; the hourly rebuild then publishes it.
-export const revalidate = PUBLISH_REVALIDATE_SECONDS;
+// Must be a literal for Next.js to read it; keep in step with the hourly publishing check in lib/publishing.ts.
+export const revalidate = 3600;
 
 // Pre-render every published article at build time.
 export function generateStaticParams() {
