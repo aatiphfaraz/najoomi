@@ -2,41 +2,32 @@ import React from "react";
 import clsx from "clsx";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "underline" | "golden";
+  variant?: "primary" | "secondary" | "underline" | "golden" | "outline";
+  size?: "md" | "sm";
   className?: string;
 }
 
 /**
- * Reusable Button component
- * - `primary` variant: filled, blue background, white text
- * - `secondary` variant: outlined, neutral
- * - `golden` variant: large, gold-gradient background, bold deep blue text, rounded-xl, text-2xl, soft shadow, for special CTAs.
+ * Reusable Button.
+ * - `primary`: solid deep blue (default action on light backgrounds)
+ * - `golden`: gold gradient (the main call to action, used on dark backgrounds)
+ * - `outline`: blue outline on light backgrounds
+ * - `secondary`: light outline for dark backgrounds
+ * - `underline`: text link with a gold underline
  *
- * Only renders a <button> element.
+ * The same looks are available as plain classes (`btn btn-gold`, `btn btn-blue`,
+ * `btn btn-outline`, `btn btn-outline-light`) for links that should look like buttons.
  */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  (
-    { variant = "primary", className = "", children, ...props },
-    ref
-  ) => {
-    const base =
-      "font-bold flex items-center gap-2 text-md rounded-lg transition-all duration-200 shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary disabled:opacity-60 disabled:pointer-events-none active:scale-[0.97] select-none min-h-[42px] cursor-pointer justify-center";
+  ({ variant = "primary", size = "md", className = "", children, ...props }, ref) => {
     const variants = {
-      primary:
-        "bg-gradient-to-r from-[#15577a] via-[#217ebd] to-[#1e90c7] text-white px-6 py-2 shadow-md hover:scale-105 hover:shadow-lg active:scale-95",
-
-      secondary:
-        "bg-transparent border-1 border-white text-white px-6 py-2 rounded-lg hover:bg-[white]/10 shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200",
-
-      underline:
-        "bg-transparent border-none text-[#15577a] px-2 py-1 font-medium underline underline-offset-4 decoration-[#eab308] hover:decoration-2 hover:text-[#eab308] transition-all duration-150 cursor-pointer",
-
-      golden:
-        "px-5 py-2 rounded-lg font-semibold shadow transition-all duration-200 border focus:outline-none focus:ring-2 focus:ring-primary/50 transform hover:scale-[1.04] active:scale-[0.98] hover:shadow-lg focus:shadow-lg bg-gradient-to-r from-[#e6b44a] to-[#f6d980] text-[#015a8c] border-none",
+      primary: "btn btn-blue",
+      golden: "btn btn-gold",
+      outline: "btn btn-outline",
+      secondary: "btn btn-outline-light",
+      underline: "link-underline cursor-pointer bg-transparent",
     };
-
-    const classes = clsx(base, variants[variant], className);
-
+    const classes = clsx(variants[variant], size === "sm" && variant !== "underline" && "btn-sm", className);
     return (
       <button ref={ref} className={classes} {...props}>
         {children}

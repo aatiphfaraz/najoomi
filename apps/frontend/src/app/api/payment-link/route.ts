@@ -1,6 +1,7 @@
 import { Booking } from "@/app/lib/booking";
 import { notifyBookingFailure } from "@/app/lib/founder-notify";
 import { getMongoDb } from "@/app/lib/mongo";
+import { getPractitioner } from "@/app/lib/practitioner";
 import { CFEnvironment, Cashfree } from 'cashfree-pg';
 import { NextRequest, NextResponse } from "next/server";
 
@@ -26,7 +27,6 @@ export async function POST(
       practitioner_id,
       date,
       slot,
-      practitioner_email
     } = await req.json();
     if (
       !name ||
@@ -35,10 +35,21 @@ export async function POST(
       !amount ||
       !practitioner_id ||
       !date ||
-      !slot ||
-      !practitioner_email
+      !slot
     ) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    }
+    // The practitioner's email is read from the database by id. It is not accepted from the browser,
+    // and it is no longer included in the public practitioner list.
+    let practitioner_email = "";
+    try {
+      const practitioner = await getPractitioner(String(practitioner_id));
+      practitioner_email = typeof practitioner?.email === "string" ? practitioner.email.trim() : "";
+    } catch {
+      // An id that is not a valid ObjectId ends up here.
+    }
+    if (!practitioner_email) {
+      return NextResponse.json({ error: "Practitioner not found" }, { status: 400 });
     }
     const db = await getMongoDb();
     const bookings = db.collection(COLLECTION_NAME);

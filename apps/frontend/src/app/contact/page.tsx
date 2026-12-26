@@ -3,6 +3,8 @@ import React, { JSX, useState } from "react";
 import UpsellBanner from "../components/UpsellBanner";
 import { CONTACT_FAQS, CONTACT_DETAILS } from "../constants/contact";
 import Button from "../components/ui/Button";
+import PageHero from "../components/ui/PageHero";
+import FAQAccordion from "../components/FAQAccordion";
 import { trackMetaDual } from "../lib/meta-pixel";
 
 export default function ContactPage() {
@@ -36,75 +38,107 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white to-[#F1E1C6] to-[#f7ecd flex flex-col px-2 pb-20">
-      <main className="flex-1 w-full max-w-6xl mx-auto pt-12 md:px-8">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-[#15577a] mb-2 drop-shadow-lg">Get in Touch</h1>
-          <p className="text-gray-500 max-w-xl mx-auto">
-            Have questions about our services or need assistance? We're here to help you on your spiritual journey.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div className="flex flex-col">
+      <PageHero
+        eyebrow="Contact"
+        crumbs={[{ name: "Home", path: "/" }, { name: "Contact" }]}
+        title="Get in Touch"
+        lead="Have questions about our services or need assistance? We're here to help you on your spiritual journey."
+      />
+      <main className="container-x w-full pt-14 md:pt-14">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_minmax(0,540px)] lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-14">
+          {/* Contact Info */}
+          <div>
+            <div className="eyebrow mb-3">Reach us</div>
+            <h2 className="text-[2rem] font-semibold leading-tight text-primary md:text-[2.4rem]">Contact Information</h2>
+            <ul className="mt-6 border-b border-line-strong">
+              {CONTACT_DETAILS.map((detail: { type: string; icon: string; value: string | string[] }) => {
+                const icons: Record<string, JSX.Element> = {
+                  email: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path strokeLinecap="round" strokeLinejoin="round" d="M3.5 7l8.5 6 8.5-6" /></svg>,
+                  phone: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 4h3.5l1.5 4.5-2 1.5a12 12 0 006 6l1.5-2 4.5 1.5V19a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z" /></svg>,
+                  office: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>,
+                  hours: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M12 7.5V12l3 2" /><circle cx="12" cy="12" r="9" /></svg>,
+                };
+                return (
+                  <li key={detail.type} className="flex items-start gap-4 border-t border-line-strong py-4">
+                    <span className="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full border border-gold-light text-gold-deep">
+                      {icons[detail.icon]}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-mute">{detail.type}</div>
+                      <div className="mt-0.5 break-words text-[1.02rem] text-ink">
+                        {Array.isArray(detail.value)
+                          ? (detail.value as string[]).map((v: string, i: number) => <span key={i}>{v}{i !== (detail.value as string[]).length - 1 && <br />}</span>)
+                          : detail.value}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
           {/* Contact Form */}
-          <div className="bg-white/90 rounded-3xl border border-[#fde68a]/40 p-8 shadow-sm flex flex-col">
-            <h2 className="text-lg font-semibold mb-4 text-[#15577a]">Send Us a Message</h2>
+          <div className="card self-start p-6 sm:p-9 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <h2 className="text-[1.8rem] font-semibold leading-tight text-primary md:text-[2rem]">Send Us a Message</h2>
+            <div className="mb-6 mt-4 h-px w-12 bg-gold-light" aria-hidden="true" />
             {submitted ? (
-              <div className="text-green-600 font-medium text-center py-8">
+              <div className="py-8 text-center font-medium text-primary">
                 Thank you for reaching out! We'll get back to you soon.
               </div>
             ) : (
-              <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-                <div className="flex gap-4">
+              <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+                <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
                   <div className="flex-1">
-                    <label className="block text-xs font-medium mb-1">Full Name</label>
+                    <label className="field-label">Full Name</label>
                     <input
                       type="text"
                       name="name"
                       value={form.name}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:ring-2 focus:ring-[#fde68a] focus:outline-none bg-white"
+                      className="field"
                       placeholder="Your name"
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="block text-xs font-medium mb-1">Email Address</label>
+                    <label className="field-label">Email Address</label>
                     <input
                       type="email"
                       name="email"
                       value={form.email}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:ring-2 focus:ring-[#fde68a] focus:outline-none bg-white"
+                      className="field"
                       placeholder="Your email"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium mb-1">Subject</label>
+                  <label className="field-label">Subject</label>
                   <input
                     type="text"
                     name="subject"
                     value={form.subject}
                     onChange={handleChange}
                     required
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:ring-2 focus:ring-[#fde68a] focus:outline-none bg-white"
+                    className="field"
                     placeholder="How can we help you?"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium mb-1">Message</label>
+                  <label className="field-label">Message</label>
                   <textarea
                     name="message"
                     value={form.message}
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:ring-2 focus:ring-[#fde68a] focus:outline-none bg-white"
+                    className="field block"
                     placeholder="Your message..."
                   />
                 </div>
-                <Button type="submit" variant="primary" className="mt-2 self-start">
+                <Button type="submit" variant="primary" className="mt-1 w-full sm:w-auto sm:self-start">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                   Send via Email
                 </Button>
@@ -112,53 +146,17 @@ export default function ContactPage() {
             )}
           </div>
 
-          {/* Contact Info & FAQ */}
-          <div className="flex flex-col gap-8">
-            <div className="bg-white/90 rounded-3xl border border-[#fde68a]/40 p-8 flex-1 shadow-sm">
-              <h2 className="text-lg font-semibold mb-4 text-[#15577a]">Contact Information</h2>
-              <ul className="text-sm text-gray-700 space-y-4">
-                {CONTACT_DETAILS.map((detail: { type: string; icon: string; value: string | string[] }) => {
-                  const icons: Record<string, JSX.Element> = {
-                    email: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M16 12v1a4 4 0 01-8 0v-1" /><path d="M12 17v.01" /><path d="M12 3a9 9 0 00-9 9v4a9 9 0 0018 0v-4a9 9 0 00-9-9z" /></svg>,
-                    phone: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M3 5h2l.4 2M7 13h10l4-8H5.4" /><circle cx="7" cy="21" r="1" /><circle cx="17" cy="21" r="1" /></svg>,
-                    office: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2h5" /><circle cx="12" cy="7" r="4" /></svg>,
-                    hours: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3" /><circle cx="12" cy="12" r="10" /></svg>,
-                  };
-                  return (
-                    <li key={detail.type} className="flex items-start gap-3">
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#f7ecd7] text-[#b6894a]">
-                        {icons[detail.icon]}
-                      </span>
-                      <div>
-                        <div className="font-semibold">{detail.type}</div>
-                        <div className="text-gray-500">
-                          {Array.isArray(detail.value)
-                            ? (detail.value as string[]).map((v: string, i: number) => <span key={i}>{v}{i !== (detail.value as string[]).length - 1 && <br />}</span>)
-                            : detail.value}
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <div className="bg-white/90 rounded-3xl border border-[#fde68a]/40 p-8 flex-1 shadow-sm">
-              <h2 className="text-lg font-semibold mb-4 text-[#15577a]">Frequently Asked Questions</h2>
-              <ul className="text-sm text-gray-700 space-y-4">
-                {CONTACT_FAQS.map(faq => (
-                  <li key={faq.question}>
-                    <div className="font-semibold text-gray-900 mb-1">{faq.question}</div>
-                    <div className="text-gray-600">{faq.answer}</div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* FAQ */}
+          <div className="lg:col-start-1 lg:row-start-2">
+            <div className="eyebrow mb-3">Good to know</div>
+            <h2 className="mb-6 text-[2rem] font-semibold leading-tight text-primary md:text-[2.4rem]">Frequently Asked Questions</h2>
+            <FAQAccordion faqs={CONTACT_FAQS} showHeading={false} defaultOpen={0} />
           </div>
         </div>
-
-
       </main>
-      <UpsellBanner primaryCtaHref="/practitioners" secondaryCtaHref="/services" />
+      <div className="container-x pb-10 md:pb-14">
+        <UpsellBanner primaryCtaHref="/practitioners" secondaryCtaHref="/services" />
+      </div>
     </div>
   );
 }

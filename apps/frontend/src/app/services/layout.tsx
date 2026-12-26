@@ -22,9 +22,11 @@ export const metadata: Metadata = {
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {
     return (
-        <main className="relative min-h-screen bg-gradient-to-br from-white to-[#F1E1C6] pb-20 overflow-x-hidden px-2">
+        <main className="relative">
             {children}
-            <UpsellBanner />
+            <div className="container-x pb-10 md:pb-14">
+                <UpsellBanner />
+            </div>
         </main>
     );
 }

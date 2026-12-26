@@ -16,20 +16,20 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #15577a 0%, #0c3550 100%)",
-          color: "#ffffff",
+          background: "linear-gradient(135deg, #07283a 0%, #0d3b55 55%, #15577a 100%)",
+          color: "#f6efe0",
           padding: 80,
           textAlign: "center",
         }}
       >
-        <div style={{ fontSize: 40, color: "#fde68a", letterSpacing: 6, display: "flex" }}>NAJOOMI.IN</div>
+        <div style={{ fontSize: 36, color: "#d9b676", letterSpacing: 10, display: "flex" }}>NAJOOMI.IN</div>
         <div style={{ fontSize: 76, fontWeight: 700, marginTop: 24, lineHeight: 1.15, display: "flex" }}>
           Authentic Islamic Spiritual Guidance
         </div>
-        <div style={{ fontSize: 34, marginTop: 28, color: "#e5e7eb", display: "flex" }}>
+        <div style={{ fontSize: 34, marginTop: 28, color: "#b9cbd6", display: "flex" }}>
           Istikhara · Ilm-e-Ramal · Ruqyah · Dream Interpretation · Islamic Counseling
         </div>
-        <div style={{ fontSize: 28, marginTop: 40, color: "#fde68a", display: "flex" }}>
+        <div style={{ fontSize: 28, marginTop: 40, color: "#d9b676", display: "flex" }}>
           Verified practitioners · Private online consultations
         </div>
       </div>

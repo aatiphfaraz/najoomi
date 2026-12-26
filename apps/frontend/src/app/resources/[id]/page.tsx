@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Article from "../../components/Article";
 import RelatedLinks from "../../components/RelatedLinks";
-import { articles } from "../../constants/articles";
+import { getLiveArticle, liveArticles } from "../../lib/publishing";
 import { serviceInfo } from "../../constants/services";
 import {
     JsonLd,
@@ -17,14 +17,18 @@ import {
 
 type Params = { params: Promise<{ id: string }> };
 
-// Pre-render every article at build time.
+// A scheduled article (future date) returns 404 until its date; the hourly rebuild then publishes it.
+// Must be a literal for Next.js to read it; keep in step with the hourly publishing check in lib/publishing.ts.
+export const revalidate = 3600;
+
+// Pre-render every published article at build time.
 export function generateStaticParams() {
-    return articles.map((article) => ({ id: article.id }));
+    return liveArticles().map((article) => ({ id: article.id }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { id } = await params;
-    const article = articles.find((r) => r.id === id);
+    const article = getLiveArticle(id);
     if (!article) {
         return {
             title: "Article Not Found | Najoomi",
@@ -35,6 +39,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const url = absoluteUrl(`/resources/${article.id}`);
     const image = absoluteUrl(article.image);
     const publishedTime = toIsoDate(article.date);
+    const modifiedTime = toIsoDate(article.updated) ?? publishedTime;
     return {
         title: `${article.title} | ${SITE_NAME}`,
         description: article.description,
@@ -53,7 +58,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
             locale: "en_IN",
             images: [{ url: image, alt: article.title }],
             publishedTime,
-            modifiedTime: publishedTime,
+            modifiedTime,
             section: "Islamic spirituality",
         },
         twitter: {
@@ -67,15 +72,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function Page({ params }: Params) {
     const { id } = await params;
-    const article = articles.find((r) => r.id === id);
+    const article = getLiveArticle(id);
     if (!article) return notFound();
 
     const url = absoluteUrl(`/resources/${article.id}`);
     const isoDate = toIsoDate(article.date);
+    const isoUpdated = toIsoDate(article.updated);
+    const formatDate = (iso: string) =>
+        new Date(iso).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
     const displayDate = isoDate
         ? new Date(isoDate).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
         : article.date;
-    const otherArticles = articles
+    const otherArticles = liveArticles()
         .filter((a) => a.id !== article.id)
         .slice(0, 3)
         .map((a) => ({ href: `/resources/${a.id}`, title: a.title, description: a.description }));
@@ -92,7 +100,10 @@ export default async function Page({ params }: Params) {
                 contentBody={article.contentBody}
                 faqs={article.faqs}
                 date={displayDate}
+                updatedDate={isoUpdated ? formatDate(isoUpdated) : undefined}
+                isoUpdated={isoUpdated}
                 isoDate={isoDate}
+                eyebrow={(article.category || "").split(",")[0].trim() || undefined}
             >
                 <RelatedLinks heading="Keep Reading" links={otherArticles} />
                 <RelatedLinks heading="Get Personal Guidance" links={services} />
@@ -108,7 +119,7 @@ export default async function Page({ params }: Params) {
                     description: article.description,
                     image: [absoluteUrl(article.image)],
                     datePublished: isoDate,
-                    dateModified: isoDate,
+                    dateModified: isoUpdated ?? isoDate,
                     author: {
                         "@type": "Organization",
                         "@id": ORGANIZATION_ID,

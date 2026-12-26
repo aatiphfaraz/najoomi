@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import PractitionerCard from "../../components/PractitionerCard";
+import PractitionerCardMini from "../../components/PractitionerCardMini";
+import PageHero from "../../components/ui/PageHero";
 import { Practitioner } from "../../constants/practitioners";
 import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbJsonLd } from "../../lib/seo";
 
@@ -39,7 +41,7 @@ export default async function TherapistsPage() {
   });
 
   return (
-    <section className="w-full py-12 flex flex-col items-center">
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -68,16 +70,34 @@ export default async function TherapistsPage() {
           { name: "Najoomi therapists", path: "/practitioners/therapists" },
         ])}
       />
-      <h1 className="text-4xl md:text-5xl font-bold text-primary mb-8 tracking-tight drop-shadow-lg">Our Therapists</h1>
-      <p className="mb-10 text-gray-700 text-center max-w-2xl">
-        Meet our licensed therapists, dedicated to your mental and emotional well-being with a blend of modern and spiritual techniques
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl">
-        {therapists.map((p: Practitioner) => (
-          <PractitionerCard key={p._id || p.name} {...p} />
-        ))}
-      </div>
-    </section>
+      <PageHero
+        eyebrow="Faith-based counselling"
+        title="Our Therapists"
+        lead="Meet our licensed therapists, dedicated to your mental and emotional well-being with a blend of modern and spiritual techniques"
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Practitioners", path: "/practitioners" },
+          { name: "Najoomi therapists" },
+        ]}
+      />
+      <section className="container-x py-12 md:py-12">
+        {therapists.length === 0 ? (
+          <p className="text-mute">No practitioners found.</p>
+        ) : (
+          <>
+            <div className="grid auto-rows-fr gap-3 md:hidden">
+              {therapists.map((p: Practitioner) => (
+                <PractitionerCardMini key={p._id || p.name} {...p} />
+              ))}
+            </div>
+            <div className="hidden auto-rows-fr gap-4 md:grid md:grid-cols-2 xl:grid-cols-4">
+              {therapists.map((p: Practitioner) => (
+                <PractitionerCard key={p._id || p.name} {...p} />
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+    </>
   );
 }
-

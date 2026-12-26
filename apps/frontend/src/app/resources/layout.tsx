@@ -38,9 +38,11 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <main className="relative min-h-screen bg-gradient-to-br from-white to-[#F1E1C6] pb-20 overflow-x-hidden px-4 flex flex-col items-center">
+        <main className="relative">
             {children}
-            <UpsellBanner />
+            <div className="container-x pb-10 md:pb-14">
+                <UpsellBanner />
+            </div>
         </main>
     );
 }

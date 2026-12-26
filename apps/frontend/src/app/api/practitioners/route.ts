@@ -1,8 +1,11 @@
 import { getMongoDb } from "@/app/lib/mongo";
 import { NextRequest, NextResponse } from "next/server";
 import { Practitioner, PractitionerType } from "@/app/constants/practitioners";
+import { isAdmin, unauthorized } from "@/app/lib/admin-auth";
 
+// Admin only.
 export async function POST(req: NextRequest) {
+  if (!(await isAdmin())) return unauthorized();
   try {
     const db = await getMongoDb();
     const collection = db.collection<Practitioner>("practitioner");
@@ -26,14 +29,24 @@ export async function GET(req: NextRequest) {
     const type = searchParams.get('type');
     const filter = type ? { type: type as PractitionerType } : {};
     const practitioners = await collection.find(filter).toArray();
-    return NextResponse.json({ practitioners });
+    // Contact details are for admins only. The booking flow looks the email up on the server by id.
+    if (await isAdmin()) return NextResponse.json({ practitioners });
+    const publicPractitioners = practitioners.map((practitioner) => {
+      const safe: Record<string, unknown> = { ...practitioner };
+      delete safe.email;
+      delete safe.phone;
+      return safe;
+    });
+    return NextResponse.json({ practitioners: publicPractitioners });
   } catch (err) {
     console.error("API error:", err);
     return NextResponse.json({ error: "Internal server error." }, { status: 500 });
   }
 }
 
+// Admin only.
 export async function PUT(req: NextRequest) {
+  if (!(await isAdmin())) return unauthorized();
   try {
     const db = await getMongoDb();
     const collection = db.collection<Practitioner>("practitioner");

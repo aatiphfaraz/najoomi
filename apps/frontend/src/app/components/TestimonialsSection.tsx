@@ -1,114 +1,130 @@
-"use client"
+"use client";
+import { useKeenSlider } from "keen-slider/react";
+import "keen-slider/keen-slider.min.css";
+import React, { useEffect, useState } from "react";
+import Arch from "./ui/Arch";
+import { Stars } from "./PractitionerCard";
+
+// Reviews already published on practitioner profiles, shown word for word.
+// The portraits are faceless illustrations, not pictures of the reviewers.
 const testimonials = [
   {
     rating: 5,
-    text: "The dream interpretation service was incredibly accurate. The practitioner explained the Islamic context behind my recurring dream and provided me with practical guidance that helped me find peace!",
-    name: "Farah Khan",
-    location: "Mumbai",
-    initials: "FK"
-  },
-  {
-    rating: 5,
-    text: "I was going through a difficult time making a life-changing decision. The Istikhara guidance I received helped me find clarity and confidence in my choice. Truly blessed to have found this service!",
-    name: "Ahmed Patel",
-    location: "Hyderabad",
-    initials: "AP"
-  },
-  {
-    rating: 5,
-    text: "The Ruqyah service helped my family during a time of spiritual difficulty. The practitioner was compassionate, knowledgeable, and provided us with ongoing support even after our session!",
-    name: "Zainab Ali",
+    text: "I was lost after my divorce, but Najoomi’s Islamic counselling helped me find hope and self-worth again. The guidance was gentle, spiritual, and truly healing.",
+    name: "Ayesha",
     location: "Delhi",
-    initials: "ZA"
-  }
+    portrait: "/art/reviews/ayesha.jpg",
+  },
+  {
+    rating: 5,
+    text: "Riyaz sahab ne meri family par jo bandish thi, uska hal Quranic tareeqe se nikala. Ab ghar mein barkat aur sukoon hai.",
+    name: "Shabana",
+    location: "Kanpur",
+    portrait: "/art/reviews/shabana.jpg",
+  },
+  {
+    rating: 5,
+    text: "I came to Dr. Anees for a Ramal reading during a very confusing time. His words were not just answers, they were raah dikhane wali roshni. Today, I feel more at peace and confident in my decisions.",
+    name: "Sameer",
+    location: "Lucknow",
+    portrait: "/art/reviews/sameer.jpg",
+  },
+  {
+    rating: 5,
+    text: "Black magic ka asar lag raha tha, lekin unki spiritual consulting ne mujhe himmat di aur cheezein behtar ho gayi.",
+    name: "Khaleel",
+    location: "Delhi",
+    portrait: "/art/reviews/khaleel.jpg",
+  },
 ];
 
-import { useKeenSlider } from 'keen-slider/react';
-import 'keen-slider/keen-slider.min.css';
-import React, { useState } from 'react';
-
+/**
+ * Client stories as an arcade: one arch niche per reviewer, standing on a gold line.
+ * The arches are the selector; the chosen one grows and the quote beside it changes.
+ */
 export default function TestimonialsSection() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [sliderRef, sliderInstanceRef] = useKeenSlider<HTMLDivElement>({
-    slides: { perView: 1, spacing: 0 },
+  const [current, setCurrent] = useState(0);
+  const [sliderRef, slider] = useKeenSlider<HTMLDivElement>({
+    slides: { perView: 1, spacing: 24 },
     loop: true,
-    initial: 0,
     slideChanged(s) {
-      setCurrentSlide(s.track.details.rel);
+      setCurrent(s.track.details.rel);
     },
   });
 
+  // Gentle autoplay; stops for visitors who prefer reduced motion.
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => slider.current?.next(), 7000);
+    return () => clearInterval(timer);
+  }, [slider]);
+
   return (
-    <section className="w-full bg-gradient-to-br from-white to-[#F1E1C6] py-10 md:py-20 px-2 sm:px-4 flex flex-col items-center">
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#15577a] mb-1 sm:mb-2">What Our Clients Say</h2>
-      <p className="mb-6 sm:mb-10 text-gray-700 text-center max-w-md sm:max-w-2xl text-sm sm:text-base">
-        Hear from those who have experienced the transformative guidance and support from our practitioners
-      </p>
-      {/* Mobile carousel */}
-      <div className="block md:hidden w-full max-w-xs sm:max-w-sm mx-auto">
-        <div ref={sliderRef} className="keen-slider">
-          {testimonials.map((t, idx) => (
-            <div className="keen-slider__slide px-0.5" key={t.name} aria-label={`Testimonial ${idx + 1}`}>
-              <div className="bg-white rounded-2xl shadow-md border border-[#eab308]/10 p-3 sm:p-4 flex flex-col min-h-[200px] sm:min-h-[240px]">
-                <div className="flex items-center mb-1 sm:mb-2">
-                  {[...Array(t.rating)].map((_, i) => (
-                    <svg key={i} className="w-4 h-4 text-[#eab308] mr-0.5 sm:mr-1" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.175c.969 0 1.371 1.24.588 1.81l-3.382 2.455a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.382-2.454a1 1 0 00-1.175 0l-3.382 2.454c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118l-3.382-2.454c-.784-.57-.38-1.81.588-1.81h4.175a1 1 0 00.95-.69l1.286-3.967z" />
-                    </svg>
-                  ))}
-                </div>
-                <div className="text-gray-700 text-xs sm:text-sm mb-3 sm:mb-6 italic">&quot;{t.text}&quot;</div>
-                <div className="flex items-center gap-2 sm:gap-3 mt-auto">
-                  <span className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-[#f3ead7] text-[#15577a] font-bold text-xs sm:text-sm">
-                    {t.initials}
-                  </span>
-                  <div>
-                    <div className="font-semibold text-[#15577a] text-xs sm:text-sm leading-tight">{t.name}</div>
-                    <div className="text-[10px] sm:text-xs text-gray-400">{t.location}</div>
-                  </div>
-                </div>
-              </div>
+    <section className="container-x" aria-label="Reviews">
+      <div className="relative overflow-hidden rounded-[1.5rem] border border-line bg-paper md:rounded-[1.75rem]">
+        {/* soft warm glow behind the arcade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full opacity-70"
+          style={{ background: "radial-gradient(closest-side, #f3e6c8, rgba(243,230,200,0))" }}
+        />
+
+        <div className="relative grid md:grid-cols-[350px_minmax(0,1fr)] md:items-stretch lg:grid-cols-[450px_minmax(0,1fr)]">
+          {/* Arcade of reviewers */}
+          <div className="relative flex min-w-0 flex-col justify-end px-5 pt-7 md:pl-9 md:pr-0 md:pt-8">
+            <span aria-hidden="true" className="sparkle absolute left-5 top-5 text-sm text-gold-light md:left-8 md:top-7">✦</span>
+            <span aria-hidden="true" className="sparkle absolute right-6 top-9 text-xs text-gold-light" style={{ animationDelay: "1.6s" }}>✧</span>
+            <div className="flex h-[150px] items-end justify-center gap-2 sm:h-[176px] md:h-[236px] md:gap-2.5 lg:gap-3" role="tablist" aria-label="Choose a review">
+              {testimonials.map((t, i) => {
+                const active = current === i;
+                return (
+                  <button
+                    key={t.name}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Review from ${t.name}`}
+                    onClick={() => slider.current?.moveToIdx(i)}
+                    className={`shrink-0 cursor-pointer transition-all duration-500 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright ${
+                      active ? "w-[92px] opacity-100 sm:w-[108px] md:w-[118px] lg:w-[146px]" : "w-[62px] opacity-55 hover:opacity-90 sm:w-[74px] md:w-[62px] lg:w-[86px]"
+                    }`}
+                  >
+                    <Arch src={t.portrait} alt="" width={240} height={360} shoulder={132} gap={active ? 9 : 0} stroke={active ? "#b6894a" : "transparent"} />
+                  </button>
+                );
+              })}
             </div>
-          ))}
-        </div>
-        {/* Dots for mobile */}
-        <div className="flex justify-center mt-3 sm:mt-4 space-x-1.5 sm:space-x-2">
-          {testimonials.map((_, idx) => (
-            <button
-              key={idx}
-              aria-label={`Go to testimonial ${idx + 1}`}
-              onClick={() => sliderInstanceRef.current && sliderInstanceRef.current.moveToIdx(idx)}
-              className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-colors ${currentSlide === idx ? 'bg-[#eab308]' : 'bg-gray-300'}`}
-            />
-          ))}
-        </div>
-      </div>
-      {/* Desktop grid */}
-      <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl">
-        {testimonials.map((t) => (
-          <div
-            key={t.name}
-            className="bg-white rounded-2xl shadow-md border border-[#eab308]/10 p-6 flex flex-col min-h-[260px]"
-          >
-            <div className="flex items-center mb-2">
-              {[...Array(t.rating)].map((_, i) => (
-                <svg key={i} className="w-4 h-4 text-[#eab308] mr-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.175c.969 0 1.371 1.24.588 1.81l-3.382 2.455a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.382-2.454a1 1 0 00-1.175 0l-3.382 2.454c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118l-3.382-2.454c-.784-.57-.38-1.81.588-1.81h4.175a1 1 0 00.95-.69l1.286-3.967z" />
-                </svg>
+            {/* the line the arches stand on */}
+            <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-gold-light to-transparent md:via-gold-light/80" />
+          </div>
+
+          {/* Quote */}
+          <div className="relative min-w-0 px-6 pb-8 pt-6 sm:px-9 md:py-10 md:pl-9 md:pr-12">
+            <span aria-hidden="true" className="pointer-events-none absolute right-6 top-2 select-none font-display text-[7rem] leading-none text-gold-light/25 md:right-10 md:top-4 md:text-[9rem]">
+              ”
+            </span>
+            <div className="eyebrow">Reviews</div>
+            <div ref={sliderRef} className="keen-slider mt-3">
+              {testimonials.map((t) => (
+                <figure key={t.name} className="keen-slider__slide">
+                  <Stars rating={t.rating} className="h-4 w-4" />
+                  <blockquote className="mt-3 font-display text-[1.35rem] font-medium leading-[1.35] text-primary sm:text-[1.5rem] md:text-[1.65rem]">
+                    “{t.text}”
+                  </blockquote>
+                  <figcaption className="mt-4 text-[12.5px] font-semibold uppercase tracking-[0.2em] text-gold-deep">
+                    {t.name}
+                    {t.location ? <span className="font-normal text-mute"> · {t.location}</span> : null}
+                  </figcaption>
+                </figure>
               ))}
             </div>
-            <div className="text-gray-700 text-sm mb-6 italic">&quot;{t.text}&quot;</div>
-            <div className="flex items-center gap-3 mt-auto">
-              <span className="w-8 h-8 flex items-center justify-center rounded-full bg-[#f3ead7] text-[#15577a] font-bold text-sm">
-                {t.initials}
-              </span>
-              <div>
-                <div className="font-semibold text-[#15577a] text-sm leading-tight">{t.name}</div>
-                <div className="text-xs text-gray-400">{t.location}</div>
-              </div>
+            <div className="mt-5 flex gap-2" aria-hidden="true">
+              {testimonials.map((t, i) => (
+                <span key={t.name} className={`h-1.5 rounded-full transition-all ${current === i ? "w-7 bg-primary" : "w-1.5 bg-line-strong"}`} />
+              ))}
             </div>
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );

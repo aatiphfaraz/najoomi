@@ -4,7 +4,7 @@ import Article from "../../components/Article";
 import RelatedLinks from "../../components/RelatedLinks";
 import { serviceInfo } from "../../constants/services";
 import { serviceExtras } from "../../constants/serviceExtras";
-import { articles } from "../../constants/articles";
+import { liveArticles } from "../../lib/publishing";
 import { ServicePageTracker } from "../../components/ServicePageTracker";
 import {
     JsonLd,
@@ -19,6 +19,9 @@ import {
 type Params = { params: Promise<{ id: string }> };
 
 // Pre-render every service page at build time.
+// Must be a literal for Next.js to read it; keep in step with the hourly publishing check in lib/publishing.ts.
+export const revalidate = 3600;
+
 export function generateStaticParams() {
     return serviceInfo.map((service) => ({ id: service.id }));
 }
@@ -73,7 +76,7 @@ export default async function ServiceDetailPage({ params }: Params) {
         .filter((s) => s.id !== service.id)
         .slice(0, 6)
         .map((s) => ({ href: `/services/${s.id}`, title: s.title, description: s.description }));
-    const relatedArticles = articles
+    const relatedArticles = liveArticles()
         .slice(0, 3)
         .map((a) => ({ href: `/resources/${a.id}`, title: a.title, description: a.description }));
 
@@ -96,6 +99,8 @@ export default async function ServiceDetailPage({ params }: Params) {
                 }
                 faqs={service.faqs}
                 backHref="/services"
+                eyebrow={service.category}
+                cta={{ href: "/practitioners", label: "Book a Consultation" }}
             >
                 <RelatedLinks heading="Explore Other Services" links={otherServices} />
                 <RelatedLinks heading="Read More From Najoomi" links={relatedArticles} />

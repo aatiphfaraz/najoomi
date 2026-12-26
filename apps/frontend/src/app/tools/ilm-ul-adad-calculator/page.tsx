@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Calculator from "./Calculator";
+import PageHero from "../../components/ui/PageHero";
 import FAQAccordion from "../../components/FAQAccordion";
 import RelatedLinks from "../../components/RelatedLinks";
 import { ABJAD_TABLE } from "../../lib/abjad";
@@ -77,7 +78,7 @@ const FAQS = [
 
 export default function IlmUlAdadCalculatorPage() {
   return (
-    <main className="relative min-h-screen bg-gradient-to-br from-white to-[#F1E1C6] pb-20 px-4">
+    <main className="relative">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -105,119 +106,121 @@ export default function IlmUlAdadCalculatorPage() {
         ])}
       />
 
-      <div className="max-w-4xl mx-auto pt-12">
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm font-medium text-gray-600">
-          <ol className="flex flex-wrap items-center gap-1">
-            <li><Link href="/" className="text-primary underline underline-offset-4 decoration-[#fde68a]">Home</Link></li>
-            <li aria-hidden="true">›</li>
-            <li><Link href="/services/ilm-e-adad" className="text-primary underline underline-offset-4 decoration-[#fde68a]">Ilm-e-Adad</Link></li>
-            <li aria-hidden="true">›</li>
-            <li aria-current="page" className="text-gray-500">Calculator</li>
-          </ol>
-        </nav>
+      <PageHero
+        align="center"
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Ilm-e-Adad", path: "/services/ilm-e-adad" },
+          { name: "Calculator" },
+        ]}
+        title={<>Ilm ul Adad Calculator by Name &amp; Date of Birth</>}
+        lead={
+          <>
+            Enter a name in Arabic, Urdu or English to get its <strong className="font-semibold text-white">Adad</strong> (Abjad value) and root number.
+            Add a date of birth for the birth number, or switch to <strong className="font-semibold text-white">marriage compatibility</strong> to compare two names.
+          </>
+        }
+      />
 
-        <h1 className="text-3xl md:text-5xl font-extrabold text-primary tracking-tight mb-4">
-          Ilm ul Adad Calculator by Name &amp; Date of Birth
-        </h1>
-        <p className="text-lg text-gray-700 mb-8">
-          Enter a name in Arabic, Urdu or English to get its <strong>Adad</strong> (Abjad value) and root number.
-          Add a date of birth for the birth number, or switch to <strong>marriage compatibility</strong> to compare two names.
-        </p>
+      <div className="container-x pb-10 pt-7 md:pb-14 md:pt-10">
+        <div className="mx-auto max-w-4xl">
+          <Calculator />
+        </div>
 
-        <Calculator />
+        <div className="mx-auto max-w-3xl">
+          <article className="prose-najoomi mt-14 md:mt-12 [&>h2:first-child]:mt-0">
+            <h2>What is Ilm ul Adad?</h2>
+            <p>
+              Ilm ul Adad (علم الاعداد), also written Ilm-e-Adad, means &ldquo;the knowledge of numbers&rdquo;. It is built on the{" "}
+              <strong>Abjad numerals</strong>, an old system in which each of the 28 Arabic letters stands for a number.
+              The letters are arranged in the order <em>Abjad, Hawwaz, Hutti, Kalaman, Sa&rsquo;fas, Qarashat, Thakhadh, Dazagh</em>,
+              and their values run from 1 (Alif) to 1000 (Ghayn). Before Indian-Arabic digits became common, this was how
+              numbers were written, and Muslim scholars and poets used it for centuries to record dates in chronograms.
+            </p>
+            <p>
+              The Adad of a word is simply the sum of its letters. The best-known example is <strong>786</strong>, the total of
+              <span dir="rtl"> بسم الله الرحمن الرحيم</span>, which many Muslims in South Asia write at the top of letters and documents.
+            </p>
 
-        <article className="prose prose-lg max-w-none text-gray-800 mt-12 bg-white/90 rounded-3xl border border-[#eab308]/20 px-6 py-8 md:px-10">
-          <h2 className="text-2xl font-bold text-[#15577a]">What is Ilm ul Adad?</h2>
-          <p>
-            Ilm ul Adad (علم الاعداد), also written Ilm-e-Adad, means &ldquo;the knowledge of numbers&rdquo;. It is built on the{" "}
-            <strong>Abjad numerals</strong>, an old system in which each of the 28 Arabic letters stands for a number.
-            The letters are arranged in the order <em>Abjad, Hawwaz, Hutti, Kalaman, Sa&rsquo;fas, Qarashat, Thakhadh, Dazagh</em>,
-            and their values run from 1 (Alif) to 1000 (Ghayn). Before Indian-Arabic digits became common, this was how
-            numbers were written, and Muslim scholars and poets used it for centuries to record dates in chronograms.
-          </p>
-          <p>
-            The Adad of a word is simply the sum of its letters. The best-known example is <strong>786</strong>, the total of
-            <span dir="rtl"> بسم الله الرحمن الرحيم</span>, which many Muslims in South Asia write at the top of letters and documents.
-          </p>
+            <h2>How to calculate the Adad of a name</h2>
+            <ol>
+              <li>Write the name in Arabic or Urdu script, as it is actually spelled.</li>
+              <li>Look up each letter in the Abjad table below and note its value.</li>
+              <li>Add the values together. This total is the name&rsquo;s Adad.</li>
+              <li>Add the digits of the total until one digit remains. This is the root number.</li>
+            </ol>
+            <p>
+              Example: <span dir="rtl">محمد</span> is Mim (40) + Ha (8) + Mim (40) + Dal (4) = <strong>92</strong>. Then 9 + 2 = 11 and 1 + 1 = <strong>2</strong>.
+              A doubled letter (shadda) is counted once, and short vowels are not counted because they are not written as letters.
+            </p>
 
-          <h2 className="text-2xl font-bold text-[#15577a] mt-8">How to calculate the Adad of a name</h2>
-          <ol className="list-decimal ml-6">
-            <li>Write the name in Arabic or Urdu script, as it is actually spelled.</li>
-            <li>Look up each letter in the Abjad table below and note its value.</li>
-            <li>Add the values together. This total is the name&rsquo;s Adad.</li>
-            <li>Add the digits of the total until one digit remains. This is the root number.</li>
-          </ol>
-          <p>
-            Example: <span dir="rtl">محمد</span> is Mim (40) + Ha (8) + Mim (40) + Dal (4) = <strong>92</strong>. Then 9 + 2 = 11 and 1 + 1 = <strong>2</strong>.
-            A doubled letter (shadda) is counted once, and short vowels are not counted because they are not written as letters.
-          </p>
-
-          <h2 className="text-2xl font-bold text-[#15577a] mt-8">Abjad table: the value of each Arabic letter</h2>
-          <div className="not-prose overflow-x-auto">
-            <table className="w-full text-sm border-collapse">
-              <caption className="sr-only">Abjad numeral values of the 28 Arabic letters</caption>
-              <thead>
-                <tr className="bg-[#fcf8ef] text-[#15577a]">
-                  <th scope="col" className="border border-[#b6894a]/30 px-3 py-2 text-left">Letter</th>
-                  <th scope="col" className="border border-[#b6894a]/30 px-3 py-2 text-left">Name</th>
-                  <th scope="col" className="border border-[#b6894a]/30 px-3 py-2 text-left">Value</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ABJAD_TABLE.map((row) => (
-                  <tr key={row.letter}>
-                    <td className="border border-[#b6894a]/20 px-3 py-1.5 text-lg" dir="rtl">{row.letter}</td>
-                    <td className="border border-[#b6894a]/20 px-3 py-1.5">{row.name}</td>
-                    <td className="border border-[#b6894a]/20 px-3 py-1.5 font-semibold">{row.value}</td>
+            <h2>Abjad table: the value of each Arabic letter</h2>
+            <div className="card mb-6 mt-5 overflow-x-auto !rounded-2xl">
+              <table className="w-full border-collapse text-left text-[0.95rem] leading-normal">
+                <caption className="sr-only">Abjad numeral values of the 28 Arabic letters</caption>
+                <thead>
+                  <tr className="bg-sand text-[0.72rem] uppercase tracking-[0.18em] text-gold-deep">
+                    <th scope="col" className="px-4 py-3 font-semibold sm:px-6">Letter</th>
+                    <th scope="col" className="px-4 py-3 font-semibold sm:px-6">Name</th>
+                    <th scope="col" className="px-4 py-3 font-semibold sm:px-6">Value</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4">
-            Urdu and Persian letters take the value of the Arabic letter they come from: <span dir="rtl">پ</span> as Ba (2),{" "}
-            <span dir="rtl">چ</span> as Jim (3), <span dir="rtl">ڈ</span> as Dal (4), <span dir="rtl">ٹ</span> as Ta (400),{" "}
-            <span dir="rtl">ڑ</span> as Ra (200), <span dir="rtl">ژ</span> as Zay (7) and <span dir="rtl">گ</span> as Kaf (20).
-          </p>
+                </thead>
+                <tbody>
+                  {ABJAD_TABLE.map((row) => (
+                    <tr key={row.letter} className="border-t border-line">
+                      <td className="px-4 py-2 text-left text-xl text-primary sm:px-6" dir="rtl">{row.letter}</td>
+                      <td className="px-4 py-2 text-ink sm:px-6">{row.name}</td>
+                      <td className="px-4 py-2 font-display text-xl font-semibold text-primary sm:px-6">{row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Urdu and Persian letters take the value of the Arabic letter they come from: <span dir="rtl">پ</span> as Ba (2),{" "}
+              <span dir="rtl">چ</span> as Jim (3), <span dir="rtl">ڈ</span> as Dal (4), <span dir="rtl">ٹ</span> as Ta (400),{" "}
+              <span dir="rtl">ڑ</span> as Ra (200), <span dir="rtl">ژ</span> as Zay (7) and <span dir="rtl">گ</span> as Kaf (20).
+            </p>
 
-          <h2 className="text-2xl font-bold text-[#15577a] mt-8">Ilm ul Adad by date of birth</h2>
-          <p>
-            For a date of birth, add every digit of the day, month and year, then reduce the result to one digit.
-            Someone born on 17 May 1990 has 1+7+0+5+1+9+9+0 = 32, and 3+2 = <strong>5</strong>. Practitioners read the name number
-            and the birth number together, since the name is something you were given and the date is something you were not.
-          </p>
+            <h2>Ilm ul Adad by date of birth</h2>
+            <p>
+              For a date of birth, add every digit of the day, month and year, then reduce the result to one digit.
+              Someone born on 17 May 1990 has 1+7+0+5+1+9+9+0 = 32, and 3+2 = <strong>5</strong>. Practitioners read the name number
+              and the birth number together, since the name is something you were given and the date is something you were not.
+            </p>
 
-          <h2 className="text-2xl font-bold text-[#15577a] mt-8">Ilm ul Adad for marriage compatibility</h2>
-          <p>
-            Families in the subcontinent have long used name numbers when considering a proposal. The usual method takes the Adad of
-            both names, often together with the mothers&rsquo; names, and compares them. The calculator above shows both totals,
-            their root numbers and how those roots relate.
-          </p>
-          <p>
-            Treat the result as a prompt for reflection, never as a ruling on whether a marriage will succeed. The Prophet ﷺ taught
-            us to look at a person&rsquo;s <strong>deen and character</strong>, to consult, and to pray <Link href="/services/istikhara-guidance">Istikhara</Link>.
-            If you would like a practitioner to look at your situation properly, you can{" "}
-            <Link href="/services/marriage-and-relationship-guidance">book marriage guidance</Link> or an{" "}
-            <Link href="/services/ilm-e-adad">Ilm-e-Adad reading</Link>.
-          </p>
+            <h2>Ilm ul Adad for marriage compatibility</h2>
+            <p>
+              Families in the subcontinent have long used name numbers when considering a proposal. The usual method takes the Adad of
+              both names, often together with the mothers&rsquo; names, and compares them. The calculator above shows both totals,
+              their root numbers and how those roots relate.
+            </p>
+            <p>
+              Treat the result as a prompt for reflection, never as a ruling on whether a marriage will succeed. The Prophet ﷺ taught
+              us to look at a person&rsquo;s <strong>deen and character</strong>, to consult, and to pray <Link href="/services/istikhara-guidance">Istikhara</Link>.
+              If you would like a practitioner to look at your situation properly, you can{" "}
+              <Link href="/services/marriage-and-relationship-guidance">book marriage guidance</Link> or an{" "}
+              <Link href="/services/ilm-e-adad">Ilm-e-Adad reading</Link>.
+            </p>
 
-          <h2 className="text-2xl font-bold text-[#15577a] mt-8">A word of caution</h2>
-          <p>
-            Only Allah knows the unseen. Numbers do not decide your rizq, your marriage or your future, and no calculator can.
-            Najoomi presents Ilm ul Adad as a traditional reflective practice, to be used alongside dua, effort and trust in Allah.
-          </p>
-        </article>
+            <h2>A word of caution</h2>
+            <p>
+              Only Allah knows the unseen. Numbers do not decide your rizq, your marriage or your future, and no calculator can.
+              Najoomi presents Ilm ul Adad as a traditional reflective practice, to be used alongside dua, effort and trust in Allah.
+            </p>
+          </article>
 
-        <FAQAccordion faqs={FAQS} />
+          <FAQAccordion faqs={FAQS} />
 
-        <RelatedLinks
-          heading="Related Guidance"
-          links={[
-            { href: "/services/ilm-e-adad", title: "Ilm-e-Adad Reading", description: "A personal Islamic numerology reading with a practitioner." },
-            { href: "/services/marriage-and-relationship-guidance", title: "Marriage & Relationship Guidance", description: "Faith-based guidance for proposals, nikah and married life." },
-            { href: "/services/baby-naming", title: "Baby Naming", description: "Meaningful Islamic names chosen with care." },
-          ]}
-        />
+          <RelatedLinks
+            heading="Related Guidance"
+            links={[
+              { href: "/services/ilm-e-adad", title: "Ilm-e-Adad Reading", description: "A personal Islamic numerology reading with a practitioner." },
+              { href: "/services/marriage-and-relationship-guidance", title: "Marriage & Relationship Guidance", description: "Faith-based guidance for proposals, nikah and married life." },
+              { href: "/services/baby-naming", title: "Baby Naming", description: "Meaningful Islamic names chosen with care." },
+            ]}
+          />
+        </div>
       </div>
     </main>
   );

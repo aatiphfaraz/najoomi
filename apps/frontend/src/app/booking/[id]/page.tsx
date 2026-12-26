@@ -6,9 +6,23 @@ import { Practitioner } from "../../constants/practitioners";
 
 import Button from "@/app/components/ui/Button";
 import PractitionerStandardsGrid from "@/app/components/PractitionerStandardsGrid";
+import PageHero from "@/app/components/ui/PageHero";
+import { Stars } from "@/app/components/PractitionerCard";
 import Link from "next/link";
 import Clarity from '@microsoft/clarity';
 import { trackMetaEvent } from "../../lib/meta-pixel";
+
+// Shared look of the booking panel. Scrolls inside itself if the window is shorter than the panel.
+const bookingPanelClass =
+  "card p-5 sm:p-7 lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto";
+
+// Practitioner descriptions are stored as rich text with their own inline colours, italics and
+// highlights. Keep their structure and emphasis, but pull them back to the site palette.
+const richTextClass =
+  "prose-najoomi break-words [&_img]:h-auto [&_img]:max-w-full " +
+  "[&_:is(span,p,div,font,li,em,i,b,u)]:!bg-transparent [&_:is(span,p,div,font,li,em,i,b,u)]:!text-inherit " +
+  "[&_:is(span,p,div)]:!not-italic [&_.text-brand-gold]:!text-gold-deep";
+
 
 // @ts-expect-error Ignore type for Next.js dynamic route props
 export default function BookingPage(props) {
@@ -114,24 +128,24 @@ export default function BookingPage(props) {
 
   if (!practitioner && !loadingPractitioner) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-white to-[#F1E1C6] relative overflow-hidden">
-        {/* Sparkles - subtle, magical */}
-        <svg className="absolute top-10 left-10 opacity-30 animate-pulse" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="2" fill="#FFD700" /><g opacity="0.7"><circle cx="8" cy="24" r="1" fill="#E5C07B" /><circle cx="28" cy="6" r="1.5" fill="#F6E27A" /></g></svg>
-        <svg className="absolute bottom-10 right-10 opacity-30 animate-pulse" width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="1.2" fill="#FFD700" /><g opacity="0.6"><circle cx="20" cy="4" r="0.8" fill="#E5C07B" /></g></svg>
-        <div className="bg-white/90 rounded-2xl shadow-xl p-10 pt-8 text-center text-xl font-semibold text-primary border-l-8 border-brand-gold relative max-w-md w-full">
-          {/* Crescent moon and star */}
-          <div className="flex flex-col items-center mb-4">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" className="mb-2">
-              <path d="M36 24c0 6.627-5.373 12-12 12a12 12 0 1 1 0-24c.338 0 .672.014 1.003.041A10 10 0 1 0 36 24z" fill="#FFD700" />
-              <polygon points="38,16 40,20 44,20 41,23 42,27 38,25 34,27 35,23 32,20 36,20" fill="#E5C07B" />
+      <main>
+        <PageHero
+          title="Practitioner not found"
+          crumbs={[{ name: "Home", path: "/" }, { name: "Practitioners", path: "/practitioners" }, { name: "Not found" }]}
+        />
+        <section className="container-x section-y">
+          <div className="card mx-auto max-w-xl px-6 py-10 text-center sm:px-10 sm:py-12">
+            {/* Crescent and star, line art */}
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="mx-auto mb-6 text-gold" aria-hidden="true">
+              <path d="M30 37.5A15 15 0 1 1 30 10.5a12.5 12.5 0 1 0 0 27z" />
+              <path d="M36 17l1.3 3.2 3.2 1.3-3.2 1.3L36 26l-1.3-3.2-3.2-1.3 3.2-1.3L36 17z" />
             </svg>
-            <span className="block text-2xl font-extrabold text-brand-gold" style={{ fontFamily: 'serif', letterSpacing: '0.03em' }}>Practitioner not found</span>
+            <p className="lead">We could not find the practitioner you were looking for.<br />Please check the link or return to the previous page.</p>
+            <div className="mt-7 flex justify-center">
+              <Link href="/services" className="btn btn-blue">View All Services</Link>
+            </div>
           </div>
-          <p className="text-base text-gray-700 font-normal">We could not find the practitioner you were looking for.<br />Please check the link or return to the previous page.</p>
-          <div className="mt-6 flex justify-center">
-            <Link href="/services" className="inline-block px-6 py-2 rounded-full bg-brand-gold text-white font-semibold shadow hover:bg-yellow-600 transition">View All Services</Link>
-          </div>
-        </div>
+        </section>
       </main>
     );
   }
@@ -201,133 +215,149 @@ export default function BookingPage(props) {
     : [];
 
 
+  // Fee, original fee and session length. Shown at the top of the booking panel in both of its states.
+  const priceSummary = loadingPractitioner ? (
+    <div className="flex items-end justify-between gap-4 border-b border-line pb-5" aria-hidden="true">
+      <div>
+        <div className="h-3 w-20 animate-pulse rounded bg-sand" />
+        <div className="mt-3 h-8 w-28 animate-pulse rounded bg-sand" />
+      </div>
+      <div className="h-4 w-16 animate-pulse rounded bg-sand" />
+    </div>
+  ) : (
+    <div className="flex items-end justify-between gap-4 border-b border-line pb-5">
+      <div>
+        <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-mute">Session fee</div>
+        <div className="mt-1.5 flex items-baseline gap-2.5">
+          <span className="font-display text-[2.2rem] font-semibold leading-none text-primary">₹{session.price}</span>
+          {session.originalPrice && (
+            <span className="text-sm text-mute line-through">₹{session.originalPrice}</span>
+          )}
+        </div>
+      </div>
+      <div className="flex items-center gap-2 pb-0.5 text-sm text-mute">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-gold" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+        <span>{session.duration} mins</span>
+      </div>
+    </div>
+  );
+
   return (
-    <main className=" bg-gradient-to-br from-white to-[#F1E1C6] flex flex-col items-center justify-center py-14 px-2">
-      <div className="max-w-6xl w-full flex flex-col items-center">
-        <div className="flex flex-col md:flex-row gap-10 max-w-6xl w-full">
-          {/* Left Card */}
-          <section className="bg-white/95 rounded-2xl shadow-2xl border border-[#e7e4dc] flex-1 min-w-[340px]  p-8 flex flex-col relative animate-fade-in flex-1">
-            {loadingPractitioner ? (
-              <div className="flex flex-col items-center justify-center mb-3 relative">
-                {/* Magical/Islamic shimmer accent */}
-                <div className="flex flex-col items-center justify-center w-full">
-                  <div className="w-24 h-24 bg-[#fffbe8] rounded-full mb-4 animate-pulse border-4 border-[#fde68a] shadow-lg" />
-                  <div className="h-6 w-32 bg-[#fde68a]/30 rounded mb-2 animate-pulse" />
-                  <div className="h-4 w-24 bg-[#fde68a]/20 rounded mb-2 animate-pulse" />
-                  <div className="h-4 w-16 bg-[#fde68a]/20 rounded mb-4 animate-pulse" />
-                  <div className="h-8 w-36 bg-[#fde68a]/10 rounded mb-2 animate-pulse" />
-                  <div className="h-4 w-20 bg-[#fde68a]/10 rounded animate-pulse" />
-                </div>
-                <div className="flex flex-wrap gap-2 mb-5 items-center">
+    <main>
+      {/* Practitioner introduction */}
+      <header className="night under-nav overflow-hidden">
+        <div className="star-pattern star-pattern-fade" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full opacity-60"
+          style={{ background: "radial-gradient(closest-side, #1c6c95, rgba(21,87,122,0))" }}
+        />
+        <div className="container-x relative py-10 md:py-16">
+          <nav aria-label="Breadcrumb" className="mb-7 text-[13px] text-[#9fb6c3] md:mb-9">
+            <ol className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:justify-start">
+              <li>
+                <Link href="/" className="transition-colors hover:text-white">Home</Link>
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-gold-light">/</span>
+                <Link href="/practitioners" className="transition-colors hover:text-white">Practitioners</Link>
+              </li>
+              {!loadingPractitioner && (
+                <li className="flex items-center gap-2">
+                  <span className="text-gold-light">/</span>
+                  <span className="text-[#d6e3ea]" aria-current="page">{session.practitioner.name}</span>
+                </li>
+              )}
+            </ol>
+          </nav>
+          {loadingPractitioner ? (
+            <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-9" aria-hidden="true">
+              <div className="h-[124px] w-[124px] flex-none animate-pulse rounded-full bg-white/10 sm:h-[156px] sm:w-[156px]" />
+              <div className="flex w-full flex-col items-center gap-4 sm:items-start">
+                <div className="h-3 w-40 animate-pulse rounded bg-white/10" />
+                <div className="h-11 w-64 max-w-full animate-pulse rounded bg-white/10" />
+                <div className="h-4 w-28 animate-pulse rounded bg-white/10" />
+                <div className="flex flex-wrap gap-2">
                   {Array.from({ length: 3 }).map((_, i) => (
-                    <span key={i} className="px-3 py-1 rounded-full bg-[#fdf6e3] border border-[#fde68a] text-brand-gold font-semibold text-xs shadow-sm flex items-center animate-pulse opacity-60">
+                    <span key={i} className="h-7 w-20 animate-pulse rounded-full bg-white/10">
                       &nbsp;
                     </span>
                   ))}
-                  {/* Decorative star accent */}
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" className="opacity-40 animate-pulse"><circle cx="9" cy="9" r="1.2" fill="#FFD700" /><g opacity="0.6"><circle cx="15" cy="3" r="0.7" fill="#E5C07B" /></g></svg>
-                </div>
-                <div className="border-t border-[#f6e9c0] pt-6 text-gray-300 text-base whitespace-pre-line animate-pulse">
-                  &nbsp;
                 </div>
               </div>
-            ) : (
-              <>
-                <div className="flex flex-col items-center mb-3 relative">
-
-                  <Image
-                    src={session?.practitioner?.image || ""}
-                    alt={session?.practitioner?.name || ""}
-                    width={100}
-                    height={100}
-                    className="relative z-10 rounded-full border-4 border-[#fde68a] shadow-lg aspect-square object-cover"
-                    style={{ background: "#fffbe8" }}
-                  />
-                  <div className="flex items-center gap-2 mt-2">
-                    <span className="text-gray-600 text-base font-bold">{session.practitioner.name}</span>
-                    <span className="flex items-center gap-1 bg-[#fff7e0] px-3 py-1 rounded-full text-[#eab308] font-bold text-sm shadow">
-                      <span className="text-lg">★</span> {session.practitioner.rating}/5
-                    </span>
-                  </div>
-                  {/* Experience visual badge - now on its own row */}
-                </div>
-                <div className="flex items-center gap-6 mb-6">
-                  <h2 className="text-2xl font-bold text-[#15577a] leading-tight">{session.title}</h2>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:gap-9 sm:text-left">
+              <span className="block h-[124px] w-[124px] flex-none rounded-full border border-gold-light p-[5px] sm:h-[156px] sm:w-[156px] sm:p-[6px]">
+                <Image
+                  src={session?.practitioner?.image || ""}
+                  alt={session?.practitioner?.name || ""}
+                  width={312}
+                  height={312}
+                  className="h-full w-full rounded-full bg-night-800 object-cover"
+                />
+              </span>
+              <div className="min-w-0">
+                <div className="eyebrow eyebrow-on-dark">
+                  {session.title}
                   {practitioner?.experience && (
-                    <div className="flex items-center mt-2 mb-1">
-                      <span className="flex items-center gap-1 bg-[#fffbe8] border border-[#fde68a] rounded-full px-3 py-1 text-[#b68900] font-semibold text-xs shadow-sm animate-fade-in" title="Years of Experience">
-                        {/* <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="mr-1"><g filter="url(#glow)"><circle cx="12" cy="12" r="7" fill="#fde68a" opacity="0.7"/></g><path d="M12 5.5L13.9 9.2L18 9.7L15 12.7L15.8 17L12 15L8.2 17L9 12.7L6 9.7L10.1 9.2L12 5.5Z" fill="#eab308" stroke="#b68900" strokeWidth="0.7"/><circle cx="18" cy="6" r="0.7" fill="#FFD700"/><circle cx="6" cy="18" r="0.5" fill="#E5C07B"/><defs><filter id="glow" x="2" y="2" width="20" height="20" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="2.5" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg> */}
-                        {practitioner.experience}+ years
-                      </span>
-                    </div>
+                    <span title="Years of Experience"> · {practitioner.experience}+ years</span>
                   )}
                 </div>
-                <div className="flex items-center gap-6 mb-6">
-                  <div className="flex items-center gap-2">
-                    {session.originalPrice && (
-                      <span className="line-through text-gray-400 text-base mr-1">₹{session.originalPrice}</span>
-                    )}
-                    <span className="text-lg font-extrabold text-brand-gold bg-[#fffde6] px-3 py-1 rounded-full shadow border border-[#fde68a]">₹{session.price}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-gray-600">
-                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M8 2v2M16 2v2M3 8.5h18M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 0V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2" stroke="#217ebd" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    <span>{session.duration} mins</span>
-                  </div>
+                <h1 className="h-display mt-3 text-[2.5rem] text-white sm:text-5xl md:text-6xl">{session.practitioner.name}</h1>
+                <div className="mt-4 flex items-center justify-center gap-2.5 sm:justify-start">
+                  <Stars rating={session.practitioner.rating || 0} className="h-4 w-4" />
+                  <span className="text-sm font-semibold text-[#d6e3ea]">{session.practitioner.rating}/5</span>
                 </div>
 
                 {/* Specialties Section */}
                 {session.specialties && session.specialties.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mb-5 items-center">
-
+                  <div className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
                     {session.specialties.map((spec: string, idx: number) => (
-                      <span
-                        key={idx}
-                        className="px-3 py-1 rounded-full bg-[#fdf6e3] border border-[#fde68a] text-brand-gold font-semibold text-xs shadow-sm flex items-center"
-                        style={{ letterSpacing: '0.01em' }}
-                      >
+                      <span key={idx} className="chip border border-white/15 bg-white/10 text-[#e6eef2]">
                         {spec}
                       </span>
                     ))}
-                    {/* Decorative star accent */}
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" className="opacity-60"><circle cx="9" cy="9" r="1.2" fill="#FFD700" /><g opacity="0.6"><circle cx="15" cy="3" r="0.7" fill="#E5C07B" /></g></svg>
                   </div>
                 )}
-
-                <div className="border-t border-[#f6e9c0] pt-6 text-gray-700 text-base whitespace-pre-line">
-                  {/* Rendered as HTML for rich content. Ensure content is sanitized upstream. */}
-                  <span dangerouslySetInnerHTML={{ __html: session?.description || '' }} />
-                </div>
-              </>
-            )}
-
-          </section>
-
-          {/* Right Booking Panel */}
-          <section className="bg-white/95 rounded-2xl shadow-2xl border border-[#e7e4dc] flex-1 p-8 flex flex-col animate-fade-in">
-            {/* No Available Slots State */}
-            {days.length === 0 && !loading ? (
-              <div className="flex flex-col items-center justify-center h-full min-h-[300px]">
-                {/* Magical/Islamic accent */}
-                <svg width="44" height="44" viewBox="0 0 44 44" fill="none" className="mb-4 animate-pulse">
-                  <circle cx="22" cy="22" r="10" fill="#FDE68A" opacity=".13" />
-                  <polygon points="22,5 24,12 32,12.2 26,17 27.5,24 22,20.5 16.5,24 18,17 12,12.2 20,12" fill="#FDE68A" opacity=".4" />
-                  <circle cx="34" cy="10" r="1.2" fill="#E5C07B" />
-                  <circle cx="8" cy="36" r="1" fill="#F6E27A" />
-                </svg>
-                <div className="text-xl font-bold text-brand-gold mb-2">No Available Slots</div>
-                <div className="text-gray-700 text-base text-center max-w-xs mb-4">There are currently no available slots for this practitioner. Please try another practitioner or check back later.</div>
-                <Link href="/practitioners" className="mt-2 text-primary font-semibold underline underline-offset-2 hover:text-brand-gold transition">Browse Practitioners</Link>
               </div>
-            ) : (
-              <div className="mb-6 flex flex-col">
-                <div className="font-bold text-primary mb-4">When should we meet?</div>
-                <div className="mb-4">
-                  <div className="font-semibold text-gray-800 mb-2">Select time of day</div>
-                  <div className="max-h-35 overflow-y-auto mb-2">
-                    <div className="grid grid-cols-2 gap-3">
+            </div>
+          )}
+        </div>
+      </header>
+
+      <div className="container-x grid gap-12 py-8 md:py-16 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-14">
+        {/* Booking panel: directly under the header on mobile, sticky right column on desktop */}
+        <aside aria-label="Book a session" className="lg:col-start-2 lg:row-start-1">
+          {/* No Available Slots State */}
+          {days.length === 0 && !loading ? (
+            <div className={bookingPanelClass}>
+              {priceSummary}
+              <div className="flex min-h-[260px] flex-col items-center justify-center py-8 text-center">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="mb-5 text-gold" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M8 3v4M16 3v4M3 10h18" />
+                </svg>
+                <h2 className="mb-2 text-2xl font-semibold text-primary">No Available Slots</h2>
+                <div className="mb-5 max-w-xs text-[0.97rem] leading-relaxed text-mute">There are currently no available slots for this practitioner. Please try another practitioner or check back later.</div>
+                <Link href="/practitioners" className="btn btn-outline">Browse Practitioners</Link>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className={bookingPanelClass}>
+                {priceSummary}
+                <h2 className="mt-5 text-[1.75rem] font-semibold leading-tight text-primary">When should we meet?</h2>
+                <div className="mt-5">
+                  <div className="field-label">Select a date</div>
+                  <div className="-mx-1 max-h-[7.75rem] overflow-y-auto p-1">
+                    <div className="grid grid-cols-3 gap-2">
                       {loading
-                        ? Array.from({ length: 4 }).map((_, i) => (
-                          <div key={i} className="w-full h-10 bg-gray-100 rounded-lg animate-pulse" />
+                        ? Array.from({ length: 3 }).map((_, i) => (
+                          <div key={i} className="h-[52px] w-full animate-pulse rounded-xl bg-sand" />
                         ))
                         : days.map((d, i) => {
                           const [dd, mm, yyyy] = d.date.split('/');
@@ -339,10 +369,10 @@ export default function BookingPage(props) {
                             <button
                               key={d.date}
                               onClick={() => setSelectedDay(i)}
-                              className={`px-4 py-2 rounded-lg font-semibold text-sm border transition-all duration-150 cursor-pointer flex flex-col items-center justify-center ${selectedDay === i ? 'bg-brand-gold text-[#15577a] border-[#15577a] shadow' : 'bg-white border-gray-200 text-gray-700'}`}
-                              style={{ minWidth: 50 }}
+                              aria-pressed={selectedDay === i}
+                              className={`flex min-h-[52px] cursor-pointer flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-sm font-semibold leading-tight transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright ${selectedDay === i ? 'border-primary bg-primary text-white' : 'border-line-strong bg-white text-ink hover:border-primary'}`}
                             >
-                              <span className="block leading-tight">{weekday}, </span>
+                              <span className={`block text-[11px] uppercase tracking-[0.14em] ${selectedDay === i ? 'text-white/75' : 'text-mute'}`}>{weekday}</span>
                               <span className="block">{dayNum} {month}</span>
                             </button>
                           );
@@ -350,13 +380,13 @@ export default function BookingPage(props) {
                     </div>
                   </div>
                 </div>
-                <div className="mb-4">
-                  <div className="font-semibold text-gray-800 mb-2">Select time of day</div>
-                  <div className="max-h-48 overflow-y-auto mb-2">
-                    <div className="grid grid-cols-2 gap-3">
+                <div className="mt-4">
+                  <div className="field-label">Select time of day</div>
+                  <div className="-mx-1 max-h-[14.75rem] overflow-y-auto p-1">
+                    <div className="grid grid-cols-3 gap-2">
                       {loading
-                        ? Array.from({ length: 4 }).map((_, i) => (
-                          <div key={i} className="w-full h-10 bg-gray-100 rounded-lg animate-pulse" />
+                        ? Array.from({ length: 6 }).map((_, i) => (
+                          <div key={i} className="h-11 w-full animate-pulse rounded-xl bg-sand" />
                         ))
                         : times.map((t, i) => {
                           const [start] = t.split('-');
@@ -364,7 +394,8 @@ export default function BookingPage(props) {
                             <button
                               key={t}
                               onClick={() => setSelectedTime(i)}
-                              className={`px-4 py-2 rounded-lg font-semibold text-sm border transition-all duration-150 cursor-pointer ${selectedTime === i ? 'bg-brand-gold text-[#15577a] border-[#15577a] shadow' : 'bg-white border-gray-200 text-gray-700'}`}
+                              aria-pressed={selectedTime === i}
+                              className={`min-h-[44px] cursor-pointer rounded-xl border px-1 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright ${selectedTime === i ? 'border-primary bg-primary text-white' : 'border-line-strong bg-white text-ink hover:border-primary'}`}
                             >
                               {start}
                             </button>
@@ -379,63 +410,75 @@ export default function BookingPage(props) {
                   (GMT+5:30) Chennai, Kolkata, Mumbai, New Delhi (IST)
                 </div>
               </div> */}
-                <Button variant="primary" className="w-full" onClick={() => {
+                <Button variant="primary" className="mt-6 min-h-[50px] w-full" onClick={() => {
                   Clarity.event('Booking Continue Click');
                   setShowPaymentForm(true);
                 }}>
                   Continue
                 </Button>
-
-                {/* Payment Form Modal */}
-                {showPaymentForm && <PaymentModal
-                  onClose={() => setShowPaymentForm(false)}
-                  price={session?.price || ""}
-                  practitionerId={practitioner?._id || ""}
-                  practitionerEmail={practitioner?.email || ""}
-                  date={selectedDayDate}
-                  slot={times[selectedTime]}
-                />}
-
               </div>
+
+              {/* Payment Form Modal. Kept outside the sticky panel so its overlay sits above the navbar. */}
+              {showPaymentForm && <PaymentModal
+                onClose={() => setShowPaymentForm(false)}
+                price={session?.price || ""}
+                practitionerId={practitioner?._id || ""}
+                date={selectedDayDate}
+                slot={times[selectedTime]}
+              />}
+            </>
+          )}
+        </aside>
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          {/* About */}
+          <section>
+            {loadingPractitioner ? (
+              <div aria-hidden="true">
+                <div className="mb-6 h-8 w-56 max-w-full animate-pulse rounded bg-sand" />
+                <div className="space-y-3">
+                  <div className="h-4 w-full animate-pulse rounded bg-sand" />
+                  <div className="h-4 w-11/12 animate-pulse rounded bg-sand" />
+                  <div className="h-4 w-4/5 animate-pulse rounded bg-sand" />
+                </div>
+              </div>
+            ) : (
+              <>
+                <h2 className="mb-5 text-[2rem] font-medium leading-tight text-primary md:text-[2.4rem]">About {session.practitioner.name}</h2>
+                <div className={`${richTextClass} whitespace-pre-line`}>
+                  {/* Rendered as HTML for rich content. Ensure content is sanitized upstream. */}
+                  <span dangerouslySetInnerHTML={{ __html: session?.description || '' }} />
+                </div>
+              </>
             )}
           </section>
 
-        </div>
-
-      </div>
-      {/* Consultee Stories Section */}
-      <section className="max-w-6xl mx-auto mt-14 mb-6 px-2 w-full">
-        <div className="flex flex-col items-center mb-8">
-          {/* Decorative Islamic/Magical Touch */}
-          <div className="flex items-center gap-2 mb-2">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="2" fill="#FFD700" /><g opacity="0.7"><circle cx="8" cy="24" r="1" fill="#E5C07B" /><circle cx="28" cy="6" r="1.5" fill="#F6E27A" /></g></svg>
-            <span className="text-2xl md:text-3xl font-bold text-brand-gold tracking-tight">Consultee Stories</span>
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="2" fill="#FFD700" /><g opacity="0.7"><circle cx="24" cy="8" r="1" fill="#E5C07B" /><circle cx="4" cy="26" r="1.5" fill="#F6E27A" /></g></svg>
-          </div>
-          <p className="text-gray-700 text-base md:text-lg text-center max-w-2xl">Real stories of healing, clarity, and transformation from our Najoomi family. Your journey to peace and purpose can begin here, too.</p>
-        </div>
-        <div className="grid gap-6 md:grid-cols-3 sm:grid-cols-2">
-          {practitioner?.reviews && practitioner.reviews.length > 0 ? (
-            practitioner.reviews.map((review, idx) => (
-              <div key={idx} className="bg-white/90 border border-[#fde68a] rounded-xl shadow-lg p-6 flex flex-col items-start relative">
-                {/* Subtle geometric/star accent */}
-                <svg className="absolute top-3 left-3 opacity-20" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12a7 7 0 0 1 7-7v2a5 5 0 0 0-5 5h2a3 3 0 0 1 3-3v2a1 1 0 0 0-1 1H5z" fill="#eab308" />
-                  <circle cx="19" cy="5" r="1.2" fill="#F6E27A" opacity="0.5" />
-                  <circle cx="7" cy="19" r="0.8" fill="#E5C07B" opacity="0.5" />
-                  <path d="M17 20a3 3 0 0 1 2-2.6" stroke="#eab308" strokeWidth="0.7" opacity="0.4" />
-                </svg>
-                <p className="text-gray-800 text-md md:text-lg font-medium mb-4">“{review.text}”</p>
-                <span className="text-sm text-brand-gold font-semibold mt-auto">— {review.name}</span>
-              </div>
-            ))
-          ) : (
-            <div className="col-span-full text-center text-gray-500 italic py-8">
-              No testimonials yet for this practitioner. Be the first to share your story!
+          {/* Consultee Stories Section */}
+          <section className="mt-12 border-t border-line pt-12 md:mt-16 md:pt-16">
+            <div className="mb-8">
+              <h2 className="text-[2rem] font-medium leading-tight text-primary md:text-[2.4rem]">Consultee Stories</h2>
+              <p className="lead mt-3 max-w-2xl">Real stories of healing, clarity, and transformation from our Najoomi family. Your journey to peace and purpose can begin here, too.</p>
             </div>
-          )}
+            <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {practitioner?.reviews && practitioner.reviews.length > 0 ? (
+                practitioner.reviews.map((review, idx) => (
+                  <figure key={idx} className="card flex flex-col p-6">
+                    <svg width="26" height="20" viewBox="0 0 26 20" fill="currentColor" className="mb-4 text-gold-light" aria-hidden="true">
+                      <path d="M0 20V11.6C0 5.2 3.6 1.2 10 0l1 2.4C7.6 3.4 6 5.6 5.8 8.6H10V20H0zm15 0V11.6C15 5.2 18.6 1.2 25 0l1 2.4c-3.4 1-5 3.2-5.2 6.2H25V20H15z" />
+                    </svg>
+                    <blockquote className="mb-5 font-display text-[1.35rem] font-medium leading-[1.4] text-primary">“{review.text}”</blockquote>
+                    <figcaption className="mt-auto text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-deep">{review.name}</figcaption>
+                  </figure>
+                ))
+              ) : (
+                <div className="col-span-full rounded-3xl border border-dashed border-line-strong px-6 py-8 text-center text-mute">
+                  No testimonials yet for this practitioner. Be the first to share your story!
+                </div>
+              )}
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
       <PractitionerStandardsGrid />
     </main>
   );

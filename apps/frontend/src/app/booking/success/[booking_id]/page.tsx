@@ -3,6 +3,8 @@ import React, { useEffect } from "react";
 import BookingStatusPoller from "./BookingStatusPoller";
 import { useParams, useSearchParams } from "next/navigation";
 import { trackMetaDual } from "@/app/lib/meta-pixel";
+import PageHero from "@/app/components/ui/PageHero";
+import Link from "next/link";
 
 export default function PaymentSuccessPage() {
   // Try to get the order_id (which is booking_id or order_id) from params or query
@@ -40,189 +42,48 @@ export default function PaymentSuccessPage() {
     }
   }, [orderId, searchParams]);
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-white to-[#F1E1C6] overflow-hidden py-8 px-2 sm:py-12 sm:px-0">
-      {/* Magical crescent moon and stars */}
-      <div className="absolute top-10 right-10 z-10 animate-fade-in">
-        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-          <path
-            d="M45 30c0 8.284-6.716 15-15 15A15 15 0 1 1 45 30z"
-            fill="#fffbe6"
-            stroke="#fbbf24"
-            strokeWidth="1.5"
-          />
-          <circle cx="48" cy="18" r="2" fill="#fbbf24" />
-          <circle cx="54" cy="26" r="1.2" fill="#fbbf24" />
-          <circle cx="42" cy="12" r="1.5" fill="#fbbf24" />
-        </svg>
-      </div>
-      {/* Subtle sparkles and calligraphy */}
-      <div className="absolute bottom-20 left-10 z-10 animate-fade-in">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-          <path
-            d="M20 10l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"
-            fill="#c7d2fe"
-            opacity="0.7"
-          />
-        </svg>
-      </div>
-      <div className="absolute bottom-12 right-12 z-10 animate-fade-in">
-        <svg width="70" height="28" viewBox="0 0 70 28" fill="none">
-          <text
-            x="0"
-            y="22"
-            fontFamily="'Scheherazade', serif"
-            fontSize="22"
-            fill="#c7b47b"
-            opacity="0.22"
-          >
-            نجومي
-          </text>
-        </svg>
-      </div>
-      {/* More sparkles */}
-      <div className="absolute top-24 left-16 z-10 animate-fade-in">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <path
-            d="M14 4l1.2 3.5 3.5 1.2-3.5 1.2-1.2 3.5-1.2-3.5-3.5-1.2 3.5-1.2L14 4z"
-            fill="#fde68a"
-            opacity="0.7"
-          />
-        </svg>
-      </div>
-
+    <main>
       {/* Payment Successful Heading at the top */}
-
-      <div
-        className="relative z-20 bg-white/90 rounded-2xl shadow-xl px-2 py-12 flex flex-col items-center w-full max-w-6xl mx-auto border border-[#e0e7ef] animate-fade-in-card"
-        style={{ boxShadow: "0 0 0 4px #fef3c7, 0 2px 24px 0 #b6894a22" }}
-      >
-        <div className="w-full flex flex-col items-center mt-2 mb-4 animate-fade-in-title">
-          <h1 className="text-[26px] md:text-4xl font-bold text-[#2b3445] flex items-center gap-2">
-            <span>Payment Successful</span>
-            <span className="inline-block animate-bounce-once">
-              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                <circle cx="16" cy="16" r="16" fill="#a7f3d0" />
-                <path
-                  d="M10 17l4 4 8-8"
-                  stroke="#059669"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </h1>
-        </div>
-        {/* Poll for scheduling link */}
-        {orderId && <BookingStatusPoller orderId={orderId} />}
-        <div className="w-full flex flex-col items-center mb-6 animate-fade-in">
-          <div className="flex items-center justify-center mb-2">
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 28 28"
-              fill="none"
-              className="mr-2"
-            >
-              <circle cx="14" cy="14" r="14" fill="#fde68a" opacity="0.5" />
+      <PageHero align="center" title="Payment Successful" />
+      <section className="container-x py-12 md:py-12">
+        <div className="card mx-auto max-w-xl px-6 py-10 text-center sm:px-10 sm:py-12">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold-light text-gold">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <path
-                d="M8 15l4 4 8-8"
-                stroke="#b6894a"
-                strokeWidth="2"
+                d="M7 14.5l4.5 4.5L21 9.5"
+                stroke="currentColor"
+                strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="font-semibold text-[#b6894a] text-lg">
-              Thank you for your payment!
-            </span>
-          </div>
-          <div className="w-1/2 border-t border-dashed border-[#fde68a] mb-2"></div>
-          <span className="block text-base text-[#3b4252] mb-1">
-            Your booking is{" "}
-            <span className="font-bold text-primary">confirmed</span> &amp; you
-            will receive a confirmation email shortly.
           </span>
-          <div className="flex items-center justify-center gap-1 mt-3">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M10 2l1.2 3.5 3.5 1.2-3.5 1.2-1.2 3.5-1.2-3.5-3.5-1.2 3.5-1.2L10 2z"
-                fill="#fde68a"
-                opacity="0.8"
-              />
-            </svg>
-            <span className="italic text-xs text-[#b6894a] tracking-wide">
-              May the stars guide your journey!
-            </span>
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M10 2l1.2 3.5 3.5 1.2-3.5 1.2-1.2 3.5-1.2-3.5-3.5-1.2 3.5-1.2L10 2z"
-                fill="#fde68a"
-                opacity="0.8"
-              />
-            </svg>
+          <h2 className="mt-6 text-[1.9rem] font-semibold leading-tight text-primary">
+            Thank you for your payment!
+          </h2>
+          {/* Poll for scheduling link */}
+          {orderId && <BookingStatusPoller orderId={orderId} />}
+          <p className="mt-3 text-[1.02rem] leading-relaxed text-mute">
+            Your booking is{" "}
+            <span className="font-semibold text-primary">confirmed</span> &amp; you
+            will receive a confirmation email shortly.
+          </p>
+          {orderId && (
+            <dl className="mt-8 border-y border-line text-left text-[0.95rem]">
+              <div className="flex items-baseline justify-between gap-6 py-3.5">
+                <dt className="flex-none text-mute">Booking reference</dt>
+                <dd className="min-w-0 break-all text-right font-semibold text-ink">{orderId}</dd>
+              </div>
+            </dl>
+          )}
+          <p className="mt-8 font-display text-[1.35rem] italic leading-snug text-gold-deep">
+            May the stars guide your journey!
+          </p>
+          <div className="mt-6 flex justify-center">
+            <Link href="/" className="btn btn-outline">Back to home</Link>
           </div>
         </div>
-      </div>
-      {/* Keyframes for subtle fade-in and bounce */}
-      <style jsx global>{`
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-            transform: translateY(24px);
-          }
-          to {
-            opacity: 1;
-            transform: none;
-          }
-        }
-        @keyframes fade-in-card {
-          from {
-            opacity: 0;
-            transform: scale(0.98) translateY(32px);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-          }
-        }
-        @keyframes fade-in-title {
-          from {
-            opacity: 0;
-            transform: translateY(-16px);
-          }
-          to {
-            opacity: 1;
-            transform: none;
-          }
-        }
-        @keyframes bounce-once {
-          0% {
-            transform: scale(0.7);
-          }
-          60% {
-            transform: scale(1.15);
-          }
-          80% {
-            transform: scale(0.95);
-          }
-          100% {
-            transform: scale(1);
-          }
-        }
-        .animate-fade-in {
-          animation: fade-in 1s ease both;
-        }
-        .animate-fade-in-card {
-          animation: fade-in-card 1.1s cubic-bezier(0.42, 0, 0.58, 1) both;
-        }
-        .animate-fade-in-title {
-          animation: fade-in-title 1.2s cubic-bezier(0.42, 0, 0.58, 1) both;
-        }
-        .animate-bounce-once {
-          animation: bounce-once 0.7s cubic-bezier(0.42, 0, 0.58, 1) both;
-        }
-      `}</style>
-    </div>
+      </section>
+    </main>
   );
 }

@@ -3,6 +3,8 @@ export type Article = {
     title: string;
     description: string;
     date: string;
+    /** ISO date of the last substantial rewrite, when the article has been revised since `date`. */
+    updated?: string;
     image: string;
     publisher: string;
     category: string;
