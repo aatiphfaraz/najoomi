@@ -108,137 +108,150 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-      <div className="relative bg-white rounded-2xl shadow-2xl border border-[#f6e9c0] max-w-md w-full p-8 animate-fade-in flex flex-col gap-6">
-        {/* Decorative Islamic/Magical Touches */}
-        <svg className="absolute -top-4 -left-4 opacity-30" width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="2" fill="#FFD700" /><g opacity="0.7"><circle cx="8" cy="40" r="1" fill="#E5C07B" /><circle cx="44" cy="8" r="1.5" fill="#F6E27A" /></g></svg>
-        <svg className="absolute -bottom-4 -right-4 opacity-30" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="1.2" fill="#FFD700" /><g opacity="0.6"><circle cx="28" cy="6" r="0.8" fill="#E5C07B" /></g></svg>
-        <button
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl font-bold"
-          onClick={onClose}
-          aria-label="Close"
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-night-950/70 backdrop-blur-[2px]">
+      <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="payment-modal-title"
+          className="card relative flex w-full max-w-md flex-col gap-5 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(7,40,58,0.55)] animate-fade-in sm:p-8"
         >
-          &times;
-        </button>
-        <h2 className="text-2xl font-bold text-[#15577a] mb-2 text-center">Complete Your Booking</h2>
-        <form
-          className="flex flex-col gap-4"
-          onSubmit={e => {
-
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'PaymentInitiated', {
-                'send_to': 'AW-17124744565/2p2SCPjk_s4aEPW62-U_',
-                'value': 1.0,
-                name,
-                email,
-                phone
-              });
-            }
-            // Track InitiateCheckout event with Meta Pixel (client + server)
-            trackMetaDual(
-              'InitiateCheckout',
-              {
-                email,
-                phone,
-                firstName: name.split(' ')[0],
-                lastName: name.split(' ').slice(1).join(' '),
-                source_url: window.location.href,
-              },
-              {
-                content_name: 'Booking',
-                content_category: 'Service',
-                value: parseFloat(price) || 0,
-                currency: 'INR',
-              }
-            );
-            // Clarity event for payment initiation
-            if (typeof Clarity !== 'undefined') {
-              if (typeof Clarity.setTag === 'function') {
-                Clarity.setTag('user_name', name);
-                Clarity.setTag('user_email', email);
-                Clarity.setTag('user_phone', phone);
-              }
-              if (typeof Clarity.event === 'function') {
-                Clarity.event('PaymentInitiated');
-              }
-            }
-            e.preventDefault();
-            setTouched({ name: true, email: true, phone: true });
-            isFormValid()
-            handlePayment();
-          }}
-        >
-          <div>
-            <label className="block text-sm font-semibold text-primary mb-1">Name <span className="text-red-500">*</span></label>
-            <input
-              className={`w-full px-4 py-2 rounded-lg border ${touched.name && !name ? 'border-red-400' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-brand-gold`}
-              type="text"
-              value={name}
-              onChange={e => setName(e.target.value)}
-              onBlur={() => setTouched({ ...touched, name: true })}
-              required
-            />
-            {touched.name && !name && (
-              <div className="text-xs text-red-500 mt-1">Name is required.</div>
-            )}
-          </div>
-          <div>
-            <label className="block text-sm font-semibold text-primary mb-1">Email <span className="text-red-500">*</span></label>
-            <input
-              className={`w-full px-4 py-2 rounded-lg border ${touched.email && !email ? 'border-red-400' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-brand-gold`}
-              type="email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              onBlur={() => setTouched({ ...touched, email: true })}
-              required
-            />
-            {touched.email && !email && (
-              <div className="text-xs text-red-500 mt-1">Email is required.</div>
-            )}
-          </div>
-          <div>
-            <label className="block text-sm font-semibold text-primary mb-1">Phone Number <span className="text-red-500">*</span></label>
-            <input
-              className={`w-full px-4 py-2 rounded-lg border ${touched.phone && !phone ? 'border-red-400' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-brand-gold`}
-              type="tel"
-              value={phone}
-              onChange={e => setPhone(e.target.value)}
-              onBlur={() => setTouched({ ...touched, phone: true })}
-              required
-            />
-            {touched.phone && !phone && (
-              <div className="text-xs text-red-500 mt-1">Phone number is required.</div>
-            )}
-            {touched.phone && phone && !validatePhone(phone) && (
-              <div className="text-xs text-red-500 mt-1">Please enter a valid phone number. Example: +919090407368, 9090407368, or +16014635923</div>
-            )}
-          </div>
-          {/* Price Summary Card */}
-          <div className="bg-[#fffde6] rounded-xl p-4 shadow border border-[#fde68a] flex flex-col gap-2 mt-2">
-            <div className="flex justify-between font-semibold text-gray-700">
-              <span>Session Fee</span>
-              <span>₹{price}</span>
-            </div>
-            <div className="flex justify-between text-gray-600">
-              <span>Platform Fee</span>
-              <span>₹{PLATFORM_FEE}</span>
-            </div>
-            <div className="border-t border-[#fde68a] my-1" />
-            <div className="flex justify-between font-bold text-lg text-[#15577a]">
-              <span>Total</span>
-              <span>₹{Number(price) + PLATFORM_FEE}</span>
-            </div>
-          </div>
-          {/* {error && <div className="text-red-600 text-center mb-2">{error}</div>} */}
-          <Button
-            variant="primary"
-            className="w-full mt-4 text-lg font-bold"
-            type="submit"
-            disabled={loading}
+          <button
+            type="button"
+            className="absolute right-2.5 top-2.5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[1.7rem] leading-none text-mute transition-colors hover:bg-sand hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright"
+            onClick={onClose}
+            aria-label="Close"
           >
-            {loading ? "Processing..." : "Confirm and Pay"}
-          </Button>
-        </form>
+            &times;
+          </button>
+          <h2 id="payment-modal-title" className="pr-10 text-[1.9rem] font-semibold leading-tight text-primary">Complete Your Booking</h2>
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={e => {
+
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'PaymentInitiated', {
+                  'send_to': 'AW-17124744565/2p2SCPjk_s4aEPW62-U_',
+                  'value': 1.0,
+                  name,
+                  email,
+                  phone
+                });
+              }
+              // Track InitiateCheckout event with Meta Pixel (client + server)
+              trackMetaDual(
+                'InitiateCheckout',
+                {
+                  email,
+                  phone,
+                  firstName: name.split(' ')[0],
+                  lastName: name.split(' ').slice(1).join(' '),
+                  source_url: window.location.href,
+                },
+                {
+                  content_name: 'Booking',
+                  content_category: 'Service',
+                  value: parseFloat(price) || 0,
+                  currency: 'INR',
+                }
+              );
+              // Clarity event for payment initiation
+              if (typeof Clarity !== 'undefined') {
+                if (typeof Clarity.setTag === 'function') {
+                  Clarity.setTag('user_name', name);
+                  Clarity.setTag('user_email', email);
+                  Clarity.setTag('user_phone', phone);
+                }
+                if (typeof Clarity.event === 'function') {
+                  Clarity.event('PaymentInitiated');
+                }
+              }
+              e.preventDefault();
+              setTouched({ name: true, email: true, phone: true });
+              isFormValid()
+              handlePayment();
+            }}
+          >
+            <div>
+              <label htmlFor="booking-name" className="field-label">Name <span className="text-red-600">*</span></label>
+              <input
+                id="booking-name"
+                className={`field text-base ${touched.name && !name ? 'border-red-400' : ''}`}
+                type="text"
+                value={name}
+                onChange={e => setName(e.target.value)}
+                onBlur={() => setTouched({ ...touched, name: true })}
+                required
+              />
+              {touched.name && !name && (
+                <div className="mt-1.5 text-xs text-red-600">Name is required.</div>
+              )}
+            </div>
+            <div>
+              <label htmlFor="booking-email" className="field-label">Email <span className="text-red-600">*</span></label>
+              <input
+                id="booking-email"
+                className={`field text-base ${touched.email && !email ? 'border-red-400' : ''}`}
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                onBlur={() => setTouched({ ...touched, email: true })}
+                required
+              />
+              {touched.email && !email && (
+                <div className="mt-1.5 text-xs text-red-600">Email is required.</div>
+              )}
+            </div>
+            <div>
+              <label htmlFor="booking-phone" className="field-label">Phone Number <span className="text-red-600">*</span></label>
+              <input
+                id="booking-phone"
+                className={`field text-base ${touched.phone && !phone ? 'border-red-400' : ''}`}
+                type="tel"
+                value={phone}
+                onChange={e => setPhone(e.target.value)}
+                onBlur={() => setTouched({ ...touched, phone: true })}
+                required
+              />
+              {touched.phone && !phone && (
+                <div className="mt-1.5 text-xs text-red-600">Phone number is required.</div>
+              )}
+              {touched.phone && phone && !validatePhone(phone) && (
+                <div className="mt-1.5 text-xs text-red-600">Please enter a valid phone number. Example: +919090407368, 9090407368, or +16014635923</div>
+              )}
+            </div>
+            {/* Price Summary */}
+            <div className="mt-1 rounded-2xl border border-line bg-cream px-4 text-[0.95rem]">
+              {date && slot && (
+                <div className="flex justify-between gap-4 border-b border-line py-3 text-mute">
+                  <span>Session</span>
+                  <span className="text-right text-ink">{date}, {slot}</span>
+                </div>
+              )}
+              <div className="flex justify-between gap-4 py-3 text-ink">
+                <span>Session Fee</span>
+                <span>₹{price}</span>
+              </div>
+              <div className="flex justify-between gap-4 border-t border-line py-3 text-mute">
+                <span>Platform Fee</span>
+                <span>₹{PLATFORM_FEE}</span>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 border-t border-line-strong py-3.5 text-primary">
+                <span className="font-semibold">Total</span>
+                <span className="font-display text-[1.8rem] font-semibold leading-none">₹{Number(price) + PLATFORM_FEE}</span>
+              </div>
+            </div>
+            {/* {error && <div className="text-red-600 text-center mb-2">{error}</div>} */}
+            <Button
+              variant="primary"
+              className="mt-1 min-h-[50px] w-full text-base"
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? "Processing..." : "Confirm and Pay"}
+            </Button>
+          </form>
+        </div>
       </div>
     </div>
   );

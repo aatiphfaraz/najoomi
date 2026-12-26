@@ -1,6 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import UpsellBanner from "../components/UpsellBanner";
+import PageHero from "../components/ui/PageHero";
+import Arch from "../components/ui/Arch";
 import { JsonLd, ORGANIZATION_ID, WEBSITE_ID, absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
 
 const ABOUT_TITLE = "About Najoomi | Our Story, Mission & Verified Islamic Practitioners";
@@ -22,9 +24,23 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: ABOUT_TITLE, description: ABOUT_DESCRIPTION, images: ["/opengraph-image"] },
 };
 
+const VALUES = [
+  { title: "Authenticity", text: "Rooted in Quran, Sunnah, and established Islamic scholarship" },
+  { title: "Insight", text: "Blending tradition with modern understanding for relevant guidance" },
+  { title: "Community", text: "Serving the needs of a diverse, global Muslim community" },
+  { title: "Compassion", text: "Approaching every individual with empathy and respect" },
+];
+
+const COMMITMENTS = [
+  "Practitioners vetted for Islamic orthodoxy & compassion",
+  "Personalized, confidential, and respectful service",
+  "Continuous training & quality assurance",
+  "Easy access to resources & support",
+];
+
 export default function AboutPage() {
   return (
-    <main className="relative min-h-screen bg-gradient-to-br from-white to-[#F1E1C6] pb-20 overflow-x-hidden">
+    <main className="overflow-x-hidden">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -39,101 +55,119 @@ export default function AboutPage() {
         }}
       />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
-      {/* Gold gradient accent background */}
-      <div className="absolute left-0 top-0 w-full h-96  opacity-70 pointer-events-none z-0" />
-      <section className="relative max-w-6xl mx-auto px-4 pt-12 z-10 flex flex-col items-center">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-center text-primary mb-8 tracking-tight drop-shadow-lg">
-          Our Story <span>– The Heart Behind Najoomi</span>
-        </h1>
-        <div className="relative bg-white/95 rounded-2xl shadow-2xl mx-auto p-8 md:p-12 mb-12 flex flex-col items-center border-l-8 border-[#15577a] animate-fade-in" style={{ boxShadow: '0 8px 32px 0 rgba(34, 40, 80, 0.10)' }}>
 
-          <p className="mb-4 text-gray-800 text-[1rem]">
-            <span className="font-bold text-primary">Najoomi</span> began with a heartfelt need — the kind that lives quietly in Muslim homes. In times of uncertainty, illness, heartbreak, or spiritual unease, we often turn to Allah for answers. But finding <span className="font-semibold text-brand-gold">authentic, inclusive, and compassionate Islamic guidance</span> isn&rsquo;t always easy.
+      <PageHero
+        eyebrow="About Najoomi"
+        crumbs={[{ name: "Home", path: "/" }, { name: "About" }]}
+        title={
+          <>
+            Our Story <span>– The Heart Behind Najoomi</span>
+          </>
+        }
+      />
+
+      {/* Story */}
+      <section className="container-x section-y grid items-start gap-12 md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_400px] lg:gap-24">
+        <div className="max-w-[640px]">
+          <p className="lead !text-[1.15rem]">
+            <strong className="font-semibold text-primary">Najoomi</strong> began with a heartfelt need — the kind that lives quietly in Muslim homes. In times of uncertainty, illness, heartbreak, or spiritual unease, we often turn to Allah for answers. But finding <strong className="font-semibold text-primary">authentic, inclusive, and compassionate Islamic guidance</strong> isn&rsquo;t always easy.
           </p>
-          <p className="text-center text-brand-gold font-medium mb-2 ">
+          <p className="mt-8 border-l-2 border-gold-light pl-5 font-display text-[1.75rem] font-medium leading-snug text-primary md:text-[2rem]">
             Najoomi was created to change that.
           </p>
-          <p className="mb-4 text-gray-800 text-[1rem]">
-            We’re building a <span className="font-bold text-primary">sanctuary for the global Muslim community</span> — a digital home for those seeking clarity through the Qur’an, Sunnah, and roohani healing. Whether you’re looking for ruqyah for protection, istikhara guidance, Islamic dream interpretation, personalized duas, or counsel from experienced Islamic psychologists — Najoomi is here to help.
-          </p>
-          <p className="mb-4 text-gray-800 text-[1rem]">
-            Our team includes <span className="font-bold text-primary">qualified scholars, spiritual healers, and faith-based counsellors</span>, each dedicated to offering solutions rooted in deen, not fear.
-          </p>
-          <p className="mb-4 text-gray-800 text-[1rem]">
-            We welcome Muslims from all walks of life, across all sects, with open hearts and sincere intentions. Every service on Najoomi is halal, spiritually sound, and tailored to your unique need — from baby naming to life path guidance.
-          </p>
-          <p className="text-center text-primary font-bold mt-6 mb-1">
-            At our core, Najoomi is more than a platform.
-          </p>
-          <p className="text-center italic text-primary mb-1">
-            It’s a movement back to the heart of Islam.<br />
-            To the soul of connection.<br />
-            <span className="font-semibold text-brand-gold">And to Guidance Beyond Boundaries.</span>
-          </p>
-          <p className="text-center mt-10">
-            <span className="bg-[#fff7e0] border-2 border-brand-gold text-brand-gold px-6 py-3 rounded-xl text-lg font-semibold shadow-md inline-block tracking-wide drop-shadow-md">
+          <div className="mt-8 space-y-5 text-[1.02rem] leading-[1.8] text-mute">
+            <p>
+              We’re building a <strong className="font-semibold text-primary">sanctuary for the global Muslim community</strong> — a digital home for those seeking clarity through the Qur’an, Sunnah, and roohani healing. Whether you’re looking for ruqyah for protection, istikhara guidance, Islamic dream interpretation, personalized duas, or counsel from experienced Islamic psychologists — Najoomi is here to help.
+            </p>
+            <p>
+              Our team includes <strong className="font-semibold text-primary">qualified scholars, spiritual healers, and faith-based counsellors</strong>, each dedicated to offering solutions rooted in deen, not fear.
+            </p>
+            <p>
+              We welcome Muslims from all walks of life, across all sects, with open hearts and sincere intentions. Every service on Najoomi is halal, spiritually sound, and tailored to your unique need — from baby naming to life path guidance.
+            </p>
+          </div>
+        </div>
+        <div className="mx-auto w-[240px] md:sticky md:top-28 md:w-full">
+          <Arch src="/art/night-arch.jpg" alt="A crescent moon in a night sky above a distant dome" width={400} height={520} gap={12} stroke="#b6894a" />
+        </div>
+      </section>
+
+      {/* Closing words of the story */}
+      <section className="container-x">
+        <div className="night overflow-hidden rounded-[1.75rem] px-6 py-12 text-center sm:px-12 md:py-16">
+          <div className="star-pattern" aria-hidden="true" />
+          <div className="relative mx-auto max-w-2xl">
+            <p className="eyebrow eyebrow-on-dark !tracking-[0.2em]">
+              At our core, Najoomi is more than a platform.
+            </p>
+            <p className="mt-6 font-display text-[1.7rem] italic leading-[1.35] text-white md:text-[2.3rem]">
+              It’s a movement back to the heart of Islam.<br />
+              To the soul of connection.<br />
+              <span className="text-gold-bright">And to Guidance Beyond Boundaries.</span>
+            </p>
+            <div className="mx-auto mt-8 h-px w-16 bg-gold-light/60" aria-hidden="true" />
+            <p className="mt-8 text-base leading-relaxed text-[#b9cbd6] md:text-lg">
               “A sanctuary for every seeker of faith, clarity, and healing.”
-            </span>
-          </p>
-        </div>
-
-        {/* Mission & Vision */}
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 mb-12">
-          <div className="bg-white/90 rounded-xl shadow p-6 border border-[#e7e4dc]">
-            <h2 className="text-xl font-bold text-primary mb-2">Our Mission</h2>
-            <p className="text-gray-700 text-base">At Najoomi, our mission is to walk beside every Muslim on their spiritual journey — offering heartfelt guidance, healing, and clarity through the timeless wisdom of the Quran, Sunnah, and sincere care.</p>
-          </div>
-          <div className="bg-white/90 rounded-xl shadow p-6 border border-[#e7e4dc]">
-            <h2 className="text-xl font-bold text-primary mb-2">Our Vision</h2>
-            <p className="text-gray-700 text-base">Najoomi aims to build a trusted sanctuary of Islamic healing and guidance, where every Muslim across beliefs finds roohani clarity, emotional peace, and spiritual alignment through Quran, Sunnah, and compassion.</p>
-          </div>
-        </div>
-
-        {/* What Guides Our Work */}
-        <div className="w-full flex flex-col items-center mb-12">
-          <h2 className="text-2xl font-bold text-primary mb-8">What Guides Our Work</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 w-full">
-            <div className="bg-white/90 rounded-xl shadow p-6 flex flex-col items-center border border-[#e7e4dc]">
-              <span className="text-3xl mb-2">🕌</span>
-              <span className="font-bold text-primary mb-1">Authenticity</span>
-              <span className="text-xs text-gray-600 text-center">Rooted in Quran, Sunnah, and established Islamic scholarship</span>
-            </div>
-            <div className="bg-white/90 rounded-xl shadow p-6 flex flex-col items-center border border-[#e7e4dc]">
-              <span className="text-3xl mb-2">💡</span>
-              <span className="font-bold text-primary mb-1">Insight</span>
-              <span className="text-xs text-gray-600 text-center">Blending tradition with modern understanding for relevant guidance</span>
-            </div>
-            <div className="bg-white/90 rounded-xl shadow p-6 flex flex-col items-center border border-[#e7e4dc]">
-              <span className="text-3xl mb-2">🤝</span>
-              <span className="font-bold text-primary mb-1">Community</span>
-              <span className="text-xs text-gray-600 text-center">Serving the needs of a diverse, global Muslim community</span>
-            </div>
-            <div className="bg-white/90 rounded-xl shadow p-6 flex flex-col items-center border border-[#e7e4dc]">
-              <span className="text-3xl mb-2">❤️</span>
-              <span className="font-bold text-primary mb-1">Compassion</span>
-              <span className="text-xs text-gray-600 text-center">Approaching every individual with empathy and respect</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Team & Commitment */}
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          <div className="bg-white/90 rounded-xl shadow p-6 border border-[#e7e4dc] flex flex-col">
-            <h2 className="text-xl font-bold text-primary mb-2">Team Behind Najoomi</h2>
-            <p className="text-gray-700 text-base">Najoomi is powered by a diverse team of qualified Islamic scholars, spiritual healers, and faith-based professionals. We are united by our commitment to confidentiality, compassion, and authentic guidance. Every member is carefully vetted to ensure you receive support rooted in Islamic tradition, modern expertise, and genuine care—while your privacy always comes first.</p>
-          </div>
-          <div className="bg-gradient-to-br from-[#fff7e0] to-[#fdf6e3] rounded-xl shadow p-6 border border-brand-gold flex flex-col">
-            <h2 className="text-xl font-bold text-primary mb-2">Our Commitment to Quality</h2>
-            <ul className="space-y-2 mt-2">
-              <li className="flex items-start gap-2"><span className="text-brand-gold text-lg mt-0.5">✔️</span> <span>Practitioners vetted for Islamic orthodoxy & compassion</span></li>
-              <li className="flex items-start gap-2"><span className="text-brand-gold text-lg mt-0.5">✔️</span> <span>Personalized, confidential, and respectful service</span></li>
-              <li className="flex items-start gap-2"><span className="text-brand-gold text-lg mt-0.5">✔️</span> <span>Continuous training & quality assurance</span></li>
-              <li className="flex items-start gap-2"><span className="text-brand-gold text-lg mt-0.5">✔️</span> <span>Easy access to resources & support</span></li>
-            </ul>
+            </p>
           </div>
         </div>
       </section>
-      <UpsellBanner />
+
+      {/* Mission & Vision */}
+      <section className="container-x section-y">
+        <div className="grid border-y border-line-strong md:grid-cols-2">
+          <div className="py-9 md:py-12 md:pr-12">
+            <h2 className="text-[1.9rem] font-semibold leading-tight text-primary md:text-[2.2rem]">Our Mission</h2>
+            <p className="lead mt-3">At Najoomi, our mission is to walk beside every Muslim on their spiritual journey — offering heartfelt guidance, healing, and clarity through the timeless wisdom of the Quran, Sunnah, and sincere care.</p>
+          </div>
+          <div className="border-t border-line-strong py-9 md:border-l md:border-t-0 md:py-12 md:pl-12">
+            <h2 className="text-[1.9rem] font-semibold leading-tight text-primary md:text-[2.2rem]">Our Vision</h2>
+            <p className="lead mt-3">Najoomi aims to build a trusted sanctuary of Islamic healing and guidance, where every Muslim across beliefs finds roohani clarity, emotional peace, and spiritual alignment through Quran, Sunnah, and compassion.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* What Guides Our Work */}
+      <section className="container-x">
+        <h2 className="h-section mb-8 md:mb-11">What Guides Our Work</h2>
+        <ol className="grid border-y border-line-strong sm:grid-cols-2 lg:grid-cols-4">
+          {VALUES.map((v, i) => (
+            <li
+              key={v.title}
+              className={`py-7 lg:py-10 ${i > 0 ? "border-t border-line-strong" : ""} ${i === 1 ? "sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l sm:pl-8" : "sm:pr-8"} ${i > 1 ? "lg:border-t-0" : ""} ${i > 0 ? "lg:border-l lg:pl-8" : ""} ${i < 3 ? "lg:pr-8" : ""}`}
+            >
+              <span aria-hidden="true" className="font-display text-[2.25rem] italic leading-none text-gold-light">0{i + 1}</span>
+              <h3 className="mt-2 text-[1.6rem] font-semibold leading-tight text-primary">{v.title}</h3>
+              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-mute">{v.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Team & Commitment */}
+      <section className="container-x grid gap-6 pt-16 md:grid-cols-2 md:pt-[6.5rem]">
+        <div className="card p-7 md:p-10">
+          <h2 className="text-[1.75rem] font-semibold leading-tight text-primary md:text-[2rem]">Team Behind Najoomi</h2>
+          <p className="mt-4 text-[0.98rem] leading-[1.75] text-mute">Najoomi is powered by a diverse team of qualified Islamic scholars, spiritual healers, and faith-based professionals. We are united by our commitment to confidentiality, compassion, and authentic guidance. Every member is carefully vetted to ensure you receive support rooted in Islamic tradition, modern expertise, and genuine care—while your privacy always comes first.</p>
+        </div>
+        <div className="card p-7 md:p-10">
+          <h2 className="text-[1.75rem] font-semibold leading-tight text-primary md:text-[2rem]">Our Commitment to Quality</h2>
+          <ul className="mt-5 divide-y divide-line">
+            {COMMITMENTS.map((c) => (
+              <li key={c} className="flex items-start gap-3 py-3 text-[0.98rem] leading-relaxed text-ink first:pt-0 last:pb-0">
+                <svg aria-hidden="true" className="mt-1 h-4 w-4 flex-none text-gold" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="container-x pb-16 md:pb-24">
+        <UpsellBanner />
+      </div>
     </main>
   );
 }

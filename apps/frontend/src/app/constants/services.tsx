@@ -272,8 +272,8 @@ export const serviceInfo: Article[] = [
     contentBody: (
       <>
         <section className="mb-6">
-          <h2 className="text-xl font-semibold text-[#b6894a] flex items-center mb-2">
-            <span className="mr-2">📜</span> What is Ilm-e-Ramal (Islamic
+          <h2>
+            What is Ilm-e-Ramal (Islamic
             Geomancy)?
           </h2>
           <p>
@@ -291,8 +291,8 @@ export const serviceInfo: Article[] = [
         </section>
 
         <section className="mb-6">
-          <h2 className="text-xl font-semibold text-[#b6894a] flex items-center mb-2">
-            <span className="mr-2">💫</span> Our Ilm-e-Ramal Services Include
+          <h2>
+            Our Ilm-e-Ramal Services Include
           </h2>
           <ul className="list-disc ml-6">
             <li>
@@ -327,8 +327,8 @@ export const serviceInfo: Article[] = [
         </section>
 
         <section className="mb-6">
-          <h2 className="text-xl font-semibold text-[#b6894a] flex items-center mb-2">
-            <span className="mr-2">🌿</span> Ideal For
+          <h2>
+            Ideal For
           </h2>
           <ul className="list-disc ml-6">
             <li>Those facing confusion or major life decisions</li>
@@ -345,8 +345,8 @@ export const serviceInfo: Article[] = [
         </section>
 
         <section className="mb-6">
-          <h2 className="text-xl font-semibold text-[#b6894a] flex items-center mb-2">
-            <span className="mr-2">🕊️</span> How It Works
+          <h2>
+            How It Works
           </h2>
           <ol className="list-decimal ml-6">
             <li>
@@ -365,8 +365,8 @@ export const serviceInfo: Article[] = [
         </section>
 
         <section className="mb-6">
-          <h2 className="text-xl font-semibold text-[#b6894a] flex items-center mb-2">
-            <span className="mr-2">🕌</span> Why Choose Najoomi.in for
+          <h2>
+            Why Choose Najoomi.in for
             Ilm-e-Ramal?
           </h2>
           <ul className="list-disc ml-6">
@@ -393,7 +393,7 @@ export const serviceInfo: Article[] = [
         </section>
 
         {/* Decorative divider with sparkles and crescent */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">✨</span>
           <svg
             width="32"
@@ -404,38 +404,32 @@ export const serviceInfo: Article[] = [
           >
             <path
               d="M24 16a8 8 0 1 1-8-8c0 4.418 3.582 8 8 8z"
-              fill="#fde68a"
+              fill="#c9a15d"
             />
           </svg>
           <span className="inline-block text-brand-gold text-2xl mx-2">★</span>
         </div>
 
-        <section className="text-center my-8">
-          <h2 className="text-2xl font-semibold mb-2 text-brand-gold">
-            ✨ Seek Clarity from the Ancient Signs of Ilm-e-Ramal ✨
+        <section className="my-8">
+          <h2>
+            Seek Clarity from the Ancient Signs of Ilm-e-Ramal
           </h2>
-          <ul className="my-6 grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-6xl mx-auto">
-            <li className="flex items-center px-5 py-3 rounded-xl bg-gradient-to-br from-[#fde68a]/80 to-[#b6894a]/30 shadow-md border border-[#fbbf24] text-[#15577a] font-semibold gap-2">
-              <span className="text-xl">🧿</span>
+          <ul className="my-6 !ml-0 flex list-none flex-wrap gap-3">
+            <li className="!mb-0 rounded-full border border-line-strong bg-paper px-5 py-2.5 text-[0.95rem] font-semibold text-primary">
               Request a Ramal Reading
-              <span className="ml-2 text-lg">✨</span>
             </li>
-            <li className="flex items-center px-5 py-3 rounded-xl bg-gradient-to-br from-[#e0c97f]/70 to-[#fffbe6]/90 shadow border border-[#fde68a] text-[#15577a] font-semibold gap-2">
-              <span className="text-xl">🌙</span>
+            <li className="!mb-0 rounded-full border border-line-strong bg-paper px-5 py-2.5 text-[0.95rem] font-semibold text-primary">
               Ask a Question Through Ramal
-              <span className="ml-2 text-lg">✦</span>
             </li>
-            <li className="flex items-center px-5 py-3 rounded-xl bg-gradient-to-br from-[#fde68a]/80 to-[#b6894a]/30 shadow-md border border-[#fbbf24] text-[#15577a] font-semibold gap-2">
-              <span className="text-xl">📚</span>
+            <li className="!mb-0 rounded-full border border-line-strong bg-paper px-5 py-2.5 text-[0.95rem] font-semibold text-primary">
               Get Guidance From This Sacred Science
-              <span className="ml-2 text-lg">✨</span>
             </li>
           </ul>
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+          <blockquote>
             “Say, 'Nothing will happen to us except what Allah has decreed for
             us: He is our protector.'”
             <br />
-            <span className="text-sm">— Surah At-Tawbah (9:51)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— Surah At-Tawbah (9:51)</span>
           </blockquote>
         </section>
 
@@ -506,8 +500,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Quran Khani & Recitation Services",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
             Why Quran Khani Matters
           </h3>
           <p>
@@ -518,7 +512,7 @@ export const serviceInfo: Article[] = [
             sacred verses bring peace, barakah, and blessings to your home and
             life.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             Our Services Include
           </h3>
           <ul className="list-disc ml-6">
@@ -546,7 +540,7 @@ export const serviceInfo: Article[] = [
               consistent spiritual barakah in your life or business.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">Ideal For</h3>
+          <h3>Ideal For</h3>
           <ul className="list-disc ml-6">
             <li>Sending rewards to deceased family members (Isale Sawab)</li>
             <li>
@@ -556,7 +550,7 @@ export const serviceInfo: Article[] = [
             <li>Special days like Jumu’ah, Ramadan, Eid Milad-un-Nabi</li>
             <li>Organizing a community khatam in your area</li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">How It Works</h3>
+          <h3>How It Works</h3>
           <ul className="list-decimal ml-6">
             <li>
               <b>Choose a Service Type:</b> Select from Khatam, specific surah,
@@ -571,7 +565,7 @@ export const serviceInfo: Article[] = [
               the recitation.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">Why Najoomi.in?</h3>
+          <h3>Why Najoomi.in?</h3>
           <ul className="list-disc ml-6">
             <li>
               <b>Qualified, God-Fearing Reciters:</b> Our team includes trained
@@ -592,7 +586,7 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles and geometric pattern */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">
             &#x2728;
           </span>
@@ -601,11 +595,11 @@ export const serviceInfo: Article[] = [
           </span>
         </div>
         {/* Hadith Quote */}
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “The best among you are those who learn the Quran and teach it.”
             <br />
-            <span className="text-sm">— (Bukhari)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— (Bukhari)</span>
           </blockquote>
         </footer>
       </>
@@ -675,9 +669,9 @@ export const serviceInfo: Article[] = [
     dcSubject: "Tibb-e-Nabawi (Prophetic Medicine)",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
-            🕋 What is Tibb-e-Nabawi?
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
+            What is Tibb-e-Nabawi?
           </h3>
           <p>
             Tibb-e-Nabawi (Medicine of the Prophet) is a sacred science rooted
@@ -688,8 +682,8 @@ export const serviceInfo: Article[] = [
             healing, all while staying aligned with Islamic principles and
             teachings.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">
-            💊 Our Offerings Include
+          <h3>
+            Our Offerings Include
           </h3>
           <ul className="list-disc ml-6">
             <li>
@@ -723,7 +717,7 @@ export const serviceInfo: Article[] = [
               Prophetic advice, and natural support.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">🔍 How It Works</h3>
+          <h3>How It Works</h3>
           <ul className="list-decimal ml-6">
             <li>
               <b>Tell Us Your Symptoms:</b> Share what you’re experiencing —
@@ -739,8 +733,8 @@ export const serviceInfo: Article[] = [
               all aligned with the Prophetic model.
             </li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">
-            📜 What We Help With
+          <h3>
+            What We Help With
           </h3>
           <ul className="list-disc ml-6">
             <li>Digestion issues (gas, bloating, IBS)</li>
@@ -750,8 +744,8 @@ export const serviceInfo: Article[] = [
             <li>Sleep issues and emotional imbalances</li>
             <li>Strengthening immunity and recovery</li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
-            🕌 Why Choose Najoomi.in for Prophetic Healing?
+          <h3>
+            Why Choose Najoomi.in for Prophetic Healing?
           </h3>
           <ul className="list-disc ml-6">
             <li>
@@ -773,17 +767,17 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">✨</span>
           <span className="inline-block text-brand-gold text-2xl mx-2">◆</span>
         </div>
         {/* Prophetic Quote */}
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “Allah has not sent down a disease except that He has also sent down
             its cure.”
             <br />
-            <span className="text-sm">— (Bukhari)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— (Bukhari)</span>
           </blockquote>
         </footer>
       </>
@@ -853,9 +847,9 @@ export const serviceInfo: Article[] = [
     dcSubject: "Marriage & Relationship Guidance",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
-            🧕🏽🧔🏽 Why Relationship Guidance Matters in Islam
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
+            Why Relationship Guidance Matters in Islam
           </h3>
           <p>
             Islam places immense value on healthy, loving relationships —
@@ -866,8 +860,8 @@ export const serviceInfo: Article[] = [
             marriage or facing difficulties, our faith-centered counseling
             provides a foundation rooted in the wisdom of the Quran and Sunnah.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">
-            📘 Our Services Include
+          <h3>
+            Our Services Include
           </h3>
           <ul className="list-disc ml-6">
             <li>
@@ -900,7 +894,7 @@ export const serviceInfo: Article[] = [
               preparing for the future with faith and dignity.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">🧭 How It Works</h3>
+          <h3>How It Works</h3>
           <ul className="list-decimal ml-6">
             <li>
               <b>Share Your Situation:</b> Share your case or questions
@@ -920,8 +914,8 @@ export const serviceInfo: Article[] = [
               continued healing and relationship strengthening.
             </li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">
-            📜 Real-Life Situations We Help With
+          <h3>
+            Real-Life Situations We Help With
           </h3>
           <ul className="list-disc ml-6">
             <li>Delays in marriage proposals</li>
@@ -931,8 +925,8 @@ export const serviceInfo: Article[] = [
             <li>Divorced or remarried challenges</li>
             <li>Trust rebuilding and forgiveness</li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
-            🌿 Why Choose Najoomi.in?
+          <h3>
+            Why Choose Najoomi.in?
           </h3>
           <ul className="list-disc ml-6">
             <li>
@@ -954,16 +948,16 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">✨</span>
           <span className="inline-block text-brand-gold text-2xl mx-2">◆</span>
         </div>
         {/* Hadith Quote */}
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “The best among you are those who are best to their wives.”
             <br />
-            <span className="text-sm">— Prophet Muhammad (PBUH)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— Prophet Muhammad (PBUH)</span>
           </blockquote>
         </footer>
       </>
@@ -1034,8 +1028,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Baby Naming & Life Path Guidance",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
             Why Names Matter in Islam
           </h3>
           <p>
@@ -1047,7 +1041,7 @@ export const serviceInfo: Article[] = [
             their spiritual journey, and the right name can bring blessings,
             guidance, and Barakah into their life.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">What We Offer</h3>
+          <h3>What We Offer</h3>
           <ul className="list-disc ml-6">
             <li>
               <b>Personalized Baby Name Suggestions:</b> Curated names based on
@@ -1074,7 +1068,7 @@ export const serviceInfo: Article[] = [
               with siblings, both in sound and spiritual tone.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">How It Works</h3>
+          <h3>How It Works</h3>
           <ul className="list-decimal ml-6">
             <li>
               <b>Share Your Request:</b> Share the baby’s birth date, gender,
@@ -1090,13 +1084,13 @@ export const serviceInfo: Article[] = [
               summary of the child’s potential life path.
             </li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">Bonus Support</h3>
+          <h3>Bonus Support</h3>
           <ul className="list-disc ml-6">
             <li>Recommended duas for newborns</li>
             <li>Sunnah practices for welcoming a child</li>
             <li>Parenting tips aligned with Prophetic traditions</li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">Why Najoomi.in?</h3>
+          <h3>Why Najoomi.in?</h3>
           <ul className="list-disc ml-6">
             <li>
               <b>Islamic Accuracy:</b> Every name is selected using verified
@@ -1117,17 +1111,17 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">✨</span>
           <span className="inline-block text-brand-gold text-2xl mx-2">◆</span>
         </div>
         {/* Quranic Quote */}
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “Call them by their [honorable] names. That is more just in the
             sight of Allah.”
             <br />
-            <span className="text-sm">— Surah Al-Ahzab (33:5)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— Surah Al-Ahzab (33:5)</span>
           </blockquote>
         </footer>
       </>
@@ -1197,8 +1191,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Roohani Healing & Requests",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
             What is Roohani Healing & Requests?
           </h3>
           <p>
@@ -1210,7 +1204,7 @@ export const serviceInfo: Article[] = [
             spiritual tools needed for overcoming life’s challenges, emotional
             burdens, and seeking guidance from Allah (SWT).
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             Our Roohani Healing & Request Services Include
           </h3>
           <ul className="list-disc ml-6">
@@ -1248,7 +1242,7 @@ export const serviceInfo: Article[] = [
               motivation. We help restore your connection with Allah (SWT).
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Ideal For Those Who Need
           </h3>
           <ul className="list-disc ml-6">
@@ -1266,7 +1260,7 @@ export const serviceInfo: Article[] = [
             <li>Spiritual Growth and strengthening of faith</li>
             <li>Barakah in work, finances, and health</li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">How It Works</h3>
+          <h3>How It Works</h3>
           <ul className="list-decimal ml-6">
             <li>
               <b>Share Your Healing Request:</b> Share your concerns, spiritual
@@ -1287,7 +1281,7 @@ export const serviceInfo: Article[] = [
               protection in your life.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Why Choose Najoomi for Roohani Healing?
           </h3>
           <ul className="list-disc ml-6">
@@ -1314,7 +1308,7 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">
             &#x2728;
           </span>
@@ -1322,12 +1316,12 @@ export const serviceInfo: Article[] = [
             &#x25C6;
           </span>
         </div>
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “And We sent down in the Quran such things that have healing and
             mercy for the believers.”
             <br />
-            <span className="text-sm">— (Surah Al-Isra, 17:82)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— (Surah Al-Isra, 17:82)</span>
           </blockquote>
         </footer>
       </>
@@ -1399,8 +1393,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Islamic Numerology (Ilm-e-Adad)",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
             What is Ilm-e-Adad (Islamic Numerology)?
           </h3>
           <p>
@@ -1415,7 +1409,7 @@ export const serviceInfo: Article[] = [
             influences, you can make better decisions, align with your destiny,
             and gain clarity on your inner strengths and life challenges.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             Our Islamic Numerology Services Include
           </h3>
           <ul className="list-disc ml-6">
@@ -1450,7 +1444,7 @@ export const serviceInfo: Article[] = [
               name and birth date to support spiritual upbringing.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">Ideal For</h3>
+          <h3>Ideal For</h3>
           <ul className="list-disc ml-6">
             <li>
               Individuals seeking life direction and alignment with divine
@@ -1467,7 +1461,7 @@ export const serviceInfo: Article[] = [
               Anyone curious about the Islamic significance of names and numbers
             </li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">How It Works</h3>
+          <h3>How It Works</h3>
           <ul className="list-decimal ml-6">
             <li>
               <b>Share Your Details:</b> Provide your full name (Arabic
@@ -1484,7 +1478,7 @@ export const serviceInfo: Article[] = [
               challenges.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Why Choose Najoomi.in for Ilm-e-Adad?
           </h3>
           <ul className="list-disc ml-6">
@@ -1511,7 +1505,7 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">
             &#x2728;
           </span>
@@ -1519,11 +1513,11 @@ export const serviceInfo: Article[] = [
             &#x25C6;
           </span>
         </div>
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “And He has created everything in due proportion.”
             <br />
-            <span className="text-sm">— (Surah Al-Qamar, 54:49)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— (Surah Al-Qamar, 54:49)</span>
           </blockquote>
         </footer>
       </>
@@ -1593,8 +1587,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Islamic Spiritual Counseling",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
             What Is Islamic Spiritual Counseling?
           </h3>
           <p>
@@ -1606,7 +1600,7 @@ export const serviceInfo: Article[] = [
             teachings, and modern emotional care to help you find clarity,
             resilience, and healing — all rooted in Islamic tradition.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             Services We Offer
           </h3>
           <ul className="list-disc ml-6">
@@ -1636,7 +1630,7 @@ export const serviceInfo: Article[] = [
               heartfelt support to reconnect you with Allah ﷻ.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Why Trust Najoomi.in?
           </h3>
           <ul className="list-disc ml-6">
@@ -1660,7 +1654,7 @@ export const serviceInfo: Article[] = [
               <b>100% Confidential:</b> A safe space to share and heal.
             </li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             What Can We Help With?
           </h3>
           <ul className="list-disc ml-6">
@@ -1673,7 +1667,7 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">
             &#x2727;
           </span>
@@ -1681,11 +1675,11 @@ export const serviceInfo: Article[] = [
             &#x2728;
           </span>
         </div>
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “Verily, in the remembrance of Allah do hearts find rest.”
             <br />
-            <span className="text-sm">— (Surah Ar-Ra’d 13:28)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— (Surah Ar-Ra’d 13:28)</span>
           </blockquote>
         </footer>
       </>
@@ -1757,8 +1751,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Personalized Dua & Quranic Healing",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
             What is Personalized Dua & Healing?
           </h3>
           <p>
@@ -1768,7 +1762,7 @@ export const serviceInfo: Article[] = [
             scholars and spiritual advisors provide you with authentic, tailored
             duas that align with your needs — and your faith.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">How It Works</h3>
+          <h3>How It Works</h3>
           <ul className="list-decimal ml-6">
             <li>
               <b>Tell Your Concern:</b> Share your challenge or request in
@@ -1789,7 +1783,7 @@ export const serviceInfo: Article[] = [
               new duas as your situation evolves.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Examples of Personalized Requests
           </h3>
           <ul className="list-disc ml-6">
@@ -1800,7 +1794,7 @@ export const serviceInfo: Article[] = [
             <li>Relief from sadness, anxiety, or heartbreak</li>
             <li>Dua for righteous children or marriage proposals</li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             What You Receive
           </h3>
           <ul className="list-disc ml-6">
@@ -1808,7 +1802,7 @@ export const serviceInfo: Article[] = [
             <li>Relevant ayat or surahs for recitation</li>
             <li>Time & method of reciting (e.g., after Fajr, before sleep)</li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">Why Najoomi.in?</h3>
+          <h3>Why Najoomi.in?</h3>
           <ul className="list-disc ml-6">
             <li>
               <b>Authentically Islamic:</b> We never use shirk-based or
@@ -1829,7 +1823,7 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">
             &#x2728;
           </span>
@@ -1838,11 +1832,11 @@ export const serviceInfo: Article[] = [
           </span>
         </div>
         {/* Quranic Quote */}
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “Call upon Me; I will respond to you.”
             <br />
-            <span className="text-sm">— Surah Ghafir 40:60</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— Surah Ghafir 40:60</span>
           </blockquote>
         </footer>
       </>
@@ -1911,8 +1905,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Istikhara Guidance",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">What is Istikhara?</h3>
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>What is Istikhara?</h3>
           <p>
             Istikhara is a prophetic Sunnah — a powerful dua and prayer
             performed by Muslims seeking divine help in making a decision.
@@ -1922,7 +1916,7 @@ export const serviceInfo: Article[] = [
             consultations based on authentic Islamic sources to help you feel
             confident in the path you choose.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             Our Istikhara Services
           </h3>
           <ul className="list-disc ml-6">
@@ -1943,7 +1937,7 @@ export const serviceInfo: Article[] = [
               investments, family issues, or travel decisions.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             When Should You Perform Istikhara?
           </h3>
           <ul className="list-disc ml-6">
@@ -1953,7 +1947,7 @@ export const serviceInfo: Article[] = [
             <li>Deciding on family or relationship matters</li>
             <li>Any situation where you're unsure of the best path</li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             What Istikhara Is Not
           </h3>
           <ul className="list-disc ml-6">
@@ -1970,7 +1964,7 @@ export const serviceInfo: Article[] = [
               <b>It is a dua — a sincere request to Allah for what is best</b>
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Why Choose Najoomi.in for Istikhara Guidance?
           </h3>
           <ul className="list-disc ml-6">
@@ -1993,7 +1987,7 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">
             &#x2727;
           </span>
@@ -2002,12 +1996,12 @@ export const serviceInfo: Article[] = [
           </span>
         </div>
 
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “And your Lord creates what He wills and chooses; not for them was
             the choice…”
             <br />
-            <span className="text-sm">— Surah Al-Qasas (28:68)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— Surah Al-Qasas (28:68)</span>
           </blockquote>
         </footer>
       </>
@@ -2076,8 +2070,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Islamic Dream Interpretation",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
             What Does Islam Say About Dreams?
           </h3>
           <p>
@@ -2088,13 +2082,13 @@ export const serviceInfo: Article[] = [
             through the lens of authentic Islamic teachings, with care, wisdom,
             and confidentiality.
           </p>
-          <blockquote className="border-l-4 border-brand-gold pl-4 italic text-[#1e293b] my-4 text-center">
+          <blockquote>
             "The most truthful of you in speech are the most truthful in
             dreams."
             <br />
-            <span className="text-sm">— Prophet Muhammad ﷺ (Sahih Muslim)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— Prophet Muhammad ﷺ (Sahih Muslim)</span>
           </blockquote>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             How Our Interpretation Works
           </h3>
           <ul className="list-disc ml-6">
@@ -2113,7 +2107,7 @@ export const serviceInfo: Article[] = [
               actions for guidance.
             </li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             Types of Dreams We Interpret
           </h3>
           <ul className="list-disc ml-6">
@@ -2141,7 +2135,7 @@ export const serviceInfo: Article[] = [
               by the Prophet ﷺ after dreaming
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Why Choose Najoomi.in?
           </h3>
           <ul className="list-disc ml-6">
@@ -2168,7 +2162,7 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with stars and sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">
             &#x2727;
           </span>
@@ -2176,12 +2170,12 @@ export const serviceInfo: Article[] = [
             &#x2728;
           </span>
         </div>
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “Indeed, Allah will not let a believer’s vision pass without
             purpose.”
             <br />
-            <span className="text-sm">— Based on Hadith from Sahih Muslim</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— Based on Hadith from Sahih Muslim</span>
           </blockquote>
         </footer>
       </>
@@ -2251,8 +2245,8 @@ export const serviceInfo: Article[] = [
     dcSubject: "Ruqyah and Spiritual Cleansing",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">What is Ruqyah?</h3>
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>What is Ruqyah?</h3>
           <p>
             Ruqyah is an authentic Islamic spiritual healing practice based on
             the Quran and Sunnah, used to treat evil eye (<em>ayn</em>), black
@@ -2261,7 +2255,7 @@ export const serviceInfo: Article[] = [
             experienced and certified practitioners. No amulets, no innovations
             — just pure, Quran-based protection and healing.
           </p>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Core Features of Our Ruqyah Services
           </h3>
           <ul className="list-disc ml-6">
@@ -2279,7 +2273,7 @@ export const serviceInfo: Article[] = [
               recovery.
             </li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">
+          <h3>
             Common Reasons People Seek Ruqyah
           </h3>
           <ul className="list-disc ml-6">
@@ -2291,7 +2285,7 @@ export const serviceInfo: Article[] = [
               Suspected exposure to sihr (magic), evil eye, or jinn activities
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
+          <h3>
             Why Najoomi.in for Ruqyah?
           </h3>
           <ul className="list-disc ml-6">
@@ -2314,7 +2308,7 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">
             &#x2728;
           </span>
@@ -2388,9 +2382,9 @@ export const serviceInfo: Article[] = [
     dcSubject: "Spiritual Guidance",
     contentBody: (
       <>
-        <div className="prose prose-lg max-w-none mx-auto mb-6">
-          <h3 className="text-[#1e293b] font-semibold">
-            🌙 What is Spiritual Guidance?
+        <div className="mb-6 [&>h3]:mt-[2.6rem] [&>h3]:mb-[0.9rem] [&>h3]:text-[clamp(1.7rem,3vw,2.2rem)] [&>h3]:leading-[1.15]">
+          <h3>
+            What is Spiritual Guidance?
           </h3>
           <p>
             Spiritual guidance is a reflective and faith-centered process that
@@ -2403,8 +2397,8 @@ export const serviceInfo: Article[] = [
             relationships, healing after a loss, or spiritual reassurance, our
             advisors walk beside you with sincerity and prayer.
           </p>
-          <h3 className="text-brand-gold font-semibold mt-6">
-            💡 Our Spiritual Guidance Services Include
+          <h3>
+            Our Spiritual Guidance Services Include
           </h3>
           <ul className="list-disc ml-6">
             <li>
@@ -2437,7 +2431,7 @@ export const serviceInfo: Article[] = [
               signs, dreams, or spiritual experiences with wisdom — not fear.
             </li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">🧭 How It Works</h3>
+          <h3>How It Works</h3>
           <ul className="list-decimal ml-6">
             <li>
               <b>Share Your Concern:</b> Share your struggle, confusion, or area
@@ -2457,8 +2451,8 @@ export const serviceInfo: Article[] = [
               seek additional clarity as your journey evolves.
             </li>
           </ul>
-          <h3 className="text-brand-gold font-semibold mt-6">
-            📜 We Help With:
+          <h3>
+            We Help With:
           </h3>
           <ul className="list-disc ml-6">
             <li>Inner unrest, sadness, or overthinking</li>
@@ -2468,8 +2462,8 @@ export const serviceInfo: Article[] = [
             <li>Feeling distant from Allah (SWT)</li>
             <li>Navigating loneliness, heartbreak, or shame</li>
           </ul>
-          <h3 className="text-[#1e293b] font-semibold mt-6">
-            🌿 Why Choose Najoomi.in for Spiritual Guidance?
+          <h3>
+            Why Choose Najoomi.in for Spiritual Guidance?
           </h3>
           <ul className="list-disc ml-6">
             <li>
@@ -2493,16 +2487,16 @@ export const serviceInfo: Article[] = [
           </ul>
         </div>
         {/* Decorative divider with sparkles */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">✨</span>
           <span className="inline-block text-brand-gold text-2xl mx-2">◆</span>
         </div>
         {/* Quranic Quote Footer */}
-        <footer className="text-center mt-8">
-          <blockquote className="italic text-[#1e293b] border-l-4 border-brand-gold pl-4">
+        <footer className="mt-8">
+          <blockquote>
             “And whoever relies upon Allah — then He is sufficient for him.”
             <br />
-            <span className="text-sm">— Surah At-Talaq (65:3)</span>
+            <span className="mt-2 block font-sans text-sm text-mute">— Surah At-Talaq (65:3)</span>
           </blockquote>
         </footer>
       </>

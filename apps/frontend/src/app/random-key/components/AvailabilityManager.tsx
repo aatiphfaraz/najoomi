@@ -107,26 +107,26 @@ const AvailabilityManager = ({ weekly, handleAvailability }: { weekly: WeeklyAva
 
   return (
     <div className="relative">
-      <h2 className="text-xl font-semibold mb-4 text-blue-800 flex items-center gap-2">
-        <svg width="22" height="22" fill="none" className="inline-block text-blue-400"><circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="2" /></svg>
+      <h2 className="text-2xl font-semibold mb-2 text-primary flex items-center gap-2">
+        <svg width="22" height="22" fill="none" className="inline-block text-gold"><circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="2" /></svg>
         Weekly hours
       </h2>
-      <p className="text-sm text-blue-700 mb-4">Set when you are typically available for meetings</p>
-      <div className="bg-blue-50 rounded-xl p-4 border border-blue-100 shadow-sm">
+      <p className="text-sm text-mute mb-4">Set when you are typically available for meetings</p>
+      <div className="bg-sand/50 rounded-2xl p-4 border border-line">
         {WEEKDAYS.map((d) => (
-          <div key={d.key} className="flex items-center gap-3 py-2 border-b border-blue-100 last:border-b-0">
-            <span className="w-8 h-8 flex items-center justify-center rounded-full bg-blue-700 text-white font-bold text-lg">
+          <div key={d.key} className="flex items-center gap-3 py-2 border-b border-line last:border-b-0">
+            <span className="w-8 h-8 flex-none flex items-center justify-center rounded-full bg-primary text-white font-semibold text-sm">
               {d.label}
             </span>
             {weekly[d.key].unavailable ? (
               <>
-                <span className="text-gray-500 mr-2">Unavailable</span>
+                <span className="text-mute mr-2">Unavailable</span>
                 <button
-                  className="ml-2 text-blue-500 hover:text-blue-700"
+                  className="ml-2 text-xl font-semibold leading-none text-primary hover:text-gold-deep cursor-pointer"
                   onClick={() => handleToggleUnavailable(d.key, true)}
                   title="Mark as available"
                 >
-                  ➕
+                  +
                 </button>
               </>
             ) : (
@@ -136,17 +136,17 @@ const AvailabilityManager = ({ weekly, handleAvailability }: { weekly: WeeklyAva
                     <div key={idx} className="flex items-center gap-2">
                       <Listbox value={slot.start} onChange={val => handleSlotChange(d.key, idx, 'start', val)}>
                         <div className="relative w-30">
-                          <Listbox.Button className="w-full px-3 py-1 rounded-full border border-blue-200 bg-white text-center shadow-sm focus:outline-blue-400 cursor-pointer flex items-center justify-between">
+                          <Listbox.Button className="w-full px-3 py-1 rounded-full border border-line-strong bg-white text-ink text-center focus:outline-primary cursor-pointer flex items-center justify-between">
                             <span>{slot.start}</span>
-                            <span className="ml-2 text-blue-400">▼</span>
+                            <span className="ml-2 text-[0.6rem] text-gold">▼</span>
                           </Listbox.Button>
-                          <Listbox.Options className="absolute z-10 mt-1 w-full max-h-60 overflow-auto rounded-lg bg-white border border-blue-200 shadow-lg text-left">
+                          <Listbox.Options className="absolute z-10 mt-1 w-full max-h-60 overflow-auto rounded-xl bg-white border border-line-strong shadow-lg text-left">
                             {timeOptions.map((t) => (
                               <Listbox.Option
                                 key={t}
                                 value={t}
                                 className={({ active, selected }) =>
-                                  `cursor-pointer px-3 py-1 ${active ? 'bg-blue-50 text-blue-900' : 'text-blue-700'} ${selected ? 'font-bold bg-blue-100' : ''}`
+                                  `cursor-pointer px-3 py-1 ${active ? 'bg-sand text-primary' : 'text-ink'} ${selected ? 'font-bold bg-sand' : ''}`
                                 }
                               >
                                 {t}
@@ -155,20 +155,20 @@ const AvailabilityManager = ({ weekly, handleAvailability }: { weekly: WeeklyAva
                           </Listbox.Options>
                         </div>
                       </Listbox>
-                      <span className="text-blue-900">-</span>
+                      <span className="text-mute">-</span>
                       <Listbox value={slot.end} onChange={val => handleSlotChange(d.key, idx, 'end', val)}>
                         <div className="relative w-30">
-                          <Listbox.Button className="w-full px-3 py-1 rounded-full border border-blue-200 bg-white text-center shadow-sm focus:outline-blue-400 cursor-pointer flex items-center justify-between">
+                          <Listbox.Button className="w-full px-3 py-1 rounded-full border border-line-strong bg-white text-ink text-center focus:outline-primary cursor-pointer flex items-center justify-between">
                             <span>{slot.end}</span>
-                            <span className="ml-2 text-blue-400">▼</span>
+                            <span className="ml-2 text-[0.6rem] text-gold">▼</span>
                           </Listbox.Button>
-                          <Listbox.Options className="absolute z-10 mt-1 w-full max-h-60 overflow-auto rounded-lg bg-white border border-blue-200 shadow-lg text-left">
+                          <Listbox.Options className="absolute z-10 mt-1 w-full max-h-60 overflow-auto rounded-xl bg-white border border-line-strong shadow-lg text-left">
                             {timeOptions.map((t) => (
                               <Listbox.Option
                                 key={t}
                                 value={t}
                                 className={({ active, selected }) =>
-                                  `cursor-pointer px-3 py-1 ${active ? 'bg-blue-50 text-blue-900' : 'text-blue-700'} ${selected ? 'font-bold bg-blue-100' : ''}`
+                                  `cursor-pointer px-3 py-1 ${active ? 'bg-sand text-primary' : 'text-ink'} ${selected ? 'font-bold bg-sand' : ''}`
                                 }
                               >
                                 {t}
@@ -179,7 +179,7 @@ const AvailabilityManager = ({ weekly, handleAvailability }: { weekly: WeeklyAva
                       </Listbox>
                       {idx !== 0 && (
                         <button
-                          className="ml-1 text-red-500 hover:text-red-700 text-lg"
+                          className="ml-1 text-red-600 hover:text-red-800 text-lg cursor-pointer"
                           onClick={() => handleRemoveSlot(d.key, idx)}
                           title="Remove slot"
                         >
@@ -188,11 +188,11 @@ const AvailabilityManager = ({ weekly, handleAvailability }: { weekly: WeeklyAva
                       )}
                       {idx === weekly[d.key].slots.length - 1 && (
                         <button
-                          className="ml-1 text-blue-500 hover:text-blue-700 text-lg"
+                          className="ml-1 text-xl font-semibold leading-none text-primary hover:text-gold-deep cursor-pointer"
                           onClick={() => handleAddSlot(d.key)}
                           title="Add slot"
                         >
-                          ➕
+                          +
                         </button>
                       )}
 
@@ -212,11 +212,9 @@ const AvailabilityManager = ({ weekly, handleAvailability }: { weekly: WeeklyAva
           </div>
         ))}
       </div>
-      <div className="mt-4 text-blue-700 text-sm">
+      <div className="mt-4 text-mute text-sm">
         <span className="font-medium">India Standard Time</span> <span className="ml-1">▼</span>
       </div>
-      {/* Decorative sparkles */}
-      <svg className="absolute right-4 top-4 w-8 h-8 opacity-20 text-blue-300" viewBox="0 0 32 32"><circle cx="8" cy="8" r="2" fill="currentColor" /><circle cx="24" cy="24" r="1.5" fill="currentColor" /><circle cx="20" cy="12" r="1" fill="currentColor" /></svg>
     </div>
   );
 };

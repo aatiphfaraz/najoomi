@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import PractitionerCard from "../../components/PractitionerCard";
+import PractitionerCardMini from "../../components/PractitionerCardMini";
+import PageHero from "../../components/ui/PageHero";
 import { Practitioner } from "../../constants/practitioners";
 import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbJsonLd } from "../../lib/seo";
 
@@ -39,7 +41,7 @@ export default async function NajoomiPage() {
   });
 
   return (
-    <section className="w-full py-12 flex flex-col items-center ">
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -68,15 +70,34 @@ export default async function NajoomiPage() {
           { name: "Najoomi spiritual guides", path: "/practitioners/najoomis" },
         ])}
       />
-      <h1 className="text-4xl md:text-5xl font-bold text-primary mb-8 tracking-tight drop-shadow-lg">Our Najoomis</h1>
-      <p className="mb-10 text-gray-700 text-center max-w-2xl">
-        Explore our team of certified Najoomis, experts in Islamic spiritual guidance and esoteric sciences
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl">
-        {najoomis.map((p: Practitioner) => (
-          <PractitionerCard key={p._id || p.name} {...p} />
-        ))}
-      </div>
-    </section>
+      <PageHero
+        eyebrow="Spiritual guides"
+        title="Our Najoomis"
+        lead="Explore our team of certified Najoomis, experts in Islamic spiritual guidance and esoteric sciences"
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Practitioners", path: "/practitioners" },
+          { name: "Najoomi spiritual guides" },
+        ]}
+      />
+      <section className="container-x py-12 md:py-20">
+        {najoomis.length === 0 ? (
+          <p className="text-mute">No practitioners found.</p>
+        ) : (
+          <>
+            <div className="flex flex-col gap-3 md:hidden">
+              {najoomis.map((p: Practitioner) => (
+                <PractitionerCardMini key={p._id || p.name} {...p} />
+              ))}
+            </div>
+            <div className="hidden gap-[22px] md:grid md:grid-cols-2 xl:grid-cols-4">
+              {najoomis.map((p: Practitioner) => (
+                <PractitionerCard key={p._id || p.name} {...p} />
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+    </>
   );
 }

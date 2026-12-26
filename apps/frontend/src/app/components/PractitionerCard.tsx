@@ -71,7 +71,7 @@ const PractitionerCard: React.FC<PractitionerCardProps> = ({
       <span className="mt-2 flex justify-center">
         <Stars rating={rating} />
       </span>
-      <span className="mt-4 flex min-h-[60px] flex-wrap content-start justify-center gap-1.5">
+      <span className="mb-5 mt-4 flex min-h-[60px] flex-wrap content-start justify-center gap-1.5">
         {(specialties || []).slice(0, 4).map((s) => (
           <span key={s} className="chip">
             {s}

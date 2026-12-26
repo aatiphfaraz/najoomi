@@ -1,10 +1,10 @@
 import React from "react";
 import Link from "next/link";
 
-const h2 = "text-xl sm:text-2xl text-[#15577a] font-bold mt-8 mb-3";
-const link = "text-[#15577a] font-semibold underline underline-offset-4 decoration-[#fde68a]";
-const th = "border border-[#b6894a]/30 px-3 py-2 text-left bg-[#fcf8ef] text-[#15577a]";
-const td = "border border-[#b6894a]/20 px-3 py-2 align-top";
+const h2 = "scroll-mt-24";
+const link = "transition-colors hover:text-gold-deep";
+const th = "border-b border-line-strong bg-sand px-3 py-2.5 text-left text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-primary";
+const td = "border-b border-line px-3 py-3 align-top";
 
 /**
  * In-depth sections appended to the service pages that bring the most search

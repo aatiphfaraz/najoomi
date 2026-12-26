@@ -56,10 +56,10 @@ export const articles: Article[] = [
     ],
     contentBody: (
       <>
-        <h2 className="text-xl sm:text-2xl text-primary font-bold mb-3">
+        <h2>
           Why Do I Feel Uneasy Even When Everything Looks Fine?
         </h2>
-        <p className="text-[#15577a] font-semibold mb-3">
+        <p className="text-primary font-semibold mb-3">
           An Islamic Way to Understand This Feeling
         </p>
         <p>
@@ -68,7 +68,7 @@ export const articles: Article[] = [
           understanding, and gentle connection — not guilt.
         </p>
 
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Life May Look Fine, But Inside Something Feels Off
         </h3>
         <p>
@@ -80,12 +80,12 @@ export const articles: Article[] = [
           quietly follows you throughout the day. Many people feel this silently
           and wonder:
         </p>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic">
+        <blockquote>
           "Why am I feeling this way when everything seems okay?"
         </blockquote>
         <p>Islam answers this with compassion.</p>
 
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Why This Happens
         </h3>
         <p>
@@ -104,7 +104,7 @@ export const articles: Article[] = [
           not ignore it.
         </p>
 
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Does This Mean My Faith Is Weak?
         </h3>
         <p>
@@ -120,15 +120,15 @@ export const articles: Article[] = [
           hearts. The Prophet ﷺ guided them to turn to Allah with kindness — not
           judgment.
         </p>
-        <p className="font-semibold text-[#15577a]">
+        <p className="font-semibold text-primary">
           Faith is not about never struggling. Faith is about knowing where to
           turn when you do.
         </p>
 
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Islamic Guidance on Inner Discomfort
         </h3>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic text-center">
+        <blockquote>
           "Surely, in the remembrance of Allah do hearts find peace."
           <br />
           <span className="text-sm">— Surah Ar-Ra'd (13:28)</span>
@@ -145,7 +145,7 @@ export const articles: Article[] = [
           <li>Gradual healing instead of instant change</li>
         </ul>
 
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Simple Ways to Feel Calmer
         </h3>
         <p>
@@ -158,18 +158,18 @@ export const articles: Article[] = [
           we stop fighting our feelings and start understanding them.
         </p>
 
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Stop Blaming Yourself
         </h3>
         <p>
           Feeling uneasy does not mean Allah is displeased, that you are doing
           something wrong, or that your faith is failing.
         </p>
-        <p className="font-semibold text-[#15577a]">
+        <p className="font-semibold text-primary">
           It may simply mean your heart needs attention, not correction.
         </p>
 
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           When to Seek Guidance
         </h3>
         <p>
@@ -187,18 +187,18 @@ export const articles: Article[] = [
           <li>Privacy</li>
           <li>Understanding</li>
         </ul>
-        <p className="font-semibold text-[#15577a]">
+        <p className="font-semibold text-primary">
           Seeking help is wisdom, not weakness.
         </p>
         <p className="text-center mt-6 mb-4">
           <span className="text-xl">✅</span>{" "}
-          <span className="font-semibold text-[#15577a]">
+          <span className="font-semibold text-primary">
             Your heart matters — and Najoomi is here to support it.
           </span>
         </p>
 
         {/* Decorative divider */}
-        <div className="flex justify-center items-center my-8">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <span className="inline-block text-brand-gold text-2xl mx-2">✨</span>
           <svg
             width="32"
@@ -209,7 +209,7 @@ export const articles: Article[] = [
           >
             <path
               d="M24 16a8 8 0 1 1-8-8c0 4.418 3.582 8 8 8z"
-              fill="#fde68a"
+              fill="#c9a15d"
             />
           </svg>
           <span className="inline-block text-brand-gold text-2xl mx-2">★</span>
@@ -270,7 +270,7 @@ export const articles: Article[] = [
     ],
     contentBody: (
       <>
-        <h2 className="text-xl sm:text-2xl text-primary font-bold mb-3">
+        <h2>
           The Power of Intention (Niyyah) in Everyday Life
         </h2>
         <p>
@@ -285,10 +285,10 @@ export const articles: Article[] = [
             gratitude becomes an act of worship.
           </li>
         </ul>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Why Is Niyyah So Important in Islam?
         </h3>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic text-center">
+        <blockquote>
           “Actions are judged by intentions.”
           <br />— Prophet Muhammad ﷺ (Bukhari &amp; Muslim)
         </blockquote>
@@ -297,53 +297,53 @@ export const articles: Article[] = [
           <li>Strengthens spiritual connection</li>
           <li>Brings clarity and purpose to everyday life</li>
         </ul>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           How to Make Niyyah in Daily Life
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-          <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+          <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
             <span className="mr-3 text-xl sm:text-2xl">💧</span>
             <div>
-              <div className="font-semibold text-[#15577a]">Drinking Water</div>
-              <div className="text-[#b6894a] italic">
+              <div className="font-semibold text-primary">Drinking Water</div>
+              <div className="text-gold-deep italic">
                 “I drink to care for the body Allah has given me.”
               </div>
             </div>
           </div>
-          <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+          <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
             <span className="mr-3 text-xl sm:text-2xl">🍲</span>
             <div>
-              <div className="font-semibold text-[#15577a]">Cooking Food</div>
-              <div className="text-[#b6894a] italic">
+              <div className="font-semibold text-primary">Cooking Food</div>
+              <div className="text-gold-deep italic">
                 “I prepare meals to bring love and barakah to my home.”
               </div>
             </div>
           </div>
-          <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+          <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
             <span className="mr-3 text-xl sm:text-2xl">📚</span>
             <div>
-              <div className="font-semibold text-[#15577a]">
+              <div className="font-semibold text-primary">
                 Working or Studying
               </div>
-              <div className="text-[#b6894a] italic">
+              <div className="text-gold-deep italic">
                 “I work to earn halal income and benefit others.”
               </div>
             </div>
           </div>
-          <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+          <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
             <span className="mr-3 text-xl sm:text-2xl">🤝</span>
             <div>
-              <div className="font-semibold text-[#15577a]">
+              <div className="font-semibold text-primary">
                 Helping a Friend
               </div>
-              <div className="text-[#b6894a] italic">
+              <div className="text-gold-deep italic">
                 “I do this to please Allah and spread kindness.”
               </div>
             </div>
           </div>
         </div>
         {/* Subtle geometric crescent/star accent */}
-        <div className="flex justify-end mb-4">
+        <div className="hidden" aria-hidden="true">
           <svg
             width="32"
             height="32"
@@ -353,13 +353,13 @@ export const articles: Article[] = [
           >
             <path
               d="M16 2a14 14 0 100 28A14 14 0 0016 2zm0 26a12 12 0 110-24 12 12 0 010 24z"
-              fill="#fde68a"
+              fill="#c9a15d"
             />
             <path d="M21 10a6 6 0 11-6 6c0-3.31 2.69-6 6-6z" fill="#b6894a" />
-            <circle cx="24" cy="8" r="2" fill="#fffbe6" />
+            <circle cx="24" cy="8" r="2" fill="#d9b676" />
           </svg>
         </div>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Spiritual Benefits of Practicing Niyyah Daily
         </h3>
         <ol className="list-decimal pl-6 mb-4">
@@ -376,7 +376,7 @@ export const articles: Article[] = [
             is higher.
           </li>
         </ol>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           How Can I Make Niyyah Part of My Routine?
         </h3>
         <ul className="list-disc pl-6 mb-4">
@@ -406,40 +406,40 @@ export const articles: Article[] = [
             the day. It keeps your heart focused and brings peace.
           </li>
         </ul>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Daily Niyyah Planner
         </h3>
         <div className="flex flex-col sm:flex-row gap-4 mb-4">
-          <div className="flex-1 bg-gradient-to-br from-[#fde68a] to-[#fffbe6] rounded-lg shadow p-4 flex items-center">
+          <div className="flex-1 rounded-2xl border border-line bg-sand p-4 flex items-center">
             <span className="mr-3 text-xl sm:text-2xl">🌅</span>
             <div>
-              <div className="font-semibold text-[#15577a]">Morning</div>
-              <div className="text-[#b6894a] italic">
+              <div className="font-semibold text-primary">Morning</div>
+              <div className="text-gold-deep italic">
                 “Ya Allah, make today full of barakah.”
               </div>
             </div>
           </div>
-          <div className="flex-1 bg-gradient-to-br from-[#fde68a] to-[#fffbe6] rounded-lg shadow p-4 flex items-center">
+          <div className="flex-1 rounded-2xl border border-line bg-sand p-4 flex items-center">
             <span className="mr-3 text-xl sm:text-2xl">🌞</span>
             <div>
-              <div className="font-semibold text-[#15577a]">Midday</div>
-              <div className="text-[#b6894a] italic">
+              <div className="font-semibold text-primary">Midday</div>
+              <div className="text-gold-deep italic">
                 “I renew my intention to stay mindful.”
               </div>
             </div>
           </div>
-          <div className="flex-1 bg-gradient-to-br from-[#fde68a] to-[#fffbe6] rounded-lg shadow p-4 flex items-center">
+          <div className="flex-1 rounded-2xl border border-line bg-sand p-4 flex items-center">
             <span className="mr-3 text-xl sm:text-2xl">🌙</span>
             <div>
-              <div className="font-semibold text-[#15577a]">Night</div>
-              <div className="text-[#b6894a] italic">
+              <div className="font-semibold text-primary">Night</div>
+              <div className="text-gold-deep italic">
                 “Did I live today with intention?”
               </div>
             </div>
           </div>
         </div>
         {/* Decorative sparkles accent */}
-        <div className="flex justify-end mb-4">
+        <div className="hidden" aria-hidden="true">
           <svg
             width="40"
             height="20"
@@ -447,12 +447,12 @@ export const articles: Article[] = [
             fill="none"
             className="opacity-70"
           >
-            <circle cx="10" cy="10" r="2" fill="#fde68a" />
+            <circle cx="10" cy="10" r="2" fill="#c9a15d" />
             <circle cx="20" cy="5" r="1.5" fill="#b6894a" />
-            <circle cx="30" cy="14" r="1" fill="#fffbe6" />
+            <circle cx="30" cy="14" r="1" fill="#d9b676" />
           </svg>
         </div>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Conclusion: Start with Niyyah, End with Barakah
         </h3>
         <p>
@@ -461,13 +461,13 @@ export const articles: Article[] = [
           intention is the first step to transforming your thoughts, actions,
           and life.
         </p>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic text-center">
+        <blockquote>
           “Indeed, Allah does not look at your appearance or wealth, but rather
           He looks at your hearts and your intentions.”
           <br />— Prophet Muhammad ﷺ
         </blockquote>
         {/* Decorative Islamic/Magical Touches */}
-        <div className="flex justify-center my-6">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <svg
             width="48"
             height="48"
@@ -478,7 +478,7 @@ export const articles: Article[] = [
           >
             <path
               d="M24 4a20 20 0 100 40 20 20 0 000-40zm0 36a16 16 0 110-32 16 16 0 010 32z"
-              fill="#fde68a"
+              fill="#c9a15d"
             />
             <circle cx="24" cy="24" r="6" fill="#b6894a" />
           </svg>
@@ -557,7 +557,7 @@ export const articles: Article[] = [
     ],
     contentBody: (
       <>
-        <h2 className="text-xl sm:text-2xl text-primary font-bold mb-3">
+        <h2>
           Healing the Heart Through Divine Wisdom
         </h2>
         <p>
@@ -566,11 +566,11 @@ export const articles: Article[] = [
           relief; it provides a path to lasting peace rooted in remembrance,
           trust in Allah ﷻ, and timeless spiritual tools.
         </p>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic text-center">
+        <blockquote>
           “Verily, in the remembrance of Allah do hearts find rest.”
           <br />— Surah Ar-Ra’d (13:28)
         </blockquote>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Dhikr: The Daily Antidote to Anxiety
         </h3>
         <p>
@@ -579,54 +579,54 @@ export const articles: Article[] = [
           softens the heart.
         </p>
         <div className="mb-4">
-          <div className="font-semibold text-[#15577a] mb-2 flex items-center">
+          <div className="font-semibold text-primary mb-2 flex items-center">
             <span className="mr-2 text-lg sm:text-xl">📿</span> Daily Dhikr for
             a Peaceful Heart
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+            <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
               <span className="mr-3 text-xl sm:text-2xl">🕊️</span>
               <div>
-                <div className="font-semibold text-[#15577a]">
+                <div className="font-semibold text-primary">
                   Ya Salaam – O Source of Peace
                 </div>
-                <div className="text-[#b6894a] italic">Invokes inner calm</div>
+                <div className="text-gold-deep italic">Invokes inner calm</div>
               </div>
             </div>
-            <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+            <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
               <span className="mr-3 text-xl sm:text-2xl">💗</span>
               <div>
-                <div className="font-semibold text-[#15577a]">
+                <div className="font-semibold text-primary">
                   Ya Rahman – O Most Merciful
                 </div>
-                <div className="text-[#b6894a] italic">
+                <div className="text-gold-deep italic">
                   Brings emotional ease
                 </div>
               </div>
             </div>
-            <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+            <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
               <span className="mr-3 text-xl sm:text-2xl">🧘</span>
               <div>
-                <div className="font-semibold text-[#15577a]">
+                <div className="font-semibold text-primary">
                   Astaghfirullah
                 </div>
-                <div className="text-[#b6894a] italic">
+                <div className="text-gold-deep italic">
                   For forgiveness and release from guilt
                 </div>
               </div>
             </div>
-            <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+            <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
               <span className="mr-3 text-xl sm:text-2xl">✨</span>
               <div>
-                <div className="font-semibold text-[#15577a]">
+                <div className="font-semibold text-primary">
                   SubhanAllah, Alhamdulillah, Allahu Akbar
                 </div>
-                <div className="text-[#b6894a] italic">Centers your soul</div>
+                <div className="text-gold-deep italic">Centers your soul</div>
               </div>
             </div>
           </div>
           {/* Subtle tasbih/crescent accent */}
-          <div className="flex justify-end mt-2">
+          <div className="hidden" aria-hidden="true">
             <svg
               width="32"
               height="32"
@@ -634,120 +634,120 @@ export const articles: Article[] = [
               fill="none"
               className="opacity-60"
             >
-              <circle cx="16" cy="16" r="14" fill="#fde68a" />
+              <circle cx="16" cy="16" r="14" fill="#c9a15d" />
               <path d="M23 13a7 7 0 11-7 7c0-3.87 3.13-7 7-7z" fill="#b6894a" />
             </svg>
           </div>
         </div>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Quranic Verses That Soothe Emotional Pain
         </h3>
         <div className="mb-4">
-          <div className="font-semibold text-[#15577a] mb-2 flex items-center">
+          <div className="font-semibold text-primary mb-2 flex items-center">
             <span className="mr-2 text-lg sm:text-xl">📘</span> Verses for the
             Anxious Soul
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-[#f5f3ea] rounded-lg shadow p-4 flex flex-col items-center border-t-4 border-[#fde68a]">
-              <div className="font-semibold text-[#15577a] mb-1">
+            <div className="rounded-2xl border border-line bg-paper p-4 flex flex-col items-center">
+              <div className="font-semibold text-primary mb-1">
                 Surah Al-Duha (93:5)
               </div>
-              <div className="text-[#b6894a] italic text-center mb-1">
+              <div className="text-gold-deep italic text-center mb-1">
                 “Your Lord will give you, and you will be satisfied.”
               </div>
-              <div className="text-xs text-[#15577a]">
+              <div className="text-xs text-primary">
                 You are not abandoned; better days lie ahead.
               </div>
             </div>
-            <div className="bg-[#f5f3ea] rounded-lg shadow p-4 flex flex-col items-center border-t-4 border-[#fde68a]">
-              <div className="font-semibold text-[#15577a] mb-1">
+            <div className="rounded-2xl border border-line bg-paper p-4 flex flex-col items-center">
+              <div className="font-semibold text-primary mb-1">
                 Ayat-ul-Kursi (2:255)
               </div>
-              <div className="text-[#b6894a] italic text-center mb-1">
+              <div className="text-gold-deep italic text-center mb-1">
                 A spiritual shield from fear and negative thoughts.
               </div>
-              <div className="text-xs text-[#15577a]">
+              <div className="text-xs text-primary">
                 Emotional protection and spiritual strength.
               </div>
             </div>
-            <div className="bg-[#f5f3ea] rounded-lg shadow p-4 flex flex-col items-center border-t-4 border-[#fde68a]">
-              <div className="font-semibold text-[#15577a] mb-1">
+            <div className="rounded-2xl border border-line bg-paper p-4 flex flex-col items-center">
+              <div className="font-semibold text-primary mb-1">
                 Surah Al-Inshirah (94:6)
               </div>
-              <div className="text-[#b6894a] italic text-center mb-1">
+              <div className="text-gold-deep italic text-center mb-1">
                 “Indeed, with hardship comes ease.”
               </div>
-              <div className="text-xs text-[#15577a]">
+              <div className="text-xs text-primary">
                 Every difficulty carries the seed of ease.
               </div>
             </div>
           </div>
         </div>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Prophetic Remedies (Tibb-e-Nabawi)
         </h3>
         <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+          <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
             <span className="mr-3 text-xl sm:text-2xl">💧</span>
             <div>
-              <div className="font-semibold text-[#15577a]">Zamzam Water</div>
-              <div className="text-[#b6894a] italic">
+              <div className="font-semibold text-primary">Zamzam Water</div>
+              <div className="text-gold-deep italic">
                 Drink with intention for healing
               </div>
-              <div className="text-xs text-[#15577a]">
+              <div className="text-xs text-primary">
                 “Zamzam is for whatever it is drunk for.” – Ibn Majah
               </div>
             </div>
           </div>
-          <div className="flex items-center bg-[#f5f3ea] rounded-lg shadow p-4 border-l-4 border-[#fde68a]">
+          <div className="flex items-center rounded-2xl border border-line bg-paper p-4">
             <span className="mr-3 text-xl sm:text-2xl">🌱</span>
             <div>
-              <div className="font-semibold text-[#15577a]">
+              <div className="font-semibold text-primary">
                 Black Seed (Kalonji)
               </div>
-              <div className="text-[#b6894a] italic">
+              <div className="text-gold-deep italic">
                 Strengthens the immune system, clears mental fog
               </div>
-              <div className="text-xs text-[#15577a]">
+              <div className="text-xs text-primary">
                 “It is a cure for every disease except death.” – Bukhari
               </div>
             </div>
           </div>
         </div>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Duas for Emotional Relief & Calmness
         </h3>
         <div className="mb-4">
-          <div className="font-semibold text-[#15577a] mb-2 flex items-center">
+          <div className="font-semibold text-primary mb-2 flex items-center">
             <span className="mr-2 text-lg sm:text-xl">🧘</span> Duas to Calm the
             Heart
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-[#f5f3ea] rounded-lg shadow p-4 flex flex-col border-l-4 border-[#fde68a]">
-              <div className="font-semibold text-[#15577a]">
+            <div className="rounded-2xl border border-line bg-paper p-4 flex flex-col">
+              <div className="font-semibold text-primary">
                 Against Anxiety & Sadness
               </div>
-              <div className="text-[#b6894a] italic mb-1">
+              <div className="text-gold-deep italic mb-1">
                 “Allahumma inni a’udhu bika minal-hammi wal-huzni...”
               </div>
-              <div className="text-xs text-[#15577a]">
+              <div className="text-xs text-primary">
                 O Allah, I seek refuge in You from anxiety and grief
               </div>
             </div>
-            <div className="bg-[#f5f3ea] rounded-lg shadow p-4 flex flex-col border-l-4 border-[#fde68a]">
-              <div className="font-semibold text-[#15577a]">
+            <div className="rounded-2xl border border-line bg-paper p-4 flex flex-col">
+              <div className="font-semibold text-primary">
                 To Let Go of Burdens
               </div>
-              <div className="text-[#b6894a] italic mb-1">
+              <div className="text-gold-deep italic mb-1">
                 “La hawla wa la quwwata illa billah”
               </div>
-              <div className="text-xs text-[#15577a]">
+              <div className="text-xs text-primary">
                 There is no power or might except with Allah
               </div>
             </div>
           </div>
           {/* Decorative sparkles accent */}
-          <div className="flex justify-end mt-2">
+          <div className="hidden" aria-hidden="true">
             <svg
               width="40"
               height="20"
@@ -755,13 +755,13 @@ export const articles: Article[] = [
               fill="none"
               className="opacity-70"
             >
-              <circle cx="10" cy="10" r="2" fill="#fde68a" />
+              <circle cx="10" cy="10" r="2" fill="#c9a15d" />
               <circle cx="20" cy="5" r="1.5" fill="#b6894a" />
-              <circle cx="30" cy="14" r="1" fill="#fffbe6" />
+              <circle cx="30" cy="14" r="1" fill="#d9b676" />
             </svg>
           </div>
         </div>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Lifestyle Habits with Spiritual Benefits
         </h3>
         <ul className="list-disc pl-6 mb-4">
@@ -782,7 +782,7 @@ export const articles: Article[] = [
             prayer.
           </li>
         </ul>
-        <h3 className="text-lg sm:text-xl mt-6 mb-2 text-[#15577a] font-semibold">
+        <h3>
           Conclusion: There Is Healing in Divine Connection
         </h3>
         <p>
@@ -790,12 +790,12 @@ export const articles: Article[] = [
           dhikr, dua, Quranic reflection, and Prophetic wellness, you can
           reconnect with your inner calm.
         </p>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic text-center">
+        <blockquote>
           “And whoever puts their trust in Allah—He will suffice him.”
           <br />— Surah At-Talaq (65:3)
         </blockquote>
         {/* Decorative Islamic/Magical Touches */}
-        <div className="flex justify-center my-6">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <svg
             width="48"
             height="48"
@@ -806,7 +806,7 @@ export const articles: Article[] = [
           >
             <path
               d="M24 4a20 20 0 100 40 20 20 0 000-40zm0 36a16 16 0 110-32 16 16 0 010 32z"
-              fill="#fde68a"
+              fill="#c9a15d"
             />
             <circle cx="24" cy="24" r="6" fill="#b6894a" />
           </svg>
@@ -883,7 +883,7 @@ export const articles: Article[] = [
     ],
     contentBody: (
       <>
-        <h2 className="text-xl sm:text-2xl text-primary font-bold mb-3">
+        <h2>
           Aligning Hearts Spiritually in Nikah
         </h2>
         <p>
@@ -898,14 +898,14 @@ export const articles: Article[] = [
           perspective.
         </p>
         <div className="flex justify-center my-6">
-          <div className="relative bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl shadow-lg flex flex-col items-center w-full max-w-full sm:max-w-xl md:max-w-2xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px] px-4 py-5 sm:px-8 sm:py-6 md:px-10 md:py-7 overflow-hidden">
+          <div className="relative bg-paper border border-line rounded-3xl flex flex-col items-center w-full max-w-full sm:max-w-xl md:max-w-2xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px] px-4 py-5 sm:px-8 sm:py-6 md:px-10 md:py-7 overflow-hidden">
             {/* Decorative subtle pattern background */}
             <svg
-              className="absolute inset-0 w-full h-full opacity-10 pointer-events-none"
+              className="hidden"
               viewBox="0 0 200 60"
               fill="none"
             >
-              <circle cx="30" cy="30" r="24" stroke="#fde68a" strokeWidth="2" />
+              <circle cx="30" cy="30" r="24" stroke="#c9a15d" strokeWidth="2" />
               <rect
                 x="150"
                 y="15"
@@ -917,20 +917,20 @@ export const articles: Article[] = [
               />
               <path
                 d="M100 10 Q110 30 100 50 Q90 30 100 10Z"
-                fill="#fde68a"
+                fill="#c9a15d"
                 fillOpacity="0.12"
               />
             </svg>
             <div className="flex items-center gap-2 w-full mb-2 sm:gap-4 sm:mb-3">
-              <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#fde68a]/40 shadow-inner">
+              <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-sand">
                 <span className="text-xl sm:text-2xl">🌀</span>
               </div>
-              <h4 className="font-semibold text-[#15577a] text-lg sm:text-xl text-left">
+              <h4 className="font-display text-[1.45rem] font-semibold leading-tight text-primary text-left">
                 How Ilm-e-Adad Works
               </h4>
             </div>
-            <div className="w-full bg-[#f9fafb] border border-[#fde68a]/40 rounded-lg px-3 py-3 mt-1 mb-2 sm:px-6 sm:py-4">
-              <div className="text-base text-gray-700 text-center">
+            <div className="w-full bg-cream border border-line rounded-2xl px-3 py-3 mt-1 mb-2 sm:px-6 sm:py-4">
+              <div className="text-base text-ink text-center">
                 Name <span className="mx-1">→</span> Arabic Letters{" "}
                 <span className="mx-1">→</span> Number Values{" "}
                 <span className="mx-1">→</span> Personality & Compatibility
@@ -939,7 +939,7 @@ export const articles: Article[] = [
             </div>
             {/* Decorative sparkle */}
             <svg
-              className="absolute top-4 right-6 w-6 h-6 text-[#fde68a] opacity-60"
+              className="hidden"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -947,7 +947,7 @@ export const articles: Article[] = [
             </svg>
           </div>
         </div>
-        <h3 className="text-lg sm:text-xl mt-8 mb-3 text-[#15577a] font-semibold">
+        <h3>
           Why Compatibility Matters in Nikah
         </h3>
         <p>
@@ -961,15 +961,15 @@ export const articles: Article[] = [
           <li>Energy imbalances or dominance</li>
           <li>Recurring arguments</li>
         </ul>
-        <p className="text-xs italic text-gray-500">
+        <p className="text-xs italic text-mute">
           Note: This tool enhances understanding—it does not replace du’a,
           Istikhara, or communication.
         </p>
         <div className="flex justify-center my-6">
-          <div className="relative bg-white border border-[#b6894a] rounded-xl sm:rounded-2xl shadow-lg flex flex-col items-center w-full max-w-full sm:max-w-xl md:max-w-2xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px] px-4 py-5 sm:px-8 sm:py-6 md:px-10 md:py-7 overflow-hidden">
+          <div className="relative bg-paper border border-line rounded-3xl flex flex-col items-center w-full max-w-full sm:max-w-xl md:max-w-2xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px] px-4 py-5 sm:px-8 sm:py-6 md:px-10 md:py-7 overflow-hidden">
             {/* Decorative subtle pattern background */}
             <svg
-              className="absolute inset-0 w-full h-full opacity-10 pointer-events-none"
+              className="hidden"
               viewBox="0 0 200 60"
               fill="none"
             >
@@ -986,7 +986,7 @@ export const articles: Article[] = [
                 cx="170"
                 cy="30"
                 r="18"
-                stroke="#fde68a"
+                stroke="#c9a15d"
                 strokeWidth="1.5"
               />
               <path
@@ -996,32 +996,32 @@ export const articles: Article[] = [
               />
             </svg>
             <div className="flex items-center gap-2 w-full mb-2 sm:gap-4 sm:mb-3">
-              <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#b6894a]/20 shadow-inner">
+              <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-sand">
                 <span className="text-xl sm:text-2xl">💑</span>
               </div>
-              <h4 className="font-semibold text-[#15577a] text-lg sm:text-xl text-left">
+              <h4 className="font-display text-[1.45rem] font-semibold leading-tight text-primary text-left">
                 Nikah Compatibility Chart
               </h4>
             </div>
-            <div className="w-full bg-[#f9fafb] border border-[#b6894a]/40 rounded-lg px-3 py-3 mt-1 mb-2 sm:px-6 sm:py-4">
-              <div className="text-base text-gray-700 text-center mb-2 font-medium">
+            <div className="w-full bg-cream border border-line rounded-2xl px-3 py-3 mt-1 mb-2 sm:px-6 sm:py-4">
+              <div className="text-base text-ink text-center mb-2 font-medium">
                 Bride ↔ Groom | Name Number | Life Path | Compatibility Score
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2">
-                <span className="text-blue-500 bg-blue-50 rounded px-3 py-2 text-sm flex items-center gap-2 justify-center">
+                <span className="text-ink bg-sand rounded-full px-3 py-2 text-sm flex items-center gap-2 justify-center">
                   🔵 <span>Strong</span>
                 </span>
-                <span className="text-yellow-600 bg-yellow-50 rounded px-3 py-2 text-sm flex items-center gap-2 justify-center">
+                <span className="text-ink bg-sand rounded-full px-3 py-2 text-sm flex items-center gap-2 justify-center">
                   🟡 <span>Neutral</span>
                 </span>
-                <span className="text-red-500 bg-red-50 rounded px-3 py-2 text-sm flex items-center gap-2 justify-center">
+                <span className="text-ink bg-sand rounded-full px-3 py-2 text-sm flex items-center gap-2 justify-center">
                   🔴 <span>Challenging</span>
                 </span>
               </div>
             </div>
             {/* Decorative sparkle */}
             <svg
-              className="absolute top-4 right-6 w-6 h-6 text-[#fde68a] opacity-60"
+              className="hidden"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -1029,7 +1029,7 @@ export const articles: Article[] = [
             </svg>
           </div>
         </div>
-        <h3 className="text-lg sm:text-xl mt-8 mb-3 text-[#15577a] font-semibold">
+        <h3>
           How Ilm-e-Adad Determines Compatibility
         </h3>
         <ol className="list-decimal ml-6 my-2">
@@ -1046,7 +1046,7 @@ export const articles: Article[] = [
             reveals energy flow, harmony, and potential conflict areas.
           </li>
         </ol>
-        <h3 className="text-lg sm:text-xl mt-8 mb-3 text-[#15577a] font-semibold">
+        <h3>
           Benefits of Using Ilm-e-Adad Before Marriage
         </h3>
         <ul className="list-disc ml-6 my-2">
@@ -1056,19 +1056,19 @@ export const articles: Article[] = [
           <li>Supports personal and relational growth</li>
           <li>Encourages dua, reflection, and awareness</li>
         </ul>
-        <p className="text-xs italic text-gray-500">
+        <p className="text-xs italic text-mute">
           Reminder: It is a guide, not a replacement for Islamic decision-making
           tools like Istikhara or Shura.
         </p>
         <div className="flex justify-center my-6">
-          <div className="relative bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl shadow-lg flex flex-col items-center w-full max-w-full sm:max-w-xl md:max-w-2xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px] px-4 py-5 sm:px-8 sm:py-6 md:px-10 md:py-7 overflow-hidden">
+          <div className="relative bg-paper border border-line rounded-3xl flex flex-col items-center w-full max-w-full sm:max-w-xl md:max-w-2xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px] px-4 py-5 sm:px-8 sm:py-6 md:px-10 md:py-7 overflow-hidden">
             {/* Decorative subtle pattern background */}
             <svg
-              className="absolute inset-0 w-full h-full opacity-10 pointer-events-none"
+              className="hidden"
               viewBox="0 0 200 60"
               fill="none"
             >
-              <circle cx="30" cy="30" r="24" stroke="#fde68a" strokeWidth="2" />
+              <circle cx="30" cy="30" r="24" stroke="#c9a15d" strokeWidth="2" />
               <circle
                 cx="170"
                 cy="30"
@@ -1078,20 +1078,20 @@ export const articles: Article[] = [
               />
               <path
                 d="M100 10 Q110 30 100 50 Q90 30 100 10Z"
-                fill="#fde68a"
+                fill="#c9a15d"
                 fillOpacity="0.15"
               />
             </svg>
             <div className="flex items-center gap-2 w-full mb-2 sm:gap-4 sm:mb-3">
-              <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#fde68a]/40 shadow-inner">
+              <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-sand">
                 <span className="text-xl sm:text-2xl">🧘</span>
               </div>
-              <h4 className="font-semibold text-[#15577a] text-lg sm:text-xl text-left">
+              <h4 className="font-display text-[1.45rem] font-semibold leading-tight text-primary text-left">
                 Top 3 Duas for Marital Harmony
               </h4>
             </div>
-            <div className="w-full bg-[#f9fafb] border border-[#fde68a]/40 rounded-lg px-3 py-3 mt-1 mb-2 sm:px-6 sm:py-4">
-              <ul className="text-base text-gray-700 list-disc ml-6 text-left space-y-3">
+            <div className="w-full bg-cream border border-line rounded-2xl px-3 py-3 mt-1 mb-2 sm:px-6 sm:py-4">
+              <ul className="text-base text-ink list-disc ml-6 text-left space-y-3">
                 <li>
                   <b>
                     "Rabbana hab lana min azwajina wa dhurriyyatina qurrata
@@ -1116,7 +1116,7 @@ export const articles: Article[] = [
             </div>
             {/* Decorative sparkle */}
             <svg
-              className="absolute top-4 right-6 w-6 h-6 text-[#fde68a] opacity-60"
+              className="hidden"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -1124,13 +1124,13 @@ export const articles: Article[] = [
             </svg>
           </div>
         </div>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic text-center">
+        <blockquote>
           “And He created for you from yourselves mates that you may find
           tranquility in them.”
           <br />— Surah Ar-Rum (30:21)
         </blockquote>
         {/* Decorative Islamic/Magical Touches */}
-        <div className="flex justify-center my-6">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <svg
             width="48"
             height="48"
@@ -1141,7 +1141,7 @@ export const articles: Article[] = [
           >
             <path
               d="M24 4a20 20 0 100 40 20 20 0 000-40zm0 36a16 16 0 110-32 16 16 0 010 32z"
-              fill="#fde68a"
+              fill="#c9a15d"
             />
             <circle cx="24" cy="24" r="6" fill="#b6894a" />
           </svg>
@@ -1223,7 +1223,7 @@ export const articles: Article[] = [
     ],
     contentBody: (
       <>
-        <h2 className="text-xl sm:text-2xl text-primary font-bold mb-3">
+        <h2>
           7 Signs of a Spiritually Healthy Mind in Islam
         </h2>
         <p className="mb-3">
@@ -1233,17 +1233,17 @@ export const articles: Article[] = [
           emotional clarity, and the ability to face trials with faith,
           gratitude, and reflection.
         </p>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic text-center">
+        <blockquote>
           “The Day when neither wealth nor children will benefit [anyone], but
           only one who comes to Allah with a sound heart (qalb salim).”
           <br />— Surah Ash-Shu’ara 26:88–89
         </blockquote>
         {/* Infographic Card: Signs of a Spiritually Sound Mind */}
         <div className="flex justify-center my-8">
-          <div className="relative bg-white border border-[#15577a] rounded-xl sm:rounded-2xl shadow-lg flex flex-col items-center w-full max-w-full sm:max-w-xl md:max-w-2xl min-h-[160px] sm:min-h-[180px] md:min-h-[220px] px-4 py-5 sm:px-8 sm:py-6 md:px-10 md:py-7 overflow-hidden">
+          <div className="relative bg-paper border border-line rounded-3xl flex flex-col items-center w-full max-w-full sm:max-w-xl md:max-w-2xl min-h-[160px] sm:min-h-[180px] md:min-h-[220px] px-4 py-5 sm:px-8 sm:py-6 md:px-10 md:py-7 overflow-hidden">
             {/* Decorative subtle background pattern */}
             <svg
-              className="absolute inset-0 w-full h-full opacity-10 pointer-events-none"
+              className="hidden"
               viewBox="0 0 200 80"
               fill="none"
             >
@@ -1258,7 +1258,7 @@ export const articles: Article[] = [
                 cx="40"
                 cy="40"
                 r="12"
-                stroke="#fde68a"
+                stroke="#c9a15d"
                 strokeWidth="1.5"
               />
               <circle
@@ -1271,13 +1271,13 @@ export const articles: Article[] = [
             </svg>
             <div className="flex flex-col items-center w-full z-10">
               <div className="flex flex-col items-center mb-2">
-                <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-[#fde68a]/40 to-[#b6894a]/10 shadow-inner mb-2">
+                <div className="flex items-center justify-center w-16 h-16 rounded-full bg-sand mb-2">
                   <span className="text-3xl">🫀</span>
                 </div>
-                <div className="font-bold text-[#15577a] text-lg sm:text-xl mb-1">
+                <div className="font-bold text-primary text-lg sm:text-xl mb-1">
                   Qalb Salim (Sound Heart)
                 </div>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-mute">
                   Center of spiritual health
                 </span>
               </div>
@@ -1287,7 +1287,7 @@ export const articles: Article[] = [
                   <span className="text-sm text-center">
                     Tawakkul
                     <br />
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-mute">
                       Trust in Allah
                     </span>
                   </span>
@@ -1297,7 +1297,7 @@ export const articles: Article[] = [
                   <span className="text-sm text-center">
                     Daily Dhikr
                     <br />
-                    <span className="text-xs text-gray-500">Remembrance</span>
+                    <span className="text-xs text-mute">Remembrance</span>
                   </span>
                 </div>
                 <div className="flex flex-col items-center">
@@ -1305,7 +1305,7 @@ export const articles: Article[] = [
                   <span className="text-sm text-center">
                     Forgiveness
                     <br />
-                    <span className="text-xs text-gray-500">Letting Go</span>
+                    <span className="text-xs text-mute">Letting Go</span>
                   </span>
                 </div>
                 <div className="flex flex-col items-center">
@@ -1313,7 +1313,7 @@ export const articles: Article[] = [
                   <span className="text-sm text-center">
                     Gratitude
                     <br />
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-mute">
                       Thanks in Difficulty
                     </span>
                   </span>
@@ -1323,7 +1323,7 @@ export const articles: Article[] = [
                   <span className="text-sm text-center">
                     Self-Reflection
                     <br />
-                    <span className="text-xs text-gray-500">Muhasaba</span>
+                    <span className="text-xs text-mute">Muhasaba</span>
                   </span>
                 </div>
                 <div className="flex flex-col items-center">
@@ -1331,7 +1331,7 @@ export const articles: Article[] = [
                   <span className="text-sm text-center">
                     Avoid Gossip
                     <br />
-                    <span className="text-xs text-gray-500">Positive Mind</span>
+                    <span className="text-xs text-mute">Positive Mind</span>
                   </span>
                 </div>
                 <div className="flex flex-col items-center">
@@ -1339,7 +1339,7 @@ export const articles: Article[] = [
                   <span className="text-sm text-center">
                     Emotion by Revelation
                     <br />
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-mute">
                       Guided by Quran
                     </span>
                   </span>
@@ -1348,7 +1348,7 @@ export const articles: Article[] = [
             </div>
             {/* Decorative sparkle */}
             <svg
-              className="absolute top-3 right-6 w-6 h-6 text-[#fde68a] opacity-60"
+              className="hidden"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -1356,7 +1356,7 @@ export const articles: Article[] = [
             </svg>
           </div>
         </div>
-        <h3 className="text-lg sm:text-xl font-semibold text-[#15577a] mt-8 mb-3">
+        <h3>
           7 Clear Signs of a Spiritually Sound Mind
         </h3>
         <ol className="list-decimal ml-6 my-2 space-y-2">
@@ -1374,7 +1374,7 @@ export const articles: Article[] = [
             You forgive as a path to inner freedom, reflecting prophetic
             character.
             <br />
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-mute">
               “The strong person is not the one who overcomes others by
               strength, but the one who controls himself when angry.” — Sahih
               al-Bukhari
@@ -1397,7 +1397,7 @@ export const articles: Article[] = [
             and joy with Quranic teachings and prophetic manners.
           </li>
         </ol>
-        <h3 className="text-lg sm:text-xl font-semibold text-[#15577a] mt-8 mb-3">
+        <h3>
           How to Strengthen a Spiritually Healthy Mind
         </h3>
         <ul className="list-disc ml-6 my-2 space-y-2">
@@ -1407,10 +1407,10 @@ export const articles: Article[] = [
           </li>
           <li>
             <b>📖 Recite Calming Quranic Verses:</b> <br />
-            <span className="text-[#15577a]">Surah Ar-Ra’d 13:28:</span> “In the
+            <span className="text-primary">Surah Ar-Ra’d 13:28:</span> “In the
             remembrance of Allah do hearts find rest.”
             <br />
-            <span className="text-[#15577a]">Surah Al-Inshirah 94:6:</span>{" "}
+            <span className="text-primary">Surah Al-Inshirah 94:6:</span>{" "}
             “With hardship comes ease.”
           </li>
           <li>
@@ -1427,7 +1427,7 @@ export const articles: Article[] = [
             Sunnah lifestyle.
           </li>
         </ul>
-        <h3 className="text-lg sm:text-xl font-semibold text-[#15577a] mt-8 mb-3">
+        <h3>
           Why Prioritizing Spiritual Health Matters
         </h3>
         <p>
@@ -1440,11 +1440,11 @@ export const articles: Article[] = [
           <li>Losing motivation for ibadah</li>
           <li>Constantly worrying about the future</li>
         </ul>
-        <div className="text-sm text-[#15577a] font-medium mb-4">
+        <div className="text-sm text-primary font-medium mb-4">
           Cure: Reconnect with Allah through daily spiritual practices,
           intention (niyyah), and dhikr.
         </div>
-        <h3 className="text-lg sm:text-xl font-semibold text-[#15577a] mt-8 mb-3">
+        <h3>
           Faith Is the Foundation of Mental Strength
         </h3>
         <p>
@@ -1454,14 +1454,14 @@ export const articles: Article[] = [
           At Najoomi, we help guide your journey toward mental and spiritual
           alignment—so your heart finds peace in the remembrance of Allah ﷻ.
         </p>
-        <blockquote className="border-l-4 border-[#fde68a] pl-4 my-4 text-[#b6894a] italic text-center">
+        <blockquote>
           “Indeed, those who believe and whose hearts find comfort in the
           remembrance of Allah—surely in the remembrance of Allah do hearts find
           peace.”
           <br />— Surah Ar-Ra’d 13:28
         </blockquote>
         {/* Decorative Islamic/Magical Touch */}
-        <div className="flex justify-center my-6">
+        <div className="mx-auto my-10 h-px w-24 bg-gold-light [&>*]:hidden" aria-hidden="true">
           <svg
             width="48"
             height="48"
@@ -1472,7 +1472,7 @@ export const articles: Article[] = [
           >
             <path
               d="M24 4a20 20 0 100 40 20 20 0 000-40zm0 36a16 16 0 110-32 16 16 0 010 32z"
-              fill="#fde68a"
+              fill="#c9a15d"
             />
             <circle cx="24" cy="24" r="6" fill="#b6894a" />
           </svg>

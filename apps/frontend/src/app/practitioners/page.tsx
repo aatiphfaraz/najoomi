@@ -1,37 +1,73 @@
 import React from "react";
-import { FaStar, FaUserMd } from "react-icons/fa";
 import Link from "next/link";
+import PageHero from "../components/ui/PageHero";
+
+const iconProps = {
+  width: 30,
+  height: 30,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const GROUPS = [
+  {
+    href: "/practitioners/najoomis",
+    eyebrow: "Spiritual guides",
+    title: "Najumis",
+    text: "Our expert Najumis specialize in spiritual guidance, dream interpretation, ruqyah, istikhara, and holistic Islamic support rooted in Quran and Sunnah",
+    cta: "Explore Najumis →",
+    // Eight-point star, the same motif as the site's star lattice.
+    icon: (
+      <svg {...iconProps}>
+        <rect x="4.75" y="4.75" width="14.5" height="14.5" />
+        <rect x="4.75" y="4.75" width="14.5" height="14.5" transform="rotate(45 12 12)" />
+      </svg>
+    ),
+  },
+  {
+    href: "/practitioners/therapists",
+    eyebrow: "Faith-based counselling",
+    title: "Therapists",
+    text: "Our licensed therapists offer confidential, faith-aligned counseling for emotional, mental, and relational well-being, blending expertise with compassion",
+    cta: "Explore Therapists →",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+      </svg>
+    ),
+  },
+];
 
 export default function PractitionersPage() {
   return (
-
-    <section className="relative max-w-6xl w-full mx-auto pt-12 z-10 flex flex-col items-center">
-      <h1 className="text-4xl md:text-5xl font-extrabold text-center text-primary mb-12 tracking-tight drop-shadow-lg">
-        Meet Our Practitioners
-      </h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
-        {/* Najumis Card */}
-        <Link href="/practitioners/najoomis" className="group bg-white/95 rounded-2xl shadow-2xl border-brand-gold p-10 flex flex-col items-center hover:scale-105 transition-transform duration-200 animate-fade-in relative" style={{ boxShadow: '0 8px 32px 0 rgba(34, 40, 80, 0.10)' }}>
-          <span className="bg-[#fff7e0] rounded-full p-6 flex items-center justify-center mb-6 shadow-inner">
-            <FaStar className="text-4xl text-brand-gold group-hover:text-primary transition-colors" />
-          </span>
-          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2 text-center">Najumis</h2>
-          <p className="text-gray-700 text-center mb-2">Our expert Najumis specialize in spiritual guidance, dream interpretation, ruqyah, istikhara, and holistic Islamic support rooted in Quran and Sunnah</p>
-          <span className="mt-4 text-brand-gold font-semibold group-hover:underline group-hover:underline-offset-4 transition-all">Explore Najumis →</span>
-        </Link>
-        {/* Therapists Card */}
-        <Link href="/practitioners/therapists" className="group bg-white/95 rounded-2xl shadow-2xl  border-[#15577a] p-10 flex flex-col items-center hover:scale-105 transition-transform duration-200 animate-fade-in relative" style={{ boxShadow: '0 8px 32px 0 rgba(34, 40, 80, 0.10)' }}>
-          <span className="bg-[#e0e7ff] rounded-full p-6 flex items-center justify-center mb-6 shadow-inner">
-            <FaUserMd className="text-4xl text-primary group-hover:text-brand-gold transition-colors" />
-          </span>
-          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2 text-center">Therapists</h2>
-          <p className="text-gray-700 text-center mb-2">Our licensed therapists offer confidential, faith-aligned counseling for emotional, mental, and relational well-being, blending expertise with compassion</p>
-          <span className="mt-4 text-primary font-semibold group-hover:underline group-hover:underline-offset-4 transition-all">Explore Therapists →</span>
-        </Link>
-      </div>
-
-    </section>
-
-
+    <>
+      <PageHero title="Meet Our Practitioners" />
+      <section className="container-x py-12 md:py-20">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-[22px]">
+          {GROUPS.map((g) => (
+            <Link
+              key={g.href}
+              href={g.href}
+              className="card card-hover group flex h-full flex-col p-7 sm:p-10 lg:p-14"
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold-light text-gold">
+                {g.icon}
+              </span>
+              <span className="eyebrow mt-8">{g.eyebrow}</span>
+              <h2 className="mt-3 text-[2.4rem] font-medium leading-none text-primary md:text-[3rem]">{g.title}</h2>
+              <p className="lead mt-4 max-w-[460px]">{g.text}</p>
+              <span className="mt-auto block pt-9">
+                <span className="link-underline group-hover:text-gold-deep">{g.cta}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

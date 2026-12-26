@@ -30,7 +30,7 @@ export default function PageHero({ eyebrow, title, lead, crumbs, children, align
         style={{ background: "radial-gradient(closest-side, #1c6c95, rgba(21,87,122,0))" }}
       />
       <span aria-hidden="true" className="sparkle absolute right-[12%] top-10 text-gold-bright text-lg">✦</span>
-      <span aria-hidden="true" className="sparkle absolute right-[26%] bottom-10 text-gold-bright text-xs" style={{ animationDelay: "1.5s" }}>✧</span>
+      <span aria-hidden="true" className="sparkle absolute right-[26%] bottom-10 hidden text-gold-bright text-xs sm:block" style={{ animationDelay: "1.5s" }}>✧</span>
       <div className={`container-x relative py-12 md:py-20 ${centered ? "text-center flex flex-col items-center" : ""}`}>
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-5 text-[13px] text-[#9fb6c3]">

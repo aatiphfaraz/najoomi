@@ -93,6 +93,7 @@ export default async function Page({ params }: Params) {
                 faqs={article.faqs}
                 date={displayDate}
                 isoDate={isoDate}
+                eyebrow={(article.category || "").split(",")[0].trim() || undefined}
             >
                 <RelatedLinks heading="Keep Reading" links={otherArticles} />
                 <RelatedLinks heading="Get Personal Guidance" links={services} />

@@ -96,6 +96,8 @@ export default async function ServiceDetailPage({ params }: Params) {
                 }
                 faqs={service.faqs}
                 backHref="/services"
+                eyebrow={service.category}
+                cta={{ href: "/practitioners", label: "Book a Consultation" }}
             >
                 <RelatedLinks heading="Explore Other Services" links={otherServices} />
                 <RelatedLinks heading="Read More From Najoomi" links={relatedArticles} />
