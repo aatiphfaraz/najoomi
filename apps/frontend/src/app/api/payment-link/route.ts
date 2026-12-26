@@ -2,6 +2,7 @@ import { Booking } from "@/app/lib/booking";
 import { notifyBookingFailure } from "@/app/lib/founder-notify";
 import { getMongoDb } from "@/app/lib/mongo";
 import { getPractitioner } from "@/app/lib/practitioner";
+import { sessionTotal } from "@/app/constants/pricing";
 import { CFEnvironment, Cashfree } from 'cashfree-pg';
 import { NextRequest, NextResponse } from "next/server";
 
@@ -23,7 +24,6 @@ export async function POST(
       name,
       email,
       phone,
-      amount,
       practitioner_id,
       date,
       slot,
@@ -32,24 +32,29 @@ export async function POST(
       !name ||
       !email ||
       !phone ||
-      !amount ||
       !practitioner_id ||
       !date ||
       !slot
     ) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
-    // The practitioner's email is read from the database by id. It is not accepted from the browser,
-    // and it is no longer included in the public practitioner list.
+    // The practitioner's email and the amount to charge are read from the database by id.
+    // Neither is accepted from the browser: a visitor could otherwise choose their own price.
     let practitioner_email = "";
+    let amount = NaN;
     try {
       const practitioner = await getPractitioner(String(practitioner_id));
       practitioner_email = typeof practitioner?.email === "string" ? practitioner.email.trim() : "";
+      if (practitioner) amount = sessionTotal(practitioner as { price?: unknown; discountPrice?: unknown });
     } catch {
       // An id that is not a valid ObjectId ends up here.
     }
     if (!practitioner_email) {
       return NextResponse.json({ error: "Practitioner not found" }, { status: 400 });
+    }
+    if (!Number.isFinite(amount) || amount <= 0) {
+      console.error("Payment API error: practitioner has no usable price", practitioner_id);
+      return NextResponse.json({ error: "This practitioner cannot be booked right now." }, { status: 400 });
     }
     const db = await getMongoDb();
     const bookings = db.collection(COLLECTION_NAME);
@@ -60,7 +65,6 @@ export async function POST(
       name,
       email,
       phone,
-      amount,
       practitioner_id,
       date,
       slot,
