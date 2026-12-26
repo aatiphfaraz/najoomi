@@ -1,6 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
-import PhoneLink from "./PhoneLink";
+import PhoneLink, { queryMessage } from "./PhoneLink";
 
 type ChatQuery = {
   id: string;
@@ -84,7 +84,7 @@ const QueriesTable: React.FC = () => {
                   <tr key={q.id} className="align-top hover:bg-sand/60">
                     <td className="whitespace-nowrap border border-line px-4 py-2 text-mute">{formatWhen(q.createdAt)}</td>
                     <td className="whitespace-nowrap border border-line px-4 py-2">
-                      <PhoneLink phone={q.phone} />
+                      <PhoneLink phone={q.phone} message={queryMessage(q.query)} />
                     </td>
                     <td className="min-w-[260px] whitespace-pre-wrap break-words border border-line px-4 py-2">{q.query}</td>
                     <td className="border border-line px-4 py-2 text-mute">{pagePath(q.pageUrl)}</td>
