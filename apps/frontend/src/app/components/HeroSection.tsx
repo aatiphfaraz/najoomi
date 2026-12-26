@@ -70,7 +70,7 @@ export default function HeroSection() {
               <br />
               ek <em className="text-gold-bright">roohani</em>
               <br />
-              jawaab.
+              jawaab
             </h1>
             <p className="mt-5 max-w-[470px] text-[1.02rem] leading-relaxed text-[#b9cbd6] sm:text-[1.1rem]">
               Ilm-e-Ramal, Istikhara, khwab ki tabeer aur Islamic counselling. Bharosemand practitioners se, private mein.

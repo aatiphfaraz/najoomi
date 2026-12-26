@@ -98,7 +98,7 @@ export default function AboutPage() {
           <div className="star-pattern" aria-hidden="true" />
           <div className="relative mx-auto max-w-2xl">
             <p className="eyebrow eyebrow-on-dark !tracking-[0.2em]">
-              At our core, Najoomi is more than a platform.
+              At our core, Najoomi is more than a platform
             </p>
             <p className="mt-6 font-display text-[1.7rem] italic leading-[1.35] text-white md:text-[2.3rem]">
               It’s a movement back to the heart of Islam.<br />

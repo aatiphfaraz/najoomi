@@ -25,7 +25,7 @@ export default function NotFound() {
         <div className="container-x relative flex flex-col items-center py-20 text-center md:py-32">
           <div className="eyebrow eyebrow-on-dark mb-5">Error 404</div>
           <h1 className="h-display max-w-3xl text-[2.6rem] text-white sm:text-5xl md:text-6xl">
-            This page could <em className="text-gold-bright">not be found.</em>
+            This page could <em className="text-gold-bright">not be found</em>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#b9cbd6] md:text-lg">
             The page you are looking for may have moved or no longer exists.
