@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import GuideAvatars from "../components/GuideAvatars";
 import PageHero from "../components/ui/PageHero";
 
 const iconProps = {
@@ -17,6 +18,8 @@ const iconProps = {
 const GROUPS = [
   {
     href: "/practitioners/therapists",
+    type: "therapist" as const,
+    noun: "therapists",
     eyebrow: "Faith-based counselling",
     title: "Therapists",
     text: "Our licensed therapists offer confidential, faith-aligned counseling for emotional, mental, and relational well-being, blending expertise with compassion",
@@ -29,6 +32,8 @@ const GROUPS = [
   },
   {
     href: "/practitioners/najoomis",
+    type: "najoomi" as const,
+    noun: "Najumis",
     eyebrow: "Spiritual guides",
     title: "Najumis",
     text: "Our expert Najumis specialize in spiritual guidance, dream interpretation, ruqyah, istikhara, and holistic Islamic support rooted in Quran and Sunnah",
@@ -63,6 +68,7 @@ export default function PractitionersPage() {
               <h2 className="mt-3.5 text-[1.6rem] font-medium leading-none text-primary sm:mt-2.5 sm:text-[2.1rem] md:text-[2.5rem]">{g.title}</h2>
               <span className="mt-1.5 block text-[0.8rem] font-semibold leading-snug text-gold-deep sm:hidden">{g.eyebrow}</span>
               <p className="lead mt-3 hidden max-w-[460px] sm:block">{g.text}</p>
+              <GuideAvatars type={g.type} noun={g.noun} />
               <span className="mt-auto block pt-4 sm:pt-6">
                 <span className="link-underline text-sm group-hover:text-gold-deep sm:text-base">
                   <span className="sm:hidden">Explore →</span>
