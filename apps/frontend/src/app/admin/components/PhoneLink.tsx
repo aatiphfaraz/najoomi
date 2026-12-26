@@ -15,21 +15,22 @@ export function whatsappLink(phone: string | undefined | null, message?: string)
 }
 
 const GREETING = "Assalamu alaikum";
-const SENDER = "this is the Najoomi team";
+// Roman Urdu / Hinglish, the way the team writes to customers on WhatsApp.
+const SENDER = "Najoomi ki team se baat ho rahi hai";
 
 /** Opening message for replying to a question sent through the chat popover: the greeting, then their question quoted back. */
 export function queryMessage(question: string | undefined | null) {
   const text = String(question ?? "").replace(/\s+/g, " ").trim();
-  if (!text) return `${GREETING}, ${SENDER}. Thank you for your message.\n\n`;
+  if (!text) return `${GREETING}, ${SENDER}. Aapke message ka shukriya.\n\n`;
   const quoted = text.length > 300 ? `${text.slice(0, 297)}...` : text;
-  return `${GREETING}, ${SENDER}. You asked us:\n"${quoted}"\n\n`;
+  return `${GREETING}, ${SENDER}. Aapne humse yeh sawaal poocha tha:\n"${quoted}"\n\n`;
 }
 
 /** Opening message for contacting someone about their booking. */
 export function bookingMessage(booking: { name?: string | null; date?: string | null; slot?: string | null }) {
   const name = String(booking.name ?? "").trim();
   const when = [booking.date, booking.slot].map((part) => String(part ?? "").trim()).filter(Boolean).join(", ");
-  return `${GREETING}${name ? ` ${name}` : ""}, ${SENDER}, writing about your booking${when ? ` for ${when}` : ""}.\n\n`;
+  return `${GREETING}${name ? ` ${name}` : ""}, ${SENDER}. Aapki booking${when ? ` (${when})` : ""} ke silsile mein rabta kar rahe hain.\n\n`;
 }
 
 /**
