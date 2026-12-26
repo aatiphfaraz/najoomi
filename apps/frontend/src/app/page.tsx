@@ -5,7 +5,6 @@ import MissionSection from "./components/MissionSection";
 import PractitionersSection from "./components/PractitionersSection";
 import TherapistsSection from "./components/TherapistsSection";
 import TestimonialsSection from "./components/TestimonialsSection";
-import HowItWorks from "./components/HowItWorks";
 import ResourcesTeaser from "./components/ResourcesTeaser";
 import FAQAccordion from "./components/FAQAccordion";
 import { HOME_FAQS } from "./constants/homeFaqs";
@@ -16,22 +15,20 @@ export default function HomePage() {
     <main className="relative flex flex-col items-stretch">
       <HeroSection />
       <ServicesSection />
-      <PractitionersSection />
       <TherapistsSection />
-      <HowItWorks />
+      <PractitionersSection />
       <MissionSection />
       <TestimonialsSection />
 
-      <section className="container-x section-y grid gap-8 lg:grid-cols-[400px_1fr] lg:gap-[90px]">
+      <section className="container-x section-y grid gap-6 lg:grid-cols-[320px_1fr] lg:gap-16">
         <div>
-          <div className="eyebrow mb-3">Good to know</div>
           <h2 className="h-section">Frequently Asked Questions</h2>
-          <p className="lead mt-3">Can&apos;t find what you&apos;re looking for? We&apos;re happy to help.</p>
-          <Link href="/contact" className="link-underline mt-7 inline-block">
+          <p className="lead mt-2">Can&apos;t find what you&apos;re looking for? We&apos;re happy to help.</p>
+          <Link href="/contact" className="link-underline mt-5 inline-block">
             Contact us →
           </Link>
         </div>
-        <FAQAccordion faqs={HOME_FAQS} showHeading={false} defaultOpen={0} />
+        <FAQAccordion faqs={HOME_FAQS} showHeading={false} />
       </section>
 
       <div className="border-t border-line">

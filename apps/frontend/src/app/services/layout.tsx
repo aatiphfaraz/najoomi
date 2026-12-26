@@ -24,7 +24,7 @@ export default function ServicesLayout({ children }: { children: React.ReactNode
     return (
         <main className="relative">
             {children}
-            <div className="container-x pb-16 md:pb-24">
+            <div className="container-x pb-10 md:pb-14">
                 <UpsellBanner />
             </div>
         </main>

@@ -10,17 +10,17 @@ export interface RelatedLink {
 export default function RelatedLinks({ heading, links }: { heading: string; links: RelatedLink[] }) {
   if (links.length === 0) return null;
   return (
-    <section className="mt-14 border-t border-line-strong pt-10 md:mt-20 md:pt-14">
-      <h2 className="h-section mb-6 !text-[clamp(1.9rem,3.4vw,2.6rem)] md:mb-8">{heading}</h2>
-      <ul className="grid gap-4 sm:grid-cols-2 md:gap-[22px] lg:grid-cols-3">
+    <section className="mt-9 border-t border-line-strong pt-7 md:mt-11 md:pt-9">
+      <h2 className="h-section mb-4 !text-[clamp(1.5rem,2.2vw,1.85rem)] md:mb-5">{heading}</h2>
+      <ul className="grid gap-2.5 sm:grid-cols-2 md:gap-3 lg:grid-cols-3">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="card card-hover group flex h-full flex-col p-5 sm:p-6">
-              <span className="block font-display text-[1.35rem] font-semibold leading-[1.22] text-primary transition-colors group-hover:text-gold-deep sm:text-[1.45rem]">
+            <Link href={link.href} className="card card-hover group flex h-full flex-col !rounded-2xl px-4 py-3.5">
+              <span className="line-clamp-2 font-display text-[1.15rem] font-semibold leading-[1.2] text-primary transition-colors group-hover:text-gold-deep">
                 {link.title}
               </span>
               {link.description && (
-                <span className="mt-2 block text-[0.9rem] leading-relaxed text-mute line-clamp-2">{link.description}</span>
+                <span className="mt-1 line-clamp-1 text-[0.82rem] leading-snug text-mute">{link.description}</span>
               )}
             </Link>
           </li>

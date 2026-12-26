@@ -23,7 +23,7 @@ function getAuthUrl() {
 
 export default function GoogleOAuthPage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] bg-cream px-4 py-16">
+    <div className="under-nav flex flex-col items-center justify-center min-h-[70vh] bg-cream px-4 pb-16">
       <div className="card p-8 md:p-10 max-w-lg w-full flex flex-col items-center">
         <div className="mb-4 font-display text-3xl font-semibold text-primary text-center flex items-center gap-2">
           Google Calendar OAuth

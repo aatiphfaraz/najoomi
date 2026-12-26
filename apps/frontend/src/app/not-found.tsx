@@ -15,7 +15,7 @@ const LINKS = [
 export default function NotFound() {
   return (
     <main>
-      <section className="night overflow-hidden">
+      <section className="night under-nav overflow-hidden">
         <div className="star-pattern" aria-hidden="true" />
         <div
           aria-hidden="true"

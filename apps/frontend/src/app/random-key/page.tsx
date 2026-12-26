@@ -53,7 +53,7 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-cream relative">
+    <div className="under-nav min-h-screen bg-cream relative">
       <div className="max-w-6xl mx-auto py-10 px-4">
         <h1 className="text-4xl font-semibold text-center mb-8 text-primary flex items-center justify-center gap-2 relative">
           Admin Dashboard

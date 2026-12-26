@@ -154,7 +154,7 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-      <div className="container-x pb-16 md:pb-24">
+      <div className="container-x pb-10 md:pb-14">
         <UpsellBanner primaryCtaHref="/practitioners" secondaryCtaHref="/services" />
       </div>
     </div>

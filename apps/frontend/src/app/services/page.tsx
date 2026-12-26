@@ -1,6 +1,7 @@
 import ServiceCard from "../components/ServiceCard";
 import PageHero from "../components/ui/PageHero";
-import { allServices, serviceInfo } from "../constants/services";
+import { serviceInfo } from "../constants/services";
+import { orderedServices } from "../constants/serviceOrder";
 import { JsonLd, absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
 
 const STEPS = [
@@ -55,8 +56,8 @@ export default function ServicesPage() {
       />
 
       <section className="container-x pt-10 md:pt-16" aria-label="All services">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-[22px]">
-          {allServices.map((service) => (
+        <div className="grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+          {orderedServices.map((service) => (
             <ServiceCard key={service.title} icon={service.icon} title={service.title} description={service.description} subTitle={service.subTitle} href={service.href} />
           ))}
         </div>

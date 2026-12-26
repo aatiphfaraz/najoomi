@@ -33,7 +33,7 @@ export function PriceTag({ price, discountPrice }: { price?: string; discountPri
   if (!price && !discountPrice) return null;
   return (
     <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
-      <span className="font-display text-[1.45rem] font-semibold leading-none text-primary">₹{discountPrice || price}</span>
+      <span className="font-display text-[1.3rem] font-semibold leading-none text-primary">₹{discountPrice || price}</span>
       {discountPrice && price && <span className="text-xs text-mute line-through">₹{price}</span>}
     </span>
   );
@@ -60,25 +60,25 @@ const PractitionerCard: React.FC<PractitionerCardProps> = ({
           <span aria-hidden="true" className="text-gold-bright">✦</span> Featured
         </span>
       )}
-      <span className="mx-auto block h-[124px] w-[124px] rounded-full border border-gold-light p-[5px]">
+      <span className="mx-auto block h-[92px] w-[92px] rounded-full border border-gold-light p-1">
         <Image src={image} width={228} height={228} alt={name} className="h-full w-full rounded-full object-cover" />
       </span>
-      <span className="mt-4 block font-display text-[1.7rem] font-semibold leading-tight text-primary">{name}</span>
-      <span className="mt-1 block text-sm font-semibold text-gold-deep">
+      <span className="mt-3 block font-display text-[1.45rem] font-semibold leading-tight text-primary">{name}</span>
+      <span className="mt-0.5 block text-[13px] font-semibold text-gold-deep">
         {title}
         {experience ? ` · ${experience}+ years` : ""}
       </span>
-      <span className="mt-2 flex justify-center">
+      <span className="mt-1.5 flex justify-center">
         <Stars rating={rating} />
       </span>
-      <span className="mb-5 mt-4 flex min-h-[60px] flex-wrap content-start justify-center gap-1.5">
-        {(specialties || []).slice(0, 4).map((s) => (
+      <span className="mb-4 mt-3 flex min-h-[56px] flex-wrap content-start justify-center gap-1.5">
+        {(specialties || []).slice(0, 3).map((s) => (
           <span key={s} className="chip">
             {s}
           </span>
         ))}
       </span>
-      <span className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
+      <span className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3.5">
         <PriceTag price={price} discountPrice={discountPrice} />
         <span className="ml-auto whitespace-nowrap text-[13px] font-bold text-primary transition-colors group-hover:text-gold-deep">
           {isComingSoon ? "Coming soon" : "Book a session →"}
@@ -86,7 +86,7 @@ const PractitionerCard: React.FC<PractitionerCardProps> = ({
       </span>
     </>
   );
-  const className = "card card-hover group relative flex h-full flex-col px-6 pb-6 pt-11 text-center";
+  const className = "card card-hover group relative flex h-full flex-col px-5 pb-5 pt-8 text-center";
   if (isComingSoon) return <div className={className}>{body}</div>;
   return (
     <Link href={`/booking/${_id}`} className={className}>

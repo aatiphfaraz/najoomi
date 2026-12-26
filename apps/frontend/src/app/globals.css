@@ -6,6 +6,7 @@
    Display type: Cormorant Garamond. Body type: Figtree.
    ------------------------------------------------------------------ */
 @theme {
+  --nav-h: 64px;
   --color-night-950: #07283a;
   --color-night-900: #0b3349;
   --color-night-800: #0d3b55;
@@ -71,7 +72,7 @@
   /* Layout */
   .container-x {
     width: 100%;
-    max-width: 1248px;
+    max-width: 1160px;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -81,12 +82,16 @@
     }
   }
   .section-y {
-    padding-block: 4rem;
+    padding-block: 2.75rem;
   }
   @media (min-width: 768px) {
     .section-y {
-      padding-block: 6.5rem;
+      padding-block: 4.25rem;
     }
+  }
+  /* Space reserved for the fixed navbar; put on the first block of every page. */
+  .under-nav {
+    padding-top: var(--nav-h);
   }
 
   /* Type */
@@ -110,14 +115,14 @@
   .h-section {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
-    line-height: 1.08;
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+    line-height: 1.1;
     color: var(--color-primary);
   }
   .lead {
     color: var(--color-mute);
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.6;
   }
   .link-underline {
     font-weight: 600;
@@ -137,11 +142,11 @@
     justify-content: center;
     gap: 0.6rem;
     min-height: 44px;
-    padding: 0.8rem 1.75rem;
+    padding: 0.7rem 1.5rem;
     border-radius: 999px;
     font-family: var(--font-sans);
     font-weight: 600;
-    font-size: 0.97rem;
+    font-size: 0.94rem;
     line-height: 1.1;
     cursor: pointer;
     user-select: none;
@@ -229,6 +234,30 @@
     border-color: var(--color-line-strong);
   }
 
+  /* Phones: a swipeable row that bleeds to the screen edge, so a set of cards costs one card of height.
+     From md up it does nothing and the element's own grid classes apply. */
+  @media (max-width: 767px) {
+    .hscroll {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      scroll-padding-inline: 1.25rem;
+      padding-bottom: 0.25rem;
+    }
+    .hscroll::-webkit-scrollbar {
+      display: none;
+    }
+    .hscroll > * {
+      flex: 0 0 var(--hscroll-w, 82%);
+      scroll-snap-align: start;
+    }
+  }
+
   /* Dark "night" surfaces: hero, page headers, footer, bands */
   .night {
     position: relative;
@@ -294,25 +323,25 @@
      hand-written markup in the content files without rewriting it. */
   .prose-najoomi {
     color: #33454f;
-    font-size: 1.06rem;
-    line-height: 1.8;
+    font-size: 1rem;
+    line-height: 1.75;
   }
   .prose-najoomi h2 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-size: clamp(1.5rem, 2.3vw, 1.85rem);
     line-height: 1.15;
     color: var(--color-primary);
-    margin-top: 2.6rem;
-    margin-bottom: 0.9rem;
+    margin-top: 2.1rem;
+    margin-bottom: 0.7rem;
   }
   .prose-najoomi h3 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+    font-size: clamp(1.25rem, 1.8vw, 1.4rem);
     line-height: 1.2;
     color: var(--color-primary);
-    margin-top: 2rem;
+    margin-top: 1.6rem;
     margin-bottom: 0.6rem;
   }
   .prose-najoomi p {

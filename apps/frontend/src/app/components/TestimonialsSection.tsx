@@ -5,28 +5,32 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { Stars } from "./PractitionerCard";
 
+// Reviews already published on practitioner profiles, shown word for word.
 const testimonials = [
   {
     rating: 5,
-    text: "The dream interpretation service was incredibly accurate. The practitioner explained the Islamic context behind my recurring dream and provided me with practical guidance that helped me find peace!",
-    name: "Farah Khan",
-    location: "Mumbai",
-    initials: "FK"
-  },
-  {
-    rating: 5,
-    text: "I was going through a difficult time making a life-changing decision. The Istikhara guidance I received helped me find clarity and confidence in my choice. Truly blessed to have found this service!",
-    name: "Ahmed Patel",
-    location: "Hyderabad",
-    initials: "AP"
-  },
-  {
-    rating: 5,
-    text: "The Ruqyah service helped my family during a time of spiritual difficulty. The practitioner was compassionate, knowledgeable, and provided us with ongoing support even after our session!",
-    name: "Zainab Ali",
+    text: "I was lost after my divorce, but Najoomi’s Islamic counselling helped me find hope and self-worth again. The guidance was gentle, spiritual, and truly healing.",
+    name: "Ayesha",
     location: "Delhi",
-    initials: "ZA"
-  }
+  },
+  {
+    rating: 5,
+    text: "Riyaz sahab ne meri family par jo bandish thi, uska hal Quranic tareeqe se nikala. Ab ghar mein barkat aur sukoon hai.",
+    name: "Shabana",
+    location: "Kanpur",
+  },
+  {
+    rating: 5,
+    text: "I came to Dr. Anees for a Ramal reading during a very confusing time. His words were not just answers, they were raah dikhane wali roshni. Today, I feel more at peace and confident in my decisions.",
+    name: "Sameer",
+    location: "Lucknow",
+  },
+  {
+    rating: 5,
+    text: "Black magic ka asar lag raha tha, lekin unki spiritual consulting ne mujhe himmat di aur cheezein behtar ho gayi.",
+    name: "Khaleel",
+    location: "Delhi",
+  },
 ];
 
 /** Client stories on a deep-blue band, one at a time, with the mandala as a motif. */
@@ -49,32 +53,32 @@ export default function TestimonialsSection() {
 
   return (
     <section className="container-x" aria-label="What our clients say">
-      <div className="night-band relative overflow-hidden rounded-[1.75rem] px-6 py-12 sm:px-12 md:rounded-[2.25rem] md:px-[90px] md:py-[84px]">
+      <div className="night-band relative overflow-hidden rounded-[1.5rem] px-6 py-9 sm:px-10 md:rounded-[1.75rem] md:px-12 md:py-11">
         <Image
           src="/najoomi-logo.png"
           alt=""
           width={500}
           height={500}
           aria-hidden="true"
-          className="pointer-events-none absolute -right-28 top-1/2 w-[300px] -translate-y-1/2 opacity-25 md:-right-[70px] md:w-[440px] md:opacity-100"
+          className="pointer-events-none absolute -right-24 top-1/2 w-[240px] -translate-y-1/2 opacity-20 md:-right-[60px] md:w-[300px] md:opacity-100"
         />
-        <div className="relative md:max-w-[620px] lg:max-w-[700px]">
-          <div className="eyebrow !text-[#f1d9a6]">Logon ke tajurbe</div>
-          <div ref={sliderRef} className="keen-slider mt-5">
+        <div className="relative md:max-w-[560px] lg:max-w-[720px]">
+          <div className="eyebrow !text-[#f1d9a6]">Reviews</div>
+          <div ref={sliderRef} className="keen-slider mt-4">
             {testimonials.map((t) => (
               <figure key={t.name} className="keen-slider__slide">
                 <Stars rating={t.rating} className="h-4 w-4" />
-                <blockquote className="mt-4 font-display text-[1.6rem] font-medium leading-[1.32] sm:text-[2rem] md:text-[2.35rem]">
+                <blockquote className="mt-3 font-display text-[1.4rem] font-medium leading-[1.35] sm:text-[1.6rem] md:text-[1.8rem]">
                   “{t.text}”
                 </blockquote>
-                <figcaption className="mt-6 text-[13px] uppercase tracking-[0.2em] text-[#f1d9a6]">
+                <figcaption className="mt-4 text-[12.5px] uppercase tracking-[0.2em] text-[#f1d9a6]">
                   {t.name}
                   {t.location ? <span className="text-white/60"> · {t.location}</span> : null}
                 </figcaption>
               </figure>
             ))}
           </div>
-          <div className="mt-8 flex gap-2" role="tablist" aria-label="Choose a testimonial">
+          <div className="mt-6 flex gap-2" role="tablist" aria-label="Choose a testimonial">
             {testimonials.map((t, i) => (
               <button
                 key={t.name}

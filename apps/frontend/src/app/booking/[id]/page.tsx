@@ -248,7 +248,7 @@ export default function BookingPage(props) {
   return (
     <main>
       {/* Practitioner introduction */}
-      <header className="night overflow-hidden">
+      <header className="night under-nav overflow-hidden">
         <div className="star-pattern star-pattern-fade" aria-hidden="true" />
         <div
           aria-hidden="true"

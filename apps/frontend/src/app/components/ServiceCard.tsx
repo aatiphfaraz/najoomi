@@ -10,28 +10,21 @@ interface ServiceCardProps {
   href: string;
 }
 
-/** Horizontal service card: illustrated medallion, the visitor's question, service name, one-line description. */
+/** Compact service card: illustrated medallion, the visitor's question, service name, short description. */
 export default function ServiceCard({ title, description, subTitle, href }: ServiceCardProps) {
   return (
-    <Link
-      href={`/services/${href}`}
-      className="card card-hover group grid h-full grid-cols-[76px_1fr] items-center gap-4 p-4 sm:grid-cols-[112px_1fr_40px] sm:gap-6 sm:px-7 sm:py-6"
-    >
+    <Link href={`/services/${href}`} className="card card-hover group flex h-full items-center gap-4 p-4 lg:p-[1.15rem]">
       <span
         aria-hidden="true"
-        className="medallion h-[76px] w-[76px] sm:h-[112px] sm:w-[112px]"
+        className="medallion h-16 w-16 !shadow-[0_0_0_4px_var(--color-paper),0_0_0_5px_var(--color-gold-light)] lg:h-[72px] lg:w-[72px]"
         style={{ backgroundImage: `url(/art/icons/${href}.jpg)` }}
       />
       <span className="min-w-0">
-        {subTitle && <span className="block text-[0.8rem] font-semibold leading-snug text-gold-deep sm:text-[0.9rem]">{subTitle}</span>}
-        <span className="mt-1 block font-display text-[1.55rem] font-semibold leading-tight text-primary sm:text-[1.9rem]">{title}</span>
-        <span className="mt-1.5 block text-[0.86rem] leading-relaxed text-mute sm:text-[0.94rem]">{description}</span>
-      </span>
-      <span
-        aria-hidden="true"
-        className="hidden h-10 w-10 items-center justify-center rounded-full border border-gold-light text-primary transition-colors group-hover:bg-primary group-hover:text-white group-hover:border-primary sm:flex"
-      >
-        →
+        {subTitle && <span className="line-clamp-1 text-[0.78rem] font-semibold leading-snug text-gold-deep">{subTitle}</span>}
+        <span className="mt-0.5 block font-display text-[1.4rem] font-semibold leading-tight text-primary transition-colors group-hover:text-gold-deep">
+          {title}
+        </span>
+        <span className="mt-1 line-clamp-2 text-[0.84rem] leading-snug text-mute">{description}</span>
       </span>
     </Link>
   );

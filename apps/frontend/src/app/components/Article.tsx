@@ -74,8 +74,8 @@ const Article: React.FC<ArticleProps> = ({
       </PageHero>
 
       <div className="container-x">
-        <article className="mx-auto max-w-[720px] pt-8 md:pt-14">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[1.4rem] border border-line bg-[#09435d] md:rounded-[1.75rem]">
+        <article className="mx-auto max-w-[720px] pt-6 md:pt-9">
+          <div className="relative aspect-[5/2] overflow-hidden rounded-[1.1rem] border border-line bg-[#09435d] md:aspect-[3/1] md:rounded-[1.25rem]">
             <Image
               src={image}
               alt={title}
@@ -85,11 +85,11 @@ const Article: React.FC<ArticleProps> = ({
               priority
             />
           </div>
-          <div className="prose-najoomi mt-8 break-words md:mt-11 [&>:first-child]:!mt-0 [&>:first-child>:first-child]:!mt-0">
+          <div className="prose-najoomi mt-6 break-words md:mt-8 [&>:first-child]:!mt-0 [&>:first-child>:first-child]:!mt-0">
             {contentBody}
           </div>
           {cta && (
-            <div className="mt-10 border-t border-line-strong pt-8">
+            <div className="mt-8 border-t border-line-strong pt-6">
               <Link href={cta.href} className="btn btn-blue w-full sm:w-auto">
                 {cta.label} <span aria-hidden="true">→</span>
               </Link>

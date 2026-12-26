@@ -9,18 +9,8 @@ export default function Footer() {
   return (
     <footer className="night overflow-hidden">
       <div className="star-pattern !opacity-[0.05]" aria-hidden="true" />
-      <div className="container-x relative pt-14 md:pt-20 pb-8">
-        {/* Closing call to action */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between pb-12 md:pb-14 border-b border-gold-light/25">
-          <p className="h-display text-white text-4xl sm:text-5xl md:text-[3.4rem]">
-            Sukoon ki taraf, <em className="text-gold-bright">ek qadam.</em>
-          </p>
-          <Link href="/practitioners" className="btn btn-gold self-start md:self-auto">
-            Book a Consultation <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-12 md:grid-cols-[1.6fr_1fr_1fr_1.2fr] md:gap-14 text-[0.92rem]">
+      <div className="container-x relative pt-4 pb-7 md:pt-6">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-9 py-10 md:grid-cols-[1.6fr_1fr_1fr_1.2fr] md:gap-12 text-[0.9rem]">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2.5" aria-label="Najoomi Home">
               <Image width={72} height={72} src="/najoomi-logo.png" alt="Najoomi logo" className="h-9 w-9" />

@@ -16,6 +16,18 @@ const iconProps = {
 
 const GROUPS = [
   {
+    href: "/practitioners/therapists",
+    eyebrow: "Faith-based counselling",
+    title: "Therapists",
+    text: "Our licensed therapists offer confidential, faith-aligned counseling for emotional, mental, and relational well-being, blending expertise with compassion",
+    cta: "Explore Therapists →",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+      </svg>
+    ),
+  },
+  {
     href: "/practitioners/najoomis",
     eyebrow: "Spiritual guides",
     title: "Najumis",
@@ -26,18 +38,6 @@ const GROUPS = [
       <svg {...iconProps}>
         <rect x="4.75" y="4.75" width="14.5" height="14.5" />
         <rect x="4.75" y="4.75" width="14.5" height="14.5" transform="rotate(45 12 12)" />
-      </svg>
-    ),
-  },
-  {
-    href: "/practitioners/therapists",
-    eyebrow: "Faith-based counselling",
-    title: "Therapists",
-    text: "Our licensed therapists offer confidential, faith-aligned counseling for emotional, mental, and relational well-being, blending expertise with compassion",
-    cta: "Explore Therapists →",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
       </svg>
     ),
   },

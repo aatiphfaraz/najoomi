@@ -6,7 +6,7 @@ interface SectionHeadingProps {
   eyebrow?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
-  /** Optional link shown on the right (desktop) / below (mobile). */
+  /** Optional link shown at the right of the heading row. On phones it shortens to "View all". */
   action?: { href: string; label: string };
   align?: "left" | "center";
   as?: "h1" | "h2";
@@ -14,7 +14,7 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/** Eyebrow + serif heading + optional lead line, with an optional "view all" link. */
+/** Serif heading with an optional eyebrow, lead line and "view all" link. The lead is hidden on phones to save scroll depth. */
 export default function SectionHeading({
   eyebrow,
   title,
@@ -27,23 +27,21 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   const centered = align === "center";
   return (
-    <div
-      className={clsx(
-        "mb-8 md:mb-11 flex flex-col gap-5",
-        centered ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
-        className
-      )}
-    >
-      <div className={clsx(centered && "flex flex-col items-center")}>
-        {eyebrow && <div className={clsx("eyebrow mb-3", onDark && "eyebrow-on-dark")}>{eyebrow}</div>}
+    <div className={clsx("mb-5 md:mb-7", centered && "flex flex-col items-center text-center", className)}>
+      {eyebrow && <div className={clsx("eyebrow mb-2", onDark && "eyebrow-on-dark")}>{eyebrow}</div>}
+      <div className={clsx("flex items-end gap-4", !centered && "justify-between")}>
         <Tag className={clsx("h-section", onDark && "!text-white")}>{title}</Tag>
-        {lead && <p className={clsx("lead mt-3 max-w-xl", onDark && "!text-[#b9cbd6]")}>{lead}</p>}
+        {action && (
+          <Link
+            href={action.href}
+            className={clsx("link-underline mb-1 shrink-0 whitespace-nowrap text-sm md:text-[0.95rem]", onDark && "!text-white")}
+          >
+            <span className="sm:hidden">View all</span>
+            <span className="hidden sm:inline">{action.label}</span>
+          </Link>
+        )}
       </div>
-      {action && (
-        <Link href={action.href} className={clsx("link-underline self-start md:self-auto whitespace-nowrap", onDark && "!text-white")}>
-          {action.label}
-        </Link>
-      )}
+      {lead && <p className={clsx("lead mt-2 hidden max-w-xl md:block", onDark && "!text-[#b9cbd6]")}>{lead}</p>}
     </div>
   );
 }

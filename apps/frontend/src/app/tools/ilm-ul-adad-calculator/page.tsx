@@ -122,7 +122,7 @@ export default function IlmUlAdadCalculatorPage() {
         }
       />
 
-      <div className="container-x pb-16 pt-10 md:pb-24 md:pt-16">
+      <div className="container-x pb-10 pt-7 md:pb-14 md:pt-10">
         <div className="mx-auto max-w-4xl">
           <Calculator />
         </div>
