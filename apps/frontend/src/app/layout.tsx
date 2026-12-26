@@ -1,18 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { JsonLd, SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "./lib/seo";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Figtree } from "next/font/google";
 import { ClarityProvider } from "./ClarityProvider";
 import { MetaPixelProvider } from "./MetaPixelProvider";
 
 import "./globals.css";
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const displayFont = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bodyFont = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const SITE_TITLE = "Najoomi | Online Istikhara, Ruqyah, Ilm-e-Ramal & Islamic Counseling";
@@ -77,7 +82,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fde68a",
+  themeColor: "#0b3349",
 };
 
 import Footer from "./components/Footer";
@@ -90,7 +95,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <head>
         {/* <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script> */}
         {/* Google tag (gtag.js) */}
@@ -118,7 +123,7 @@ export default function RootLayout({
         </noscript>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />

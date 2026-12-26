@@ -1,47 +1,57 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 
 interface FAQAccordionProps {
-
   faqs: { question: string; answer: string }[];
+  /** Set false when the page supplies its own heading next to the list. */
+  showHeading?: boolean;
+  /** Index of the item that starts open; null for all closed. */
+  defaultOpen?: number | null;
 }
 
-export default function FAQAccordion({ faqs }: FAQAccordionProps) {
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
+export default function FAQAccordion({ faqs, showHeading = true, defaultOpen = null }: FAQAccordionProps) {
+  const [openIdx, setOpenIdx] = useState<number | null>(defaultOpen);
 
   return (
-    <div className="faq-group bg-white/80 rounded-3xl p-6 border border-[#fde68a]/60 flex flex-col mt-12">
-      <h2 className="text-2xl md:text-3xl font-bold text-center text-[#15577a] mb-6 flex items-center justify-center gap-2">
-        <span role="img" aria-label="sparkles">✨</span>
-        Frequently Asked Questions
-        <span role="img" aria-label="sparkles">✨</span>
-      </h2>
-      <div className="space-y-2">
-        {faqs.map((faq, idx) => (
-          <div key={faq.question} className="rounded-lg border border-[#b6894a]/20 bg-white/60 overflow-hidden transition-all">
-            <button
-              className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#fde68a] hover:bg-[#fde68a]/10 transition group"
-              aria-expanded={openIdx === idx}
-              onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
-            >
-              <span className="flex items-center gap-2">
-
-                {faq.question}
-              </span>
-              <span className="ml-2 transform transition-transform duration-300" style={{ transform: openIdx === idx ? 'rotate(45deg)' : 'rotate(0deg)' }}>
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 5v8" stroke="#b6894a" strokeWidth="2" strokeLinecap="round" /><path d="M5 9h8" stroke="#b6894a" strokeWidth="2" strokeLinecap="round" /></svg>
-              </span>
-            </button>
-            <div
-              className={`overflow-hidden transition-all duration-300 bg-gradient-to-br from-[#fdf6e3] to-[#f7ecd7] px-4 ${openIdx === idx ? 'max-h-[1000px] py-3 opacity-100' : 'max-h-0 py-0 opacity-0'}`}
-              aria-hidden={openIdx !== idx}
-            >
-              <div className="text-[#15577a] text-sm leading-relaxed">
-                {faq.answer}
+    <div className={`faq-group ${showHeading ? "mt-14" : ""}`}>
+      {showHeading && (
+        <>
+          <div className="eyebrow mb-3">Good to know</div>
+          <h2 className="h-section mb-7 !text-[clamp(1.9rem,3.4vw,2.6rem)]">Frequently Asked Questions</h2>
+        </>
+      )}
+      <div className="border-b border-line-strong">
+        {faqs.map((faq, idx) => {
+          const open = openIdx === idx;
+          return (
+            <div key={faq.question} className="border-t border-line-strong">
+              <button
+                type="button"
+                className="group flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left font-display text-[1.3rem] font-semibold leading-snug text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright sm:py-6 sm:text-[1.65rem]"
+                aria-expanded={open}
+                onClick={() => setOpenIdx(open ? null : idx)}
+              >
+                <span>{faq.question}</span>
+                <span
+                  aria-hidden="true"
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-sans text-xl font-normal leading-none transition-colors ${
+                    open ? "border-primary bg-primary text-white" : "border-gold-light text-primary group-hover:border-primary"
+                  }`}
+                >
+                  {open ? "–" : "+"}
+                </span>
+              </button>
+              <div
+                className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                aria-hidden={!open}
+              >
+                <div className="overflow-hidden">
+                  <p className="pb-6 pr-4 text-[1rem] leading-[1.75] text-mute sm:pr-20">{faq.answer}</p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

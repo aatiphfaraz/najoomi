@@ -1,122 +1,89 @@
-import { FaEnvelope, FaPhoneAlt, FaClock, FaStar } from "react-icons/fa";
+import { FaEnvelope, FaPhoneAlt, FaClock } from "react-icons/fa";
 import { CONTACT_DETAILS } from "../constants/contact";
-import FooterIslamicDecor from "./FooterIslamicDecor";
-import "./footerStars.css";
 import Image from "next/image";
 import Link from "next/link";
 
-function FloatingStars() {
-  // Array of random positions, sizes, icons, and opacities (mix of stars and moons)
-  const floats = [
-    { type: 'star', style: 'top-6 left-10 text-[18px] opacity-60', delay: 'animate-delay-0' },
-    { type: 'moon', style: 'top-14 right-16 text-[25px] opacity-50', delay: 'animate-delay-200' },
-    { type: 'star', style: 'bottom-10 left-1/4 text-[14px] opacity-50', delay: 'animate-delay-400' },
-    { type: 'star', style: 'bottom-3 right-10 text-[20px] opacity-30', delay: 'animate-delay-700' },
-    { type: 'star', style: 'bottom-1/3 right-1/3 text-[16px] opacity-40', delay: 'animate-delay-500' },
-  ];
-  return (
-    <div className="pointer-events-none select-none absolute inset-0 w-full h-full z-0">
-      {floats.map((item, i) => (
-        item.type === 'star' ? (
-          <FaStar
-            key={i}
-            className={`text-[#fde68a] absolute ${item.style} animate-float-slow ${item.delay}`}
-          />
-        ) : (
-          <span
-            key={i}
-            className={`absolute ${item.style} animate-float-slow ${item.delay}`}
-            style={{ color: '#ffe6a7', filter: 'drop-shadow(0 1px 2px #eab30844)' }}
-            aria-label="Moon"
-          >
-            {'\u{1F319}'}
-          </span>
-        )
-      ))}
-    </div>
-  );
-}
+const linkClass = "text-[#b9cbd6] hover:text-gold-bright transition-colors";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-gradient-to-r from-[#15577a] via-[#217ebd] to-[#1e90c7] text-white pt-12 pb-6 px-4 relative overflow-hidden">
-      {/* Floating Stars Decorative Layer */}
-      <FloatingStars />
-      {/* Islamic/Magical Decorative Layer */}
-      <FooterIslamicDecor />
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10">
-        {/* Brand & Mission */}
-        <div>
-          <div className="text-2xl font-bold mb-2 flex items-center">
-            {/* Logo - replace src if you have a custom logo */}
-            <Image width={32} height={32} src="/najoomi-logo.png" alt="Najoomi Logo" className="w-8 h-8 drop-shadow-md mr-2" style={{ minWidth: 32 }} />
-            Najoomi<span className="text-brand-gold">.in</span>
-          </div>
-          <p className="text-sm text-white/80">
-            Empowering the Muslim community with authentic, spiritually enriching guidance rooted in the timeless wisdom of Islam
+    <footer className="night overflow-hidden">
+      <div className="star-pattern !opacity-[0.05]" aria-hidden="true" />
+      <div className="container-x relative pt-14 md:pt-20 pb-8">
+        {/* Closing call to action */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between pb-12 md:pb-14 border-b border-gold-light/25">
+          <p className="h-display text-white text-4xl sm:text-5xl md:text-[3.4rem]">
+            Sukoon ki taraf, <em className="text-gold-bright">ek qadam.</em>
           </p>
+          <Link href="/practitioners" className="btn btn-gold self-start md:self-auto">
+            Book a Consultation <span aria-hidden="true">→</span>
+          </Link>
         </div>
-        {/* Quick Links */}
-        <div>
-          <div className="font-semibold mb-3 text-brand-gold">Quick Links</div>
-          <ul className="space-y-1 text-sm">
-            <li><Link href="/services" className="hover:text-[#eab308] transition">• Services</Link></li>
-            <li><Link href="/practitioners" className="hover:text-[#eab308] transition">• Practitioners</Link></li>
-            <li><Link href="/about" className="hover:text-[#eab308] transition">• About Us</Link></li>
-            <li><Link href="/resources" className="hover:text-[#eab308] transition">• Resources</Link></li>
-            <li><Link href="/tools/ilm-ul-adad-calculator" className="hover:text-[#eab308] transition">• Ilm ul Adad Calculator</Link></li>
-            <li><Link href="/contact" className="hover:text-[#eab308] transition">• Contact</Link></li>
-          </ul>
+
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-12 md:grid-cols-[1.6fr_1fr_1fr_1.2fr] md:gap-14 text-[0.92rem]">
+          <div className="col-span-2 md:col-span-1">
+            <Link href="/" className="flex items-center gap-2.5" aria-label="Najoomi Home">
+              <Image width={72} height={72} src="/najoomi-logo.png" alt="Najoomi logo" className="h-9 w-9" />
+              <span className="font-display text-[1.7rem] font-semibold leading-none text-white">Najoomi</span>
+            </Link>
+            <p className="mt-4 max-w-xs leading-relaxed text-[#b9cbd6]">
+              Empowering the Muslim community with authentic, spiritually enriching guidance rooted in the timeless wisdom of Islam
+            </p>
+          </div>
+
+          <div>
+            <div className="eyebrow eyebrow-on-dark mb-4">Explore</div>
+            <ul className="space-y-2.5">
+              <li><Link href="/services" className={linkClass}>Services</Link></li>
+              <li><Link href="/practitioners" className={linkClass}>Practitioners</Link></li>
+              <li><Link href="/tools/ilm-ul-adad-calculator" className={linkClass}>Adad Calculator</Link></li>
+              <li><Link href="/resources" className={linkClass}>Resources</Link></li>
+              <li><Link href="/about" className={linkClass}>About Us</Link></li>
+              <li><Link href="/contact" className={linkClass}>Contact</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <div className="eyebrow eyebrow-on-dark mb-4">Services</div>
+            <ul className="space-y-2.5">
+              <li><Link href="/services/islamic-dream-interpretation" className={linkClass}>Dream Interpretation</Link></li>
+              <li><Link href="/services/spiritual-guidance" className={linkClass}>Spiritual Counseling</Link></li>
+              <li><Link href="/services/ruqyah-and-spiritual-cleansing" className={linkClass}>Ruqyah &amp; Cleansing</Link></li>
+              <li><Link href="/services/istikhara-guidance" className={linkClass}>Istikhara Guidance</Link></li>
+              <li><Link href="/services" className={linkClass}>More Services</Link></li>
+            </ul>
+          </div>
+
+          <div className="col-span-2 md:col-span-1">
+            <div className="eyebrow eyebrow-on-dark mb-4">Contact</div>
+            <ul className="space-y-3 text-[#b9cbd6]">
+              {CONTACT_DETAILS.filter((d: { type: string }) => ["Email", "Phone", "Hours"].includes(d.type)).map(
+                (detail: { type: string; icon: string; value: string[] }) => {
+                  let Icon;
+                  if (detail.icon === "email") Icon = FaEnvelope;
+                  else if (detail.icon === "phone") Icon = FaPhoneAlt;
+                  else if (detail.icon === "hours") Icon = FaClock;
+                  else return null;
+                  return detail.value.map((v: string, i: number) => (
+                    <li className="flex items-start gap-3" key={detail.type + i}>
+                      <Icon className="mt-1 shrink-0 text-gold-light" /> <span className="break-words min-w-0">{v}</span>
+                    </li>
+                  ));
+                }
+              )}
+            </ul>
+          </div>
         </div>
-        {/* Services */}
-        <div>
-          <div className="font-semibold mb-3 text-brand-gold">Services</div>
-          <ul className="space-y-1 text-sm">
-            <li>
-              <Link href="/services/islamic-dream-interpretation" className="hover:text-[#eab308] transition">• Dream Interpretation</Link>
-            </li>
-            <li>
-              <Link href="/services/spiritual-guidance" className="hover:text-[#eab308] transition">• Spiritual Counseling</Link>
-            </li>
-            <li>
-              <Link href="/services/ruqyah-and-spiritual-cleansing" className="hover:text-[#eab308] transition">• Ruqyah & Cleansing</Link>
-            </li>
-            <li>
-              <Link href="/services/istikhara-guidance" className="hover:text-[#eab308] transition">• Istikhara Guidance</Link>
-            </li>
-            <li>
-              <Link href="/services" className="hover:text-[#eab308] transition">• More Services</Link>
-            </li>
-          </ul>
-        </div>
-        {/* Contact */}
-        <div>
-          <div className="font-semibold mb-3 text-brand-gold">Contact</div>
-          <ul className="space-y-2 text-sm">
-            {CONTACT_DETAILS.filter(
-              (d: { type: string }) => ["Email", "Phone", "Hours"].includes(d.type)
-            ).map((detail: { type: string; icon: string; value: string[] }) => {
-              let Icon;
-              if (detail.icon === "email") Icon = FaEnvelope;
-              else if (detail.icon === "phone") Icon = FaPhoneAlt;
-              else if (detail.icon === "hours") Icon = FaClock;
-              else return null;
-              return detail.value.map((v: string, i: number) => (
-                <li className="flex items-center gap-2" key={detail.type + i}>
-                  <Icon className="text-brand-gold" /> {v}
-                </li>
-              ));
-            })}
-          </ul>
-        </div>
-      </div>
-      {/* Footer Bottom Row */}
-      <div className="mt-12 border-t border-white/20 pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-white/70">
-        <div className="mb-2 md:mb-0">© 2025 <span className="font-semibold text-white">Najoomi.in</span>. All rights reserved.</div>
-        <div className="flex space-x-4">
-          <Link href="/privacy-policy" className="hover:text-[#eab308] transition">Privacy Policy</Link>
-          <span>|</span>
-          <Link href="/terms-of-service" className="hover:text-[#eab308] transition">Terms of Service</Link>
+
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-gold-light/20 pt-6 text-xs text-[#9fb6c3] md:flex-row">
+          <div>
+            © {new Date().getFullYear()} <span className="font-semibold text-white">Najoomi.in</span>. All rights reserved.
+          </div>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-gold-bright transition-colors">Privacy Policy</Link>
+            <span className="text-gold-light/60">|</span>
+            <Link href="/terms-of-service" className="hover:text-gold-bright transition-colors">Terms of Service</Link>
+          </div>
         </div>
       </div>
     </footer>

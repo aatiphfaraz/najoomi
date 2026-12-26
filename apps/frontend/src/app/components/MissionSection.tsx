@@ -1,38 +1,35 @@
-import Image from "next/image";
+import Arch from "./ui/Arch";
+
+const STATS = [
+  { value: "1000+", label: "Consultations" },
+  { value: "12+", label: "Years Experience" },
+  { value: "100%", label: "Authentic Guidance" },
+];
+
 export default function MissionSection() {
   return (
-    <section className="w-full py-10 md:py-20 px-4 flex flex-col items-center bg-white">
-      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
-        {/* Text Content */}
-        <div className="text-center md:text-left">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2 sm:mb-4">Guidance Rooted in Faith</h2>
-          <p className="mb-2 sm:mb-4 text-gray-700 text-sm sm:text-base">
-            Najoomi is a new beginning — a platform built to serve the Muslim ummah with trusted, Qurani-led spiritual services. From Istikhara to Ruqyah, dream interpretation to roohani healing, we connect you with knowledgeable and compassionate guides rooted in Islamic tradition
-          </p>
-          <p className="mb-4 sm:mb-8 text-gray-600 text-xs sm:text-sm">
-            Wherever you are, you now have a space to seek clarity, healing, and divine direction — all from the comfort of your home, with sincerity and faith at the core
-          </p>
-          <div className="flex gap-4 sm:gap-8 mt-4 sm:mt-6">
-            <div>
-              <div className="text-lg sm:text-2xl md:text-3xl font-bold text-primary">1000+</div>
-              <div className="text-[10px] sm:text-xs text-gray-500">Consultations</div>
+    <section className="container-x section-y grid items-center gap-12 md:grid-cols-[1fr_340px] lg:grid-cols-[1fr_424px] lg:gap-24">
+      <div>
+        <div className="eyebrow mb-3">Hamara maqsad</div>
+        <h2 className="h-section">Guidance Rooted in Faith</h2>
+        <p className="lead mt-5 max-w-[580px]">
+          Najoomi is a new beginning — a platform built to serve the Muslim ummah with trusted, Qurani-led spiritual services. From Istikhara to Ruqyah, dream interpretation to roohani healing, we connect you with knowledgeable and compassionate guides rooted in Islamic tradition
+        </p>
+        <p className="mt-4 max-w-[580px] text-[0.97rem] leading-relaxed text-mute">
+          Wherever you are, you now have a space to seek clarity, healing, and divine direction — all from the comfort of your home, with sincerity and faith at the core
+        </p>
+        <dl className="mt-9 flex">
+          {STATS.map((s, i) => (
+            <div key={s.label} className={`${i > 0 ? "border-l border-line-strong pl-6 sm:pl-10" : ""} pr-6 sm:pr-10`}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="font-display text-4xl font-semibold leading-tight text-primary sm:text-[2.9rem]">{s.value}</dd>
+              <dd className="text-[13px] text-mute">{s.label}</dd>
             </div>
-            <div>
-              <div className="text-lg sm:text-2xl md:text-3xl font-bold text-primary">12+</div>
-              <div className="text-[10px] sm:text-xs text-gray-500">Years Experience</div>
-            </div>
-            <div>
-              <div className="text-lg sm:text-2xl md:text-3xl font-bold text-primary">100%</div>
-              <div className="text-[10px] sm:text-xs text-gray-500">Authentic Guidance</div>
-            </div>
-          </div>
-        </div>
-        {/* Image */}
-        <div className="flex justify-end md:justify-end">
-          <div className="w-full max-w-none rounded-3xl overflow-hidden shadow-lg">
-            <Image width={500} height={500} src="/missions.png" alt="Mosque domes" className="object-cover w-full h-52 sm:h-72 md:h-[28rem] lg:h-[40rem]" />
-          </div>
-        </div>
+          ))}
+        </dl>
+      </div>
+      <div className="mx-auto w-[260px] md:w-full">
+        <Arch src="/art/night-arch.jpg" alt="A crescent moon in a night sky above a distant dome" width={400} height={520} gap={12} stroke="#b6894a" />
       </div>
     </section>
   );
