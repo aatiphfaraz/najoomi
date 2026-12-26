@@ -19,8 +19,10 @@ export interface Practitioner {
     starPractitioner?: boolean;
     reviews: { text: string; name: string }[];
     availability: WeeklyAvailability;
-    email: string;
-    phone: string;
+    /** Admin only: not included in the public practitioner list. */
+    email?: string;
+    /** Admin only: not included in the public practitioner list. */
+    phone?: string;
 }
 
 // export const practitioners: Practitioner[] = [

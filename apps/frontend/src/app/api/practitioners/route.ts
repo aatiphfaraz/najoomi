@@ -29,7 +29,15 @@ export async function GET(req: NextRequest) {
     const type = searchParams.get('type');
     const filter = type ? { type: type as PractitionerType } : {};
     const practitioners = await collection.find(filter).toArray();
-    return NextResponse.json({ practitioners });
+    // Contact details are for admins only. The booking flow looks the email up on the server by id.
+    if (await isAdmin()) return NextResponse.json({ practitioners });
+    const publicPractitioners = practitioners.map((practitioner) => {
+      const safe: Record<string, unknown> = { ...practitioner };
+      delete safe.email;
+      delete safe.phone;
+      return safe;
+    });
+    return NextResponse.json({ practitioners: publicPractitioners });
   } catch (err) {
     console.error("API error:", err);
     return NextResponse.json({ error: "Internal server error." }, { status: 500 });

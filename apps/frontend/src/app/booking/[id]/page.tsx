@@ -423,7 +423,6 @@ export default function BookingPage(props) {
                 onClose={() => setShowPaymentForm(false)}
                 price={session?.price || ""}
                 practitionerId={practitioner?._id || ""}
-                practitionerEmail={practitioner?.email || ""}
                 date={selectedDayDate}
                 slot={times[selectedTime]}
               />}

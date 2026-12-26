@@ -11,7 +11,6 @@ interface PaymentModalProps {
   practitionerId: string;
   date: string;
   slot: string;
-  practitionerEmail: string;
 }
 
 let cashfree: { checkout: (arg0: { paymentSessionId: string; redirectTarget: string; }) => void; };
@@ -42,7 +41,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   practitionerId,
   date,
   slot,
-  practitionerEmail,
 }) => {
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -80,7 +78,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           practitioner_id: practitionerId,
           date,
           slot,
-          practitioner_email: practitionerEmail,
           // Add other required fields if needed
         }),
       });
