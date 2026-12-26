@@ -40,9 +40,9 @@ const coreServices: Service[] = [
   {
     icon: <FaBook className="text-2xl text-brand-gold" />,
     title: "Ramal Reading",
-    subTitle: "Love ya career – poochho taqdeer se seedha jawab",
+    subTitle: "Love ya career – bade faisle par ghaur karne mein madad",
     description:
-      "Shaadi, job ya life ka koi bada faisla? Ramal ek purana Islami tareeqa hai jo batata hai kya raasta sahi hai aapke liye.",
+      "Shaadi, job ya life ka koi bada faisla? Ramal ek purana riwayati tareeqa hai jo faisle par ghaur karne mein madad deta hai, istikhara aur mashware ke saath.",
     href: Services.ILM_E_RAMAL,
   },
   {
