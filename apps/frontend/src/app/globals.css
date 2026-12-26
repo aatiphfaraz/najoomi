@@ -271,6 +271,30 @@
       align-self: stretch;
       height: auto !important;
     }
+
+    /* Same swipe row, but two cards stacked per screen: items fill top to bottom, then the next column. */
+    .hscroll-2 {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-auto-columns: var(--hscroll-w, 84%);
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      scroll-padding-inline: 1.25rem;
+      padding-block: 6px 10px;
+      margin-block: -6px -6px;
+    }
+    .hscroll-2::-webkit-scrollbar {
+      display: none;
+    }
+    .hscroll-2 > * {
+      scroll-snap-align: start;
+    }
   }
 
   /* Dark "night" surfaces: hero, page headers, footer, bands */
