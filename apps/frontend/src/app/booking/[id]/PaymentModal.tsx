@@ -3,6 +3,7 @@ import Button from "@/app/components/ui/Button";
 import { load } from "@cashfreepayments/cashfree-js";
 import Clarity from '@microsoft/clarity';
 import { trackMetaDual } from "@/app/lib/meta-pixel";
+import { PLATFORM_FEE } from "@/app/constants/pricing";
 
 
 interface PaymentModalProps {
@@ -22,7 +23,6 @@ const initializeSDK = async function () {
 }
 initializeSDK();
 
-const PLATFORM_FEE = 10;
 
 // Phone validation function for Indian and international formats
 function validatePhone(phone: string) {
@@ -74,7 +74,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           name,
           email,
           phone,
-          amount: Number(price) + PLATFORM_FEE,
+          // The amount is not sent: the server charges the practitioner's listed price plus the platform fee.
           practitioner_id: practitionerId,
           date,
           slot,
