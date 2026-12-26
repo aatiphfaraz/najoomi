@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     return { title: "Dua Not Found | Najoomi", description: "This dua could not be found.", robots: { index: false, follow: true } };
   }
   const url = absoluteUrl(`/resources/duas/${dua.id}`);
-  const title = `${dua.title} (${dua.hinglishTitle}): Arabic and Meaning`;
+  // Kept short so the search phrase is not cut off in results; the description carries "Arabic, transliteration, meaning".
+  const title = `${dua.title} (${dua.hinglishTitle})`;
   return {
     title: `${title} | ${SITE_NAME}`,
     description: dua.description,
