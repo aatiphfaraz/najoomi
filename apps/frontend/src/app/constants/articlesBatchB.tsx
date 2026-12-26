@@ -38,7 +38,7 @@ export const articlesBatchB: Article[] = [
     title: "Tahajjud Ki Namaz: Time, Niyat, Tarika and What to Ask in Dua",
     description:
       "Tahajjud ki namaz ka time, niyat aur tarika: when the night prayer begins and ends, how many rak'at to pray, the method step by step and what to ask in dua.",
-    date: "2027-01-02",
+    date: "2026-12-26",
     image: "/resources/tahajjud-namaz-ka-tarika.jpg",
     category: "Salah, Worship, Dua",
     keywords:
@@ -215,7 +215,7 @@ export const articlesBatchB: Article[] = [
     title: "Depression in Islam: What the Quran and Sunnah Say, and When to Seek Counseling",
     description:
       "Depression in Islam is not a sign of weak faith. See what the Quran and hadith say about grief, how dua and treatment go together, and when to seek counseling.",
-    date: "2027-01-09",
+    date: "2026-12-26",
     image: "/services/islamic-councelling.jpg",
     category: "Mental Health, Islamic Counseling, Spiritual Wellness",
     keywords:
@@ -402,7 +402,7 @@ export const articlesBatchB: Article[] = [
     title: "Ruqyah Shariah: Meaning, the Verses Recited and How to Do It Yourself",
     description:
       "Ruqyah shariah means seeking healing and protection by reciting the Quran and authentic duas. See its conditions, the verses recited and how to do it yourself.",
-    date: "2027-01-16",
+    date: "2026-12-26",
     image: "/services/ruqyah.jpg",
     category: "Ruqyah, Spiritual Healing, Quran",
     keywords:
