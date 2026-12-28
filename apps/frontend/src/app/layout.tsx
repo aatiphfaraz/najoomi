@@ -111,16 +111,6 @@ export default function RootLayout({
             gtag('config', 'AW-17124744565');`,
           }}
         />
-        {/* Meta Pixel NoScript Fallback */}
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=473204305855898&ev=PageView&noscript=1"
-            alt="fbpixel"
-          />
-        </noscript>
       </head>
       <body
         className="antialiased"
@@ -133,6 +123,17 @@ export default function RootLayout({
         {children}
         <Footer />
         <ChatBubble />
+        {/* Meta Pixel no-script fallback. Kept in <body>: an <img> inside <head> makes
+            crawlers treat everything after it (canonical, robots, description) as body. */}
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=473204305855898&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
       </body>
     </html>
   );
