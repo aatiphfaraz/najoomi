@@ -4,6 +4,7 @@ import Article from "../../components/Article";
 import RelatedLinks from "../../components/RelatedLinks";
 import { serviceInfo } from "../../constants/services";
 import { serviceExtras } from "../../constants/serviceExtras";
+import { serviceSeo } from "../../constants/serviceSeo";
 import { liveArticles } from "../../lib/publishing";
 import { ServicePageTracker } from "../../components/ServicePageTracker";
 import {
@@ -41,15 +42,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const keywords = service.keywords
         ? service.keywords.split(",").map((k) => k.trim()).filter(Boolean)
         : [service.title, "Najoomi", "Islamic guidance", "online consultation"];
+    const seoTitle = serviceSeo[service.id]?.title ?? service.title;
+    const seoDescription = serviceSeo[service.id]?.description ?? service.description;
     return {
-        title: `${service.title} | ${SITE_NAME}`,
-        description: service.description,
+        title: `${seoTitle} | ${SITE_NAME}`,
+        description: seoDescription,
         keywords,
         category: "Islamic spiritual guidance",
         alternates: { canonical: url },
         openGraph: {
-            title: service.title,
-            description: service.description,
+            title: seoTitle,
+            description: seoDescription,
             url,
             type: "website",
             siteName: SITE_NAME,
@@ -58,8 +61,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
         },
         twitter: {
             card: "summary_large_image",
-            title: service.title,
-            description: service.description,
+            title: seoTitle,
+            description: seoDescription,
             images: [image],
         },
     };
